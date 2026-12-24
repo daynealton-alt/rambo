@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-wzBOD7x1/8Bo1wGQErDGnigWMfSkSbzSCilwQeA4JSw='; style-src 'sha256-UvtnOyXylxGMCABg6WeQB6QkawZxqOGTHgNoZ3FPOWQ=' 'sha256-TiAQryCTT/PvF/Bw+iAEEPkd5h5JfZh/ZM0xc/K1SdU=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-q4+I15Uo+j2hRkGM9UwJjA5AHGUbM7bRsNeSTDxFV2k=' 'sha256-Q+j8Z2ZR4TlVrj1YCYTjgbHylCrDPWtx48VhEFXWO5I=' 'sha256-3hP5GJ8RVdoqqz/AJ1hnZgwjEBqZkyRBX9qtaVomkBM=' 'sha256-jl5MWGzO2gl1r7goqbF7LEoxtEMrtkQP/lf4yzkba+o=' 'sha256-ggiB0Mv9ZhcDNNXZTQbl5WAaqLurfEHUEK64rNs4854=' 'sha256-yY7uXIHriurwO6KlUQroxQZYnXKb3z3uZHx9e5gG5iQ=' 'sha256-QiuQZmjM6hCvNVJ56yFzVgqvAeAenpFt9xsTbmkV7BY='; style-src 'sha256-WwWObgqlByjWRj7f/c3sjgRTQbS6FxvDereyiRX7JFM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-JAMCl6KderXJc2RBe9Guh9oeVtLpsICqGaaVVaZoD6s=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script src="onedrive.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
@@ -98,16 +98,16 @@
   --number-row:17px;            
   --r-front:52px; --in:24px; --r-button:28px;
   --r-small:32px;
-  --r-way:34px;   --way-in:12px; --r-bar:22px;
+  --r-way:36px;   --way-in:12px; --r-bar:24px;
   --r-rate:40px;  --r-label:12px;
   --r-black:26px; --r-tail:8px; --r-tail-front:12px; 
   --edge:12px; --gap:10px; --section:56px;
-  --top-bar:44px; --front-min:318px;
+  --top-bar:48px; --front-min:344px;
   --small-h:64px; --small-in:28px; --small-top:24px;   
   --row-h:64px;                 
-  --button-h:56px; --bar-h:44px; --field-h:56px; --dashed-h:56px; --rate-h:84px; --line-h:48px; --label-h:24px;
+  --button-h:56px; --bar-h:48px; --field-h:56px; --dashed-h:56px; --rate-h:84px; --line-h:48px; --label-h:24px;
   --black-h:52px; --black-in:20px;
-  --tap:44px;                   
+  --tap:48px;                   
   --ring:-2px;                  
   --press:80ms;                 
   --settle:450ms;               
@@ -181,7 +181,7 @@ h2{font:var(--t-section) var(--big);letter-spacing:-.01em;margin-bottom:16px}
 .is-other{--top:var(--other);    --bottom:var(--other);       --mark:var(--ink);      --under:var(--other-under);--glow:transparent}
 .is-clear{--top:var(--clear-top);--bottom:var(--clear-bottom);--mark:var(--clear-ink);--under:var(--clear-under);--glow:var(--clear-glow)}
 .is-said {--top:var(--said);     --bottom:var(--said);        --mark:var(--said-ink); --button:var(--said-ink);--button-ink:var(--said);--under:var(--said-under);--glow:transparent;color:var(--said-ink)}
-.bubble{position:relative;border-radius:var(--r);
+.bubble{position:relative;border-radius:var(--r,var(--r-small));
   background:radial-gradient(78% 52% at 50% 12%,var(--lit),transparent),linear-gradient(var(--top),var(--bottom));
   box-shadow:inset 0 2px 2px var(--rim),inset 0 -3px 5px -1px var(--bounce),inset 0 -20px 28px -16px var(--under),inset 0 0 24px -10px var(--under)}
 .bubble::after,.button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--light-out);
@@ -431,10 +431,200 @@ main{padding-bottom:var(--section)}
   .on-file main{min-height:calc(var(--under-front,380px) + var(--field-h) + 2*var(--section))}
 }
 </style>
+<style id="two">
+:root{
+  --talk:72px; --low:max(16px,env(safe-area-inset-bottom,0px));      
+  --ask-top:light-dark(#3F7BF2,#C2DDFF); --ask-bottom:light-dark(#0F48C8,#8DBEFF); --ask-ink:light-dark(#FFFFFF,#0A2350);      
+  --ask-glow:light-dark(rgb(18 80 219/.34),rgb(48 110 255/.42));
+  --t-read:400 17px/25px;                                                       
+}
+@media (max-width:999px){:root{--section:44px}}
+.has-dock .black{bottom:calc(var(--low) + var(--talk) + 10px)}
+.has-answers .lead{height:42px;opacity:1}      
+.cluster>.bubble{will-change:translate;contain:layout style}      
+.rate>div:only-child{text-align:left;max-width:none}
+.front.go .button{flex:1 1 0}
+main{padding-bottom:var(--section)}
+.has-dock footer.more{padding-bottom:calc(var(--low) + var(--talk) + 96px)}
+.offline[data-tool=payment] main{filter:none}
+.on-tool .top .when{opacity:1!important;translate:0 0!important}.on-tool .top .left{display:none}
+.dock{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:34px max(var(--edge),calc(50vw - 288px)) var(--low);background:linear-gradient(transparent,var(--page) 40px);pointer-events:none}
+.dock>*{pointer-events:auto}
+.near{height:var(--tap);border-radius:24px;font:var(--t-name) var(--text);text-align:center;color:var(--quiet);white-space:nowrap;transition:scale var(--settle) var(--spring)}
+.near:active{scale:.96;transition-duration:var(--press)}
+#type{background:var(--page);box-shadow:inset 0 0 0 1px var(--field-line);text-align:left;padding:0 20px}
+#replies{--r:24px;color:var(--ink)}
+#replies.new{--top:var(--open-top);--bottom:var(--open-bottom);--under:var(--open-under);color:var(--open-ink)}
+.talk{--r:50%;position:relative;z-index:2;width:var(--talk);height:var(--talk);border-radius:50%;display:grid;place-content:center;justify-items:center;gap:1px;color:var(--ask-ink);font:var(--t-small-bold) var(--text);line-height:18px;
+  background:radial-gradient(78% 52% at 50% 10%,rgb(255 255 255/.30),transparent),linear-gradient(var(--ask-top),var(--ask-bottom));box-shadow:0 8px 24px var(--ask-glow),inset 0 1.5px 1px rgb(255 255 255/.45),inset 0 -10px 14px -10px rgb(0 0 0/.28);transition:scale var(--settle) var(--spring),background var(--swap)}
+.talk:active{scale:.93;transition-duration:var(--press)}
+.talk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.talk .full{fill:currentColor;stroke:none}
+.talk.on{background:var(--said-ink);color:var(--said);box-shadow:0 0 0 calc(3px + var(--level,0)*15px) rgb(128 128 140/.45)}
+.dock.busy{background:none}.dock.busy .near{visibility:hidden}
+.talking::after{content:"";position:fixed;z-index:28;inset:auto 0 0;height:calc(var(--low) + var(--talk) + 40px);background:linear-gradient(transparent,var(--page) 45%);pointer-events:none}
+.talking .black{display:none}
+.ear{--r:var(--r-front);position:fixed;z-index:29;left:50%;translate:-50% 0;width:min(100vw - 2*var(--edge),388px);bottom:calc(var(--low) - 10px);padding:22px var(--in) calc(var(--talk) + 34px);transform-origin:50% calc(100% - 46px)}
+.bubble.ear{box-shadow:var(--black-shadow),inset 0 1.5px 1px var(--rim)}
+.ear .head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:var(--t-name) var(--text)}
+.ear .secs{font:var(--t-count) var(--big);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ear .tip{color:var(--said-quiet);margin-top:8px;text-wrap:pretty}
+.level{display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:10px}
+.level i{width:4px;height:40px;border-radius:2px;background:currentColor;transform:scaleY(.1)}
+.ear .away{position:absolute;left:14px;bottom:24px;height:var(--tap);padding:0 12px;font:var(--t-small-bold) var(--text);color:var(--said-quiet)}
+.ear .away.right{left:auto;right:14px}
+.sheet,.ear{margin:0}
+.sheet{position:fixed;inset:0;z-index:27;background:var(--page);overflow-y:auto;overscroll-behavior:contain;padding:0 max(var(--edge),calc(50vw - 288px)) calc(var(--low) + var(--talk) + 40px)}
+.sheet-open{overflow:hidden}
+.sheet-top{position:sticky;top:0;z-index:3;margin:0 calc(-1*var(--edge));padding:env(safe-area-inset-top,0px) calc(var(--edge) + 12px) 0;min-height:calc(var(--top-bar) + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;background:var(--page);font:var(--t-small-bold) var(--text)}
+.sheet-top button{min-height:var(--tap);padding:0 12px;display:flex;align-items:center;gap:6px}
+.sheet-top i{font-style:normal;font-size:1.5em;line-height:1;margin-top:-.16em}
+.sheet-top span{color:var(--quiet);font-weight:400;padding-right:12px}
+.sheet .field{margin-top:4px}
+.sheet .field.ready textarea{padding-right:104px}
+.button.asks{--button:var(--label);--button-ink:var(--label-ink);--touch:var(--touch-light)}
+.sheet .hint{color:var(--quiet);padding:16px var(--in) 0;text-wrap:pretty}
+.one{margin-top:28px}
+.one .top-line{display:flex;justify-content:space-between;gap:12px;color:var(--quiet);padding:0 var(--in) 6px;min-height:20px}
+.one .top-line{align-items:center}.one .top-line a{color:var(--ink);font:var(--t-small-bold) var(--text);display:flex;align-items:center;min-height:var(--tap);padding:0 24px;margin:-8px 0 -8px -24px;position:relative;z-index:1}
+.his{--r:28px;padding:15px var(--in) 16px;font:var(--t-name) var(--text);overflow-wrap:anywhere;white-space:pre-line}
+.bubble.his{border-radius:28px 28px var(--r-tail) 28px}
+.his small{display:block;font:var(--t-small) var(--text);color:var(--said-quiet);margin-top:2px}
+#clear-says{margin:24px 0 0;min-height:var(--tap)}#clear-says::after{content:none}
+.state{display:flex;align-items:center;gap:10px;padding:12px var(--in) 0;font:var(--t-small-bold) var(--text);color:var(--quiet);text-wrap:pretty}
+.state.runs::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--label);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{opacity:.25;scale:.7}}
+.to-chat{--r:24px;display:flex;align-items:center;width:fit-content;padding:0 22px;margin:12px 0 0 var(--in);color:var(--ink)}
+.head-line{font:var(--t-small-bold) var(--text);color:var(--quiet);padding:16px var(--in) 6px;display:block}
+.wide-look{font-weight:400;padding-top:0}
+.head-line.first{color:var(--ink);padding-right:0}
+button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{content:"\203a";padding-left:5px}button.head-line[aria-expanded=true]::after{content:none}
+.its{--r:28px;padding:17px var(--in) 18px;font:var(--t-read) var(--text);white-space:pre-line;overflow-wrap:anywhere;margin-top:0}
+.bubble.its{border-radius:28px 28px 28px var(--r-tail)}
+.its+.its,.its+.bdm{margin-top:var(--gap)}
+.its b.need{display:block;font:var(--t-name) var(--text);color:var(--mark);margin-bottom:4px}
+.its .buttons,.bdm .buttons{padding-top:14px}
+.its .button,.bdm .button{flex:0 1 auto;height:var(--tap);border-radius:24px;padding:0 20px;font:var(--t-name) var(--text);letter-spacing:0;display:flex;align-items:center;justify-content:center}
+.bdm{border-radius:28px;box-shadow:inset 0 0 0 1px var(--field-line);padding:16px var(--in) 18px;margin-top:var(--gap)}
+.bdm p{font:var(--t-read) var(--text);white-space:pre-line;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.bdm .button{--button:var(--other);--button-ink:var(--ink);--under:transparent;box-shadow:none}
+.lender{--r:28px;padding:16px var(--in) 14px;margin:0}
+.lender+.lender{margin-top:var(--gap)}
+.lender h3{font:var(--t-name) var(--text);margin-bottom:6px}
+.fact{display:block;width:100%;text-align:left;padding:7px 0;overflow-wrap:anywhere}
+.fact .x{font:var(--t-read) var(--text);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fact[aria-expanded=true] .x{display:block}
+.fact .src{display:block;color:var(--quiet);margin-top:2px}
+.fact .src b{color:var(--ink)}
+.lender .nothing{color:var(--quiet);padding-bottom:4px}
+.file-side section{margin-top:30px}.file-side button.more{margin:0;min-height:var(--tap)}
+.file-side h2{font:var(--t-question) var(--big);letter-spacing:-.01em;margin-bottom:10px}
+.dashed{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--gap)}
+.dashed span{min-height:var(--bar-h);border-radius:var(--r-bar);padding:12px 16px;outline:1.5px dashed var(--dash);outline-offset:-1.5px;font:var(--t-small-bold) var(--text);overflow-wrap:anywhere}
+.dashed i{font-style:normal;font-weight:400;color:var(--quiet)}
+.rates .rate{min-height:0;--r:28px;padding:14px var(--in)}
+.stands{font:var(--t-read) var(--text);margin:2px 0 8px;overflow-wrap:anywhere}
+.on-file .since{min-height:0;margin:2px 0 4px}
+.dates{--r:var(--r-small);padding:10px 0}
+.dates li{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:8px var(--in);align-items:baseline}
+.dates b{font:var(--t-name) var(--text)}
+.dates .soon b{color:var(--open-ink)}.dates .late b{color:var(--late-ink)}
+.said-one{--r:28px;padding:14px var(--in) 15px;display:grid;grid-template-columns:1fr auto;gap:0 12px;overflow-wrap:anywhere}
+.said-one+.said-one{margin-top:var(--gap)}
+.said-one b{font:var(--t-name) var(--text);white-space:pre-line}
+.said-one span{color:var(--quiet)}
+.said-one .what,.said-one .became{grid-column:1/-1}
+.said-one .became{color:var(--ink);font:var(--t-small-bold) var(--text);margin-top:2px;white-space:pre-line}
+.file-side .wide{width:100%;margin-top:30px;height:64px;border-radius:32px;--button:var(--other);--button-ink:var(--ink);--mark:var(--ink);--under:var(--other-under);box-shadow:inset 0 -9px 12px -9px var(--under)}
+.file-side .wide.asks{--button:var(--label);--button-ink:var(--label-ink)}
+.pile .rate{margin-top:var(--gap)}
+@media (max-width:389px){.near{font-size:15px}#type{padding:0 16px}}
+@media (min-width:1000px){.file-side .wide{width:auto}}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.doors:has([hidden]){grid-template-columns:1fr}
+.doors .door{--r:calc(var(--row-h)/2);height:var(--row-h);font:var(--t-name) var(--text);text-align:center;transition:scale var(--settle) var(--spring)}
+.doors .door:active{scale:.97;transition-duration:var(--press)}
+.tool{display:none}
+.on-tool .home-only,.on-tool .file-only,.on-tool .cluster,.on-tool footer{display:none!important}
+.on-tool .top .home i{display:block}
+.on-tool main{padding-bottom:calc(var(--low) + var(--talk) + 52px)}
+[data-tool=timeline] #timeline,[data-tool=payment] #payment{display:block;margin:0}
+.tool-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:12px}
+.tool-head .headline{flex:1;font-size:36px}
+.tool-head .near{padding:0 18px;color:var(--ink)}
+.tool .lead{height:auto;opacity:1;padding-bottom:4px}
+.track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;margin:14px calc(50% - 50vw) 0;padding:0 calc(50vw - 50%) 12px;scrollbar-width:none;--w:184px;--h:118px;--g:8px}
+.track::-webkit-scrollbar{display:none}
+.day{flex:none;width:calc(var(--wide)*var(--w) + (var(--wide) - 1)*var(--g));margin:0 5px!important}
+.up,.down{display:grid;grid-template-columns:repeat(var(--wide),var(--w));grid-template-rows:repeat(var(--rows),var(--h));gap:var(--g)}
+.hang{--r:30px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;color:var(--ink)}
+.hang b{font:700 22px/26px var(--big);letter-spacing:-.01em;color:var(--mark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px;margin-bottom:-4px}
+.hang i{font:var(--t-small-bold) var(--text);font-style:normal;color:var(--late-word)}
+.hang span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.day.past .hang{--mark:var(--quiet);color:var(--quiet)}
+.dot{position:relative;height:66px;display:flex;justify-content:center}
+.dot::before,.gap::before{content:"";position:absolute;left:-5px;right:-5px;top:19px;height:6px;background:var(--bar-off-fill)}
+.day.past .dot::before,.gap.past::before{background:var(--ink)}
+.dot::after{content:"";position:absolute;top:13px;left:calc(var(--w)/2 - 9px);right:calc(var(--w)/2 - 9px);height:18px;border-radius:9px;background:var(--field-line)}
+.dot.late::after{background:var(--late-ink)}.dot.you::after{background:var(--open-ink)}
+.dot span{position:sticky;left:var(--edge);right:var(--edge);align-self:flex-end;padding:0 10px 8px;font:var(--t-small-bold) var(--text);white-space:nowrap}
+.day.past .dot span{color:var(--quiet)}
+.day.now .dot::after{left:0;right:0;top:3px;height:38px;border-radius:19px;background:var(--said)}
+.day.now .dot span{z-index:1;align-self:flex-start;padding:12px 14px 0;color:var(--said-ink)}
+.gap{position:relative;flex:none;min-width:52px;padding:0 10px;display:flex;justify-content:center}
+.gap{margin-top:var(--up);height:66px}.gap::before{left:-5px;right:-5px}
+.gap span{align-self:flex-end;padding-bottom:8px;color:var(--quiet);white-space:pre}
+.paid{--r:var(--r-front);padding:20px var(--in) 20px;margin-top:14px;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.figure{font:700 60px/64px var(--big);letter-spacing:-.03em;color:var(--open-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.figure.two{font-size:34px;line-height:40px;display:flex;align-items:baseline;gap:10px;white-space:normal}.figure.two small{font:var(--t-small) var(--text);letter-spacing:0;color:var(--way-note)}
+.figure.empty{opacity:.45}
+.unit-line{display:flex;justify-content:space-between;gap:12px;font:var(--t-name) var(--text);margin-top:2px}.unit-line b{font-weight:600}.unit-line span{font:var(--t-small-bold) var(--text);color:var(--way-note);align-self:center}
+.basis{color:var(--way-note);margin-top:8px;text-wrap:pretty}
+#pay{display:grid;gap:var(--gap);margin-top:var(--gap)}
+#pay>*{margin:0}
+.switch{display:flex;height:56px;border-radius:28px;padding:4px;background:var(--other)}
+.switch button{flex:1;height:48px;border-radius:24px;text-align:center;font:var(--t-name) var(--text);color:var(--quiet)}
+.switch [aria-pressed=true]{background:light-dark(#FFFFFF,#3A3A40);color:var(--ink);box-shadow:0 2px 6px var(--button-shadow)}
+.num{align-items:center;padding:0 8px 0 24px;gap:10px;cursor:text;min-height:60px;border-radius:30px;margin:0}
+.num span{color:var(--quiet);font:var(--t-field) var(--text);white-space:nowrap}
+.num input{flex:1;width:0;height:60px;border:0;outline:0;background:none;color:inherit;text-align:right;font:var(--t-question) var(--big);padding:0 16px 0 0}
+.num input::placeholder{color:var(--quiet);opacity:.55;font-weight:400}
+.num em{font-style:normal;font:var(--t-question) var(--big);color:var(--quiet);margin-left:-14px;padding-right:16px}
+.num .unit{position:static;width:48px;height:48px;border-radius:24px;background:var(--other);text-align:center;font:var(--t-name) var(--text)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pair .num{padding-left:20px}
+.hint-line{color:var(--quiet);padding:6px var(--in) 8px}
+#pay-lenders .chips{margin:0;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}#pay-lenders .chip{text-decoration:none}#pay-lenders .chip[aria-pressed=false]{background:var(--other);outline:0;color:var(--ink)}#pay-lenders .chip[aria-pressed=true]{background:var(--said);color:var(--said-ink)}
+@media (min-width:1000px){.tool{max-width:576px;margin:0 auto!important}#timeline{max-width:none}.tool .lead{position:static;padding:0 var(--in)}.doors{width:var(--left)}#pay .num{width:auto}}
+</style>
+<style id="quick-style">
+.quick-door{--r:calc(var(--row-h)/2);display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:var(--row-h);margin-top:var(--gap);padding:0 var(--in);font:var(--t-name) var(--text);transition:scale var(--settle) var(--spring)}
+.quick-door:active{scale:.97;transition-duration:var(--press)}
+.quick-door span{color:var(--mark);white-space:nowrap}
+[data-tool=quick] #quick{display:block;margin:0}
+.ones{--r:var(--r-small);margin-top:14px;padding:10px 0}
+.ones li{display:grid;grid-template-columns:72px 1fr}
+.ones button{min-height:64px;padding:11px 0;align-content:start}
+.tick{display:grid;justify-items:center}
+.tick svg{width:28px;height:28px;border-radius:50%;background:var(--label);fill:none;stroke:var(--label-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:scale var(--settle) var(--spring),background var(--fade)}
+.tick:active svg{scale:.84;transition-duration:var(--press)}
+.tick[aria-checked=false] svg{background:none;stroke:none;box-shadow:inset 0 0 0 1.5px var(--dash)}
+.ones .words{padding-right:var(--in);overflow-wrap:anywhere}
+.ones .words b{display:block;font:var(--t-name) var(--text);text-wrap:pretty}
+.ones .words span{display:block;font:var(--t-small-bold) var(--text);color:var(--label);margin-top:2px;text-wrap:pretty}
+.ones [aria-expanded=false] .opens::after{content:"\203a";padding-left:5px}
+.ones .words .know{font:var(--t-small) var(--text);color:var(--quiet);margin-top:6px;white-space:pre-line}
+.ones .off .words>*{color:var(--quiet)}
+.go-all{display:block;width:100%;height:64px;border-radius:32px;margin-top:var(--gap)}
+.go-all:disabled{background:var(--other);color:var(--quiet);cursor:default;scale:1}
+#quick .more{text-align:center;text-wrap:balance}
+.has-dock .black{z-index:31}      
+@media (min-width:1000px){.quick-door{width:var(--left)}}
+</style>
 </head>
 <body>
 <header class="top">
-  <button class="home" id="home" type="button"><i aria-hidden="true">‹</i>Where we stand</button>
+  <button class="home" id="home" type="button"><i aria-hidden="true">‹</i><span>Where we stand</span></button>
   <span class="when" id="when"></span>
   <span class="left" id="left" aria-hidden="true"></span>
 </header>
@@ -455,6 +645,8 @@ main{padding-bottom:var(--section)}
     <form class="field home-only" id="tell" hidden><textarea rows="1" maxlength="2000" placeholder="Tell any file something" aria-label="Tell any file something: its number, then what you want done" enterkeyhint="done"></textarea><button class="button is-said">Save</button></form>
     <div class="found home-only" id="found"></div>
     <div class="home-only" id="told"></div>
+    <button class="quick-door bubble is-open home-only" id="quick-door" type="button" hidden><b></b><span>with our pick</span></button>
+    <nav class="doors home-only" id="tools" aria-label="More" hidden><button class="door bubble is-other" data-to="timeline" type="button">Timeline</button><button class="door bubble is-other" data-to="payment" type="button">Payment</button></nav>
   </section>
 
   <section class="home-only" id="work-part" hidden>
@@ -480,6 +672,25 @@ main{padding-bottom:var(--section)}
   </section>
 
   <div class="file-side file-only" id="file"></div>
+
+  <section class="tool" id="timeline"><div class="tool-head"><h1 class="headline">Timeline</h1><button class="near bubble is-other" id="to-today" type="button" hidden>Today</button></div><p class="lead">Your files and you on top, the rest below the line.</p><div class="track" id="track"></div></section>
+
+  <section class="tool" id="payment"><div class="tool-head"><h1 class="headline">Payment</h1></div>
+    <div class="paid bubble is-open" id="paid" role="status"></div>
+    <form id="pay" autocomplete="off">
+      <div class="switch" data-of="kind"><button type="button" data-v="mortgage">Mortgage</button><button type="button" data-v="price">Price</button></div>
+      <label class="field num"><span id="pay-what">Mortgage</span><input id="pay-amount" inputmode="decimal" enterkeyhint="next" maxlength="14" placeholder="450,000"></label>
+      <label class="field num" id="pay-down-line" hidden><span>Down payment</span><input id="pay-down" inputmode="decimal" enterkeyhint="next" maxlength="14" placeholder="10% or 50,000"><button type="button" class="unit" id="pay-unit">%</button></label>
+      <div class="pair"><label class="field num"><span>Rate</span><input id="pay-rate" inputmode="decimal" enterkeyhint="next" maxlength="6" placeholder="4.29"><em>%</em></label><label class="field num"><span>Years</span><input id="pay-years" inputmode="decimal" enterkeyhint="done" maxlength="5" placeholder="25"></label></div>
+      <div class="switch" data-of="product"><button type="button" data-v="fixed">Fixed</button><button type="button" data-v="variable">Variable</button></div>
+      <div id="pay-lenders" hidden><p class="hint-line">Which lender? It decides how the interest is compounded.</p><div class="chips"></div></div>
+      <div id="pay-first" hidden><p class="hint-line">Over 25 years and insured: a first home or a new build?</p><div class="switch" data-of="eligible"><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <div class="switch" data-of="every"><button type="button" data-v="month">Monthly</button><button type="button" data-v="weeks">Every two weeks</button></div>
+    </form></section>
+
+  <section class="tool" id="quick"><div class="tool-head"><h1 class="headline">Quick ones</h1></div><p class="lead">Our pick stands under each. Take the tick off what you want to look at by itself.</p>
+    <ul class="ones bubble is-other" id="ones"></ul><template id="tick-mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8.6 14.5l3.7 3.7 7.3-8"/></svg></template>
+    <button class="button is-said go-all" id="go-all" type="button"></button><p class="more" id="go-all-say"></p></section>
 </main>
 <footer class="more"><p id="brand"></p><p id="who"></p><button id="sign-out" type="button" hidden>Sign out</button></footer>
 
@@ -487,6 +698,25 @@ main{padding-bottom:var(--section)}
   <div class="now" id="now"></div>
   <ul class="answers" id="answers" hidden></ul>
 </aside>
+
+<section class="sheet" id="sheet" aria-label="Your assistant" hidden>
+  <header class="sheet-top"><button id="sheet-back" type="button"><i aria-hidden="true">‹</i>Back</button><span id="sheet-about"></span></header>
+  <form class="field" id="say"><textarea rows="1" maxlength="2000" placeholder="Type it here" aria-label="Type it here instead of talking" enterkeyhint="send"></textarea><button class="button asks">Say it</button></form>
+  <p class="hint" id="hint" role="status"></p>
+  <div id="says"></div>
+  <button class="more" id="clear-says" type="button" hidden>Clear</button>
+</section>
+<section class="ear bubble is-said" id="ear" aria-label="Recording" hidden>
+  <div class="head"><span class="secs" id="secs">0:00</span><span id="ear-about"></span></div>
+  <p class="tip" id="tip" role="status" hidden></p>
+  <div class="level" id="level" aria-hidden="true"></div>
+  <button class="away" id="throw" type="button">Throw away</button>
+</section>
+<nav class="dock" id="dock" aria-label="Talk to your assistant" hidden>
+  <button class="near" id="type" type="button">Or type</button>
+  <button class="talk" id="talk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="mic"><rect class="full" x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></g><rect class="stop full" x="6" y="6" width="12" height="12" rx="3" hidden/></svg><span>Talk</span></button>
+  <button class="near bubble is-other" id="replies" type="button" hidden>Replies</button>
+</nav>
 <p class="sr" id="aloud" role="status"></p>
 
 <script id="motion">
@@ -520,19 +750,284 @@ const Motion=(()=>{
 })();
 </script>
 
+<script id="cards">
+"use strict";
+const Cards = (() => {
+  const TOPICS = [
+    ["5% (?:of|on|to) (?:the first )?\\$500,000|minimum down|min(?:imum)? \\d+% down", "how much down|least .{0,14}down"],
+    ["gift(?:ed)? (?:of )?equity", "gift(?:s|ed|ing)? (?:of |the |his |her |their |some )*equity", 1],
+    ["no stress test|no gds|contract[- ]rate qualif\\w+|contract rate(?! ?(?:\\+|plus|or))", "(?:no|without|skips?|(?:doesn't|don't|won't) (?:do|need|have|use)|avoids?) (?:the |a |any )?stress[- ]test"],
+    ["which year counts|(?:2|two)[- ]y(?:ea)?rs?[- ]av(?:era)?ge?|most recent year|lower year|lesser of", "which (?:year|income)|last year|one year was|big jump|year over year|good year|bad year|what year"],
+    ["\\+ ?\\d+ ?bps|rate premium|pricing add-ons|premium applies|\\+0\\.\\d+%|additional \\d+ bps", "charge more|higher rate|(?:extra|more|premium|bump|add[- ]?on) (?:on|to|for) the rate|rate (?:premium|bump|add)|more expensive"],
+    ["appreciat\\w*|as[- ]improved", "went up in value|gone up|worth more"],
+    ["reverse mortgages?|reverse", "", 1],
+    ["(?<!months'? )(?<!simple )interest[- ]only", "", 1],
+    ["second mortgages?|2nd (?:mortgages?|position)|second position", "", 1],
+    ["rrsps?|rsps?|fhsa|home buyers'? plan|hbp"],
+    ["ownership|part owner|owners? (?:and|totalling)", "owns? (?:only )?(?:half|part|a share|\\d+ ?(?:%|percent))|business partners?|(?:has|with) a partner"],
+    ["signs?|signed|signatures?|guarantee agreement", "have to sign|needs? to sign"],
+    ["payments? (?:changes?|fluctuates?|adjusts?|moves?|is adjusted)|fixed payment|adjustable payment", "payments? (?:move|change|go|goes|going|stay)s?"],
+    ["helocs?|lines? of credit|locs?|readvanceable|revolving", "", 1],
+    ["revolving|the line|line max|line[- ]of[- ]credit (?:products|portion)|loc portion", "(?:on|with) (?:the|a) line|(?:be|as) (?:the |a )?line|line on it"],
+    ["beacons?|[5-7]\\d\\d\\+|(?:credit )?scores?|(?<!lines? of )credit|bureaus?", "fico|equifax|transunion"],
+    ["bankrupt\\w*|(?:consumer )?proposals?|credit counsell?ing|collections?|judge?ments?|write[- ]?offs?", "", 1],
+    ["bfs|self[- ]?employ\\w*|business for self|sole[- ]prop\\w*|incorporated|stated income|t1 generals?|gross[- ]?ups?", "own (?:business|company)|business owners?|has a business|corporations?|entrepreneurs?", 1],
+    ["add[- ]?backs?|deductions?|write[- ]?downs?|capital cost"],
+    ["(?:gds|tds)(?:/tds)?s?|(?:debt )?ratios?|debt[- ]servic\\w*", "servic(?:e|es|ing)"],
+    ["gift(?:s|ed|ing)?|gifted equity", "(?:from|by) (?:the |their |his |her |an? )?(?:parents?|mom|dad|mother|father|family|uncles?|aunts?|grandparents?|brothers?|sisters?)"],
+    ["immediate family|close family|family members?|parents?|grandparents?|siblings?|relatives?|related individual", "uncles?|aunts?|cousins?|brothers?|sisters?|grandma|grandpa|in[- ]laws?|mom|dad"],
+    ["\\d+[- ]days?\\b.{0,24}(?:history|deposit|before|statement)|on deposit|deposited|accumulated", "(?:sit|be|stay|been|already) in (?:the|his|her|their) (?:account|bank)|in the account|seasoned|how far back|how many days of|90 days"],
+    ["down ?payments?|own resources|own savings|minimum down", "(?:how much|money|percent|%|\\d) down|put down|dp"],
+    ["borrowed|flex ?down|non[- ]traditional", "borrow(?:s|ing)? (?:the |his |her |their |some |part )?(?:of )?(?:the )?(?:down|it)", "", 1],
+    ["ltvs?|loan[- ]to[- ]value|%? of the (?:home's |property )?value", "how high|how much of the value|what(?:'s| is) the max(?:imum)?(?! (?:loan|size|amount|number|age|rental|mortgage))|how far can|(?:how much|percent|%|\\d) down"],
+    ["insured|insurable|high[- ]ratio|low[- ]ratio|(?:default|mortgage) insurance|premiums?"],
+    ["uninsur\\w*|conventional"],
+    ["rentals?|rent|rented|tenants?|leases?|investment propert\\w*|investor propert\\w*|non[- ]owner[- ]occupied", "renters?|landlords?|renting|rents|basement", 1],
+    ["add(?:ed)?[- ]?(?:backs?|to[- ]income)|offsets?|surplus|shortfall|worksheets?|\\d+% (?:of|rental) (?:the |gross |verified |actual )*(?:rents?|rental)|gross rent(?:al income|s)?|rental income", "(?:how much|all|half|whole|percent|%) (?:of )?(?:the |his |her |their )?rent|(?:use|count|add|take|do with|happens to) (?:in )?(?:the |his |her |their )?rents?|rent counts?|whole rent|the extra|make money|cash ?flows?"],
+    ["non[- ]subject|other (?:owned )?rentals?", "(?:other|another|existing|current|first|second) (?:rentals?|property|house|condo|place)|keeps? (?:his|her|the|their)|already (?:has|owns)|rents? (?:it|his|her|the) ?(?:old )?(?:out|house|condo|place)?", 1],
+    ["subject (?:investor |standalone )?(?:property|rental)|stand[- ]?alone rental", "buy(?:s|ing)? a rental|rental purchase", 1],
+    ["(?<!non[- ])condos?|condominiums?|strata|apartments?|micro[- ]condos?|studios?", "", 1],
+    ["sq\\.? ?f(?:ee)?t|square (?:feet|foot|footage)|sqft", "size|small(?:est)?(?! (?:mortgage|loan|limit|amount|rental))|tiny"],
+    ["acres?|acreages?|rural|farms?|hobby farms?|agricultur\\w*|outbuildings?|septic|cisterns?|land", "", 1],
+    ["penalt\\w*|ird|interest rate differential|pay[- ]?outs?|paid out|reinvestment fees?|(?:3|three) months'? (?:simple )?interest", "break(?:s|ing)?|broke|broken|get(?:s|ting)? out|got out|leave early|early", 1],
+    ["pre[- ]?pay\\w*|lump[- ]sums?|privileges?|\\d\\d/\\d\\d", "extra payments?|how much extra|pay (?:down|extra|off)|double up|prepayments?|prepays?"],
+    ["amorti[sz]\\w*|amorts?|(?:25|30|35|40)(?:[- ]?(?:yrs?|years?)\\b(?!'?s? fixed| fixed| term))", "(?<=years? |yrs? )am\\b|how many years"],
+    ["refinanc\\w*|refis?|eto|equity take[- ]?outs?|cash[- ]?outs?|take[- ]?outs?", "take (?:out|equity)|pull(?:s|ing)? (?:out |some )?(?:of )?(?:the )?equity|consolidat\\w*", 1],
+    ["variable|adjustable|arm|vrm|virm", "floating|prime (?:goes|moves|changes|drops)"],
+    ["conver(?:t|ts|sion|sions|tible)|lock(?:ing)?[- ](?:me |him |her |it )?in|switch to a fixed|can switch", "switch (?:to|into) (?:a )?fixed", 1],
+    ["compound\\w*|calculated (?:semi-annually|monthly)|not in advance"],
+    ["bureau payment|existing (?:secured )?(?:loc|lines?|debts?)|qualifying (?:a|an|the) .{0,24}line|line (?:of credit )?qualifying|outstanding balance", "what payment|keep(?:s|ing)? (?:his|her|the|their|a|an) (?:heloc|line|loan)|count the payment"],
+    ["no minimum|down to under", "(?:doesn't|don't|won't) care|no score|(?:bad|terrible|awful|rough|bruised|poor) credit|any score|bruised"],
+    ["after (?:year 5|the (?:5th|fifth))|longer term|terms? (?:over|longer than|of) 5 years|(?:5th|fifth) anniversary", "(?:[6-9]|1[0-9]) years? in(?:to)?\\b|(?:in )?(?:his |her |the )?year [6-9]\\b|(?:sixth|seventh|eighth) year|(?:[6-9]|10)[- ]years? (?:fixed|term|closed)|(?:past|after|over) (?:year )?(?:5|five)\\b(?! (?:rental|prop|hundred|thousand))"],
+    ["port|ports|ported|porting|portable|portability|assum(?:able|ption)", "(?:take|bring|move) (?:the |his |her |their |it )?(?:mortgage |rate )?(?:with (?:him|her|them)|over to|to (?:the|a|his|her|their) (?:new|next))", "", 1],
+    ["rate holds?|pre[- ]?approvals?|pre[- ]?approved|float[- ]?downs?", "hold(?:s|ing)?(?! (?:compan|corp|co\\b))", 1],
+    ["new(?:ly)?[- ]?(?:builds?|built|construction)|construction|builders?|progress[- ](?:draws?|advances?)|draws?|new home warranty|assignments?", "", 1],
+    ["improvements?|renovat\\w*|renos?|purchase plus", "", 1],
+    ["new to canada|newcomers?|work permits?|(?:permanent|temporary) residents?|landed", "immigra\\w*|just moved (?:here|to canada)|\\bpr\\b", 1],
+    ["non[- ]residents?|foreign (?:buyers?|workers?)", "lives? (?:outside|abroad|overseas)", 1],
+    ["irb|income replacement|vac|veterans?|disabilit\\w*|long[- ]term disability", "vets?", 1],
+    ["military|caf|dnd|armed forces|relocat\\w*|postings?", "soldiers?|posted", 1],
+    ["pensions?|cpp|oas|rrifs?|annuit\\w*|retire\\w*", "", 1],
+    ["child (?:tax |care )?(?:benefits?|credits?)|ccb", "child tax|baby bonus", 1],
+    ["child support|spousal|alimony|support (?:income|payments?|received|paid)|separat(?:ion|ed)|divorc\\w*", "", 1],
+    ["probation\\w*|new jobs?|letters? of employment|job letters?", "just started|started (?:a )?new", 1],
+    ["hourly|part[- ]time|overtime|bonus\\w*|commission(?:s|ed)?|seasonal|casual|guaranteed hours|second jobs?|tips", "", 1],
+    ["maternity|parental|return(?:ing)?[- ]to[- ]work|mat leave|employment insurance", "on leave|pregnan\\w*", 1],
+    ["guarant(?:or|ors|ee|ees)|co[- ]?sign\\w*|co[- ]?borrowers?|(?:off|on) title", "", 1],
+    ["second(?:ary)? (?:homes?|residences?)|vacation|cottages?|cabins?|recreational", "", 1],
+    ["mobile homes?|manufactured|modular|mini[- ]?homes?|leased land|leaseholds?", "trailers?", 1],
+    ["duplex\\w*|triplex\\w*|four[- ]?plex\\w*|multi[- ]?units?|(?:\\d ?(?:-|to) ?)?\\d[- ]units?|legal suites?|suites?", "basement(?: suites?)?", 1],
+    ["owner[- ]occupied|occupy", "(?:he|she|they)(?:'s|'re| is| are)? (?:lives?|living) (?:in|there)|own home"],
+    ["apprais\\w*|avm|valuations?"],
+    ["closing costs?"],
+    ["stress[- ]?test\\w*|qualifying rates?|benchmark|contract (?:rate )?(?:\\+|plus) ?2", "qualify(?:ing)? at|what rate"],
+    ["qualif(?:y|ies|ied|ying)"],
+    ["condo fees?|strata fees?|heat|heating|property tax(?:es)?"],
+    ["first[- ]time (?:home ?)?buyers?|fthb", "first (?:home|house)|never owned", 1],
+    ["stated(?:[- ]income)?|without traditional income|low doc|alt\\.? a\\b|declared income|no income documents", "no (?:income )?docs?|can't prove", 1],
+    ["(?:discharge|transfer|set-up|lender|commitment|statement|administration|reinvestment) fees?|fees?", "costs?"],
+    ["(?:outside|from outside|earned outside) canada|foreign|abroad|cross-border", "back in (?!the\\b|\\d)[a-z]+|overseas|another country|(?:in|from) the (?:states|us)|american?|united states|india|china|philippines"],
+    ["declared income|qualifying income|earned income|min(?:imum)?\\b.{0,24}\\bincome|income under", "look at (?:the |his |her |their )?income|needs? (?:some |any |an |to have )?income|enough income|without (?:an |any )?income"],
+    ["commercial(?: use| space)?", "mixed[- ]use|retail|store ?front|shop"],
+    ["assignments?|assignment agreement", "tak(?:es?|ing) over (?:a |an |the |some\\w*|another)"],
+    ["(?:less than|under) (?:2|two) years|less[- ]than[- ]2[- ]year|newer entrepreneurs|recently self[- ]employed", "(?:only |just )?(?:for )?(?:\\d|1[0-9]|2[0-3]) months? (?:in business|self|bfs)|(?:self[- ]?employed|bfs|in business)(?: for)?(?: only| just)? (?:(?:\\d|1[0-9]|2[0-3]) months|(?:1|one|a) year)|just started (?:his|her|the|a) (?:own )?(?:business|company)"],
+    ["max(?:imum)? (?:loan|mortgage|price|value)|min(?:imum)? (?:loan|mortgage|price|value)|loan (?:amounts?|sizes?|\\$[\\d,]+)|min(?:imum)? \\$[\\d,]+|minimum limit|(?:price|value)s?(?: or (?:price|value))? (?:must be |is )?(?:under|below|less than|<)", "(?:largest|biggest|smallest|lowest|minimum|max(?:imum)?) (?:mortgage|loan|limit|amount|size)|how much (?:can|will|do) (?:he|she|they|i|we|you) (?:borrow|get|lend)|how much can the (?:house|home|place|price)|(?:house|home|place) costs?|how expensive|price (?:limit|cap)|largest|biggest|how much (?:can|will|do) (?:he|she|they|i|we|you) (?:borrow|get)"],
+    ["switch(?:es)?|switch-in|transfers?|collateral", "switching|switched|transferr(?:ing|ed)|mov(?:e|ing) (?:it |the mortgage |them |him )?over|coming over|from another (?:bank|lender)", "", 1],
+    ["renewals?|renew(?:s|ed|ing)?|maturity|blend\\w*"],
+    ["bridge|bridging", "", 1],
+    ["cash ?backs?", "", 1],
+    ["net worth|liquid assets?|assets?", "pile of money|(?:lots?|tons?|plenty|loads?) of (?:money|cash|assets|savings)|no (?:job|income)\\b(?! (?:docs?|proof))|wealthy|rich|asset rich|sitting on (?:cash|money)", 1],
+    ["private sales?|non[- ]arm'?s[- ]length|arm'?s[- ]length|mls", "from (?:a )?(?:relative|friend)|no realtor", 1],
+    ["needs the signed|signed .{0,24}agreement|pay ?stubs?|noas?|t4a?s?|bank[- ]statements?|documents?|docs", "papers?|paperwork|send in|what do (?:i|we|they|you|he|she) (?:send|need|submit)|need from (?:him|her|them)|what's needed"],
+    ["lending areas?|populations?|remote|km|kms", "small towns?|how far"],
+    ["student loans?|credit cards?|auto loans?|instal?ment\\w*|unsecured", "car loans?|car payments?", 1],
+    ["max(?:imum)? (?:\\d+ )?(?:rentals?|doors|properties)|doors|portfolio", "how many (?:properties|rentals|doors|houses)|(?:two|three|four|five|six|seven|\\d+) (?:other )?(?:rentals|rental properties|properties|doors|houses)"],
+    ["cra|tax arrears|income tax(?:es)?"],
+    ["front ?line|teachers?|nurses?|police|firefighters?|paramedics?", "cops?|fireman|firemen", 1],
+    ["physicians?|doctors?|dentists?|veterinarians?|medical|professionals?", "surgeons?|residents?(?= doctor)|animal (?:doctors?|clinics?)", 1],
+    ["airbnb|short[- ]term rentals?", "", 1],
+    ["holdcos?|holding compan\\w*|numbered compan\\w*|family trusts?", "", 1],
+  ];
+  const EMPTY = new Set(("a an the is are was be been am do does did done can could will would should may might must has have had having if so as at by to of in on or and but not no yes for from with without about into over under than then that this these those there here it its they them their he she his her we our us you your i me my mine who whom whose what whats which where when why how much many any some all every each other others another one ones more most least very just only also too still yet now today ok okay please tell show give get gets got go goes going take takes taking accept accepts accepting allow allows allowed like likes want wants need needs know ask asks say says said use uses used using let lets put puts look looks work works working "
+    + "lender lenders bank banks policy policies rule rules guideline guidelines mortgage mortgages client clients borrower borrowers people person someone somebody guy guys buyer buyers customer deal deals file files property properties house houses home homes thing things stuff question max maximum min minimum rate rates percent dollars year years yr month months amount amounts income incomes money loan loans figure figures fly flies sit sits uh um hey yeah like going gonna wanna only count counts happen happens square feet foot").split(" "));
+  const word = (s, how = "i") => new RegExp(`(?<![a-z0-9])(?:${s})(?![a-z0-9])`, how), safe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const topics = TOPICS.map(([card, his, kind]) => ({ kind: !!kind, card: word(card), all: word(card, "gi"), ask: word(his ? `${card}|${his}` : card, "gi"), mark: card }));
+  const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019]/g, "'").replace(/[\u2010-\u2015]/g, "-");
+  const stem = w => w.length > 4 ? w.replace(/(?:ies|ing|ed|es|s|y)$/, "") : w;
+  const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "), TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+  const point = s => s.replace(/\b([a-z0-9]+) point ([a-z0-9]+)(?= million)/g, (m, a, b) => { const v = w => ONES.includes(w) ? ONES.indexOf(w) : +digits(w), x = v(a), y = v(b); return x > 0 && y >= 0 ? `${x}.${y}` : m; }).replace(/\b(\d\.\d+) million/g, (m, a) => String(Math.round(a * 1e6)));
+  function digits(s) {
+    const val = w => ONES.includes(w) ? ONES.indexOf(w) : TENS.includes(w) ? 20 + 10 * TENS.indexOf(w) : -1, out = [], w = s.split(/(\s+|(?<=[a-z])-(?=[a-z]))/);
+    for (let i = 0; i < w.length; i += 2) {
+      let v = val(w[i]), k = i; if (v < 0 || w[i] === "one" && !/^(?:hundred|thousand|million|years?|months?|units?|percent)$/.test(w[i + 2] || "")) { out.push(w[i], w[i + 1] || ""); continue; }
+      for (let j = i + 2; j < w.length; j += 2) {
+        const x = w[j], n = val(x); if (x === "hundred") v *= 100; else if (x === "thousand") v *= 1000; else if (x === "million") v *= 1e6; else if (x === "and" && v % 100 === 0 && v && val(w[j + 2] || "") >= 0) continue;
+        else if (n > 0 && n < 10 && v >= 1e6 && v % 1e6 === 0) v += n * 1e5; else if (n > 0 && n < 10 && v % 10 === 0 && v % 100 >= 20) v += n; else if (n >= 10 && v >= 100 && v % 100 === 0) v += n; else if (n > 0 && v >= 100 && v % 100 === 0) v += n; else if (n >= 10 && v >= 3 && v <= 9) v = v * 100 + n; else break; k = j;
+      }
+      out.push(String(v), w[k + 1] || ""); i = k;
+    }
+    return out.join("");
+  }
+  const BESIDE = "rates?|lenders?|polic(?:y|ies)|compar\\w*|pricing|prices?|ltv";
+  const LETTER = { ay: "a", eh: "a", be: "b", bee: "b", see: "c", sea: "c", dee: "d", ee: "e", ef: "f", eff: "f", gee: "g", eye: "i", jay: "j", kay: "k", el: "l", ell: "l", em: "m", en: "n", oh: "o", owe: "o", pee: "p", cue: "q", queue: "q", are: "r", our: "r", ar: "r", es: "s", ess: "s", tea: "t", tee: "t", you: "u", vee: "v", ex: "x", why: "y", zed: "z", zee: "z" };
+  const sound = s => { const x = s.replace(/[^a-z]/g, "").replace(/ph/g, "f").replace(/ck/g, "k").replace(/sch|sh|ch|[tc]i(?=[aou])/g, "S").replace(/x/g, "ks").replace(/c(?=[eiy])/g, "s").replace(/[cq]/g, "k").replace(/g/g, "j").replace(/z/g, "s").replace(/v/g, "f").replace(/d/g, "t").replace(/b/g, "p"); return ((/^[aeiou]/.test(x) ? "a" : x[0] || "") + x.slice(1).replace(/[aeiouhwy]/g, "")).replace(/(.)\1+/g, "$1"); };
+  const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.length === b.length ? a.slice(i + 1) === b.slice(i + 1) : a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1); };
+  let common = new Set();
+  function heard(text) {
+    const w = text.match(/[a-z0-9]+(?:'[a-z]+)?/g) || []; let best = null;
+    for (const c of lenders) for (const n of c.names) if (n[0] !== "~") {
+      const flat = plain(n).replace(/[^a-z0-9]/g, ""), key = sound(flat), short = /^[A-Z]{2,5}$/.test(n);
+      for (let i = 0; i < w.length; i++) for (let k = 1, s = "", spelled = ""; k <= 5 && i + k <= w.length; k++) {
+        const x = w[i + k - 1].replace(/'s?$/, ""); s += x; spelled += LETTER[x] || x; if (s.length > flat.length + 6 && spelled.length > flat.length) break;
+        const strange = w.slice(i, i + k).some(y => !common.has(y) && !EMPTY.has(y)), h = sound(s); let p = 0;
+        if (s === flat && k > 1) p = 5; else if (short) { if (k > 1 && spelled === flat) p = 4; } else if (h === key && (key.length > 4 || strange && (key.length > 2 || k === 1 && s.length > 3 && s.at(-1) === flat.at(-1)))) p = 3; else if (strange && key.length > 4 && k <= 3 && near(h, key)) p = 2;
+        if (p && (!best || p > best.p || p === best.p && s.length < best.s.length)) best = { p, c, s, at: w.slice(i, i + k) };
+      }
+    }
+    return best && [best.c, best.at.map(safe).join("[^a-z0-9]+")];
+  }
+  let rows = [], lenders = [], rare = null, todo = [], pay = null;
+  const weigh = n => Math.log(1 + rows.length / (1 + n));
+  function load(cards) {
+    pay = cards?.pay || null;
+    lenders = (cards?.lenders || []).map(c => ({ ...c, names: [c.name, ...(c.also || [])].filter(Boolean).sort((a, b) => b.length - a.length) }));
+    rows = lenders.flatMap(c => (c.sections || []).flatMap(s => { const head = topics.map(x => x.card.test(plain(s.t || ""))); return (s.rows || []).map((r, i) => ({ c, s, r, i, low: plain(r.x), head })); })); todo = [...rows]; rare = null; common = new Set(rows.flatMap(r => r.low.match(/[a-z]+/g) || [])); for (const c of lenders) for (const n of c.names) if (!/ /.test(n)) common.delete(plain(n));
+  }
+  function learn(ms = Infinity) {
+    const from = performance.now(); while (todo.length && performance.now() - from < ms) { const r = todo.pop(), begin = r.low.slice(0, 70); const m = /^(?:your own rule: |\.\.\. ?)?((?:[^:]{2,90}?: ){1,2})/.exec(r.low), lead = m ? m[1] : r.low.slice(0, 42); r.on = topics.map(x => x.card.test(r.low)); r.top = topics.map(x => x.card.test(begin)); r.lead = topics.map(x => x.kind && x.card.test(lead)); }
+    if (!todo.length) rare ??= topics.map((_, k) => weigh(rows.reduce((n, r) => n + (r.on[k] ? 1 : 0), 0))); return !todo.length;
+  }
+  function split(q) {
+    let text = ` ${digits(point(plain(q)).replace(/\ba (?=hundred|thousand|million)/g, "one ").replace(/\b1st\b/g, "first").replace(/(?<!\d),|,(?!\d)/g, " , ").replace(/[?!;]/g, " ").replace(/without (?:an? |any |paying (?:an? |the )?)?(?:penalt\w+|charge)/g, "prepayment")).replace(/ , /g, " ")} `; const whole = text, named = [], all = lenders.flatMap(c => c.names.map(n => [n, c])).sort((a, b) => b[0].length - a[0].length);
+    for (const [n, c] of all) { const w = n[0] === "~" ? new RegExp(`(?<!(?:^|[^a-z])(?:${BESIDE}|the|an?|its|their|this|that)\\s+)(?<![a-z0-9])${safe(plain(n.slice(1)))}(?![a-z0-9])(?!\\s+(?:${BESIDE}|of|table|sheet)(?![a-z]))`, "gi") : word(safe(plain(n)), "gi"); if (!w.test(text)) continue; if (!named.includes(c)) named.push(c); text = text.replace(w, " "); }
+    if (!named.length) { const h = heard(text); if (h) { named.push(h[0]); text = text.replace(word(h[1]), " "); } }
+    for (const c of [...named]) if (named.some(o => o !== c && plain(o.name).startsWith(plain(c.name) + " "))) named.splice(named.indexOf(c), 1);
+    const own = {}, on = topics.flatMap((t, k) => { t.ask.lastIndex = 0; const m = t.ask.exec(text); if (m) own[k] = new RegExp(`(?<![a-z0-9])${safe(stem(m[0]))}`, "i"); return m ? [k] : []; }), left = on.reduce((s, k) => s.replace(topics[k].ask, " "), text);
+    const words = [...new Set((left.match(/[a-z0-9][a-z0-9'%/.-]*[a-z0-9%]|\d/g) || []).map(w => w.replace(/'s$/, "")).filter(w => !EMPTY.has(w) && (w.length > 2 || /\d/.test(w))))].map(w => ({ w, on: new RegExp(`(?<![a-z0-9])${safe(stem(w))}${/^\d/.test(w) ? "(?![a-z0-9])" : stem(w).length < 5 ? "(?:s|es|d|ed|ing|y)?(?![a-z0-9])" : ""}`, "i") }));
+    const drop = (k, own_, other) => { const i = on.indexOf(k); if (i >= 0 && !own_.test(whole) && other.some(o => on.includes(o))) on.splice(i, 1); };
+    drop(LTV, topics[LTV].card, [RATIO, SCORE]); drop(FEES, topics[FEES].card, [PENALTY]);
+    return { named, on, own, words, whole, text };
+  }
+  const NOTHING = /\bnot (?:stated|restated|state|found|covered|mentioned|published|in any|say)\b|\bdoesn't (?:say|state|publish)\b|\bno (?:line|source) \b/, NONE = /\bdoes not offer\b|\bnot (?:applicable|available|done|permitted|accepted|allowed|eligible|offered|considered|possible)\b|\bineligible\b|\bno product\b/;
+  const sure = r => ({ current: 0, likely: 1 }[r.r.c || "current"] ?? 2) + (!r.r.d || /^checked/i.test(r.r.d) ? 3 : 0);
+  const MON = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), when = r => { const d = (r.r.d || "").toLowerCase(), y = /20\d\d/.exec(d), m = MON.findIndex(x => d.includes(x)), n = /\b(0?[1-9]|1[0-2])[/-]20\d\d|20\d\d-(\d\d)/.exec(d); return y ? +y[0] * 12 + (m >= 0 ? m : n ? +(n[1] || n[2]) - 1 : 0) : 0; };
+  const has = (r, name) => r.r.p?.some(x => x.replace("=", "") === name);
+  function figure(whole, on) {
+    const n = rx => { const m = rx.exec(whole); return m ? +(m[1] || m[2]) : 0; }, is = k => on.some(x => topics[x].card.test(k)), all = (r, rx) => [...r.low.matchAll(rx)].map(m => +m[1]);
+    const score = is("beacon") && n(/\b([3-8]\d\d)\b(?! ?(?:sq|feet|foot))/), size = n(/\b(\d{3,4}) ?(?:sq|feet|foot)/), count = n(/\b(\d{1,2}) (?:other |more )?(?:rentals?|rental properties|doors|properties|houses)\b/), years = is("amortization") && n(/\b(25|30|35|40)[- ]?(?:years?|yrs?)/), out = n(/\b(\d) years? (?:out|since|after|from|ago)\b/), share = n(/\b(\d{2,3}) ?(?:%|percent)/), units = n(/\b(\d{1,2})[- ]?(?:units?|plex)\b/), ratio = is("tds") && n(/\b([3-9]\d)\b(?! ?(?:years?|yrs?|days?))/);
+    return r => {
+      let f = 1; const set = (ok, yes, no) => { f *= ok ? yes : no; };
+      if (score && r.on[SCORE]) { const x = all(r, /\b([4-8]\d\d)\b(?!,| ?sq)/g).filter(v => v >= 450); if (/no minimum|under 5\d\d/.test(r.low)) set(true, 1.4); else if (x.length) set(Math.min(...x) <= score, 1.35, .45); else f *= .7; }
+      if (size && r.on[SIZE]) { const x = all(r, /\b(\d{3,4}) ?(?:sq|feet|foot)/g); if (x.length) set(Math.min(...x) <= size, 1.15, 1); }
+      if (count > 1 && r.on[DOORS]) { const x = [...all(r, /(?:max(?:imum)?|up to|more than|own|policy is|rentals?:)[^.;:]{0,24}?\b(\d{1,2})\b/g), ...all(r, /\b(\d{1,2}) (?:rentals?|rental|properties|non-owner|units)/g)].filter(v => v < 30); if (x.length) set(Math.max(...x) >= count, 1.4, .45); else f *= .7; }
+      if (years && r.on[YEARS]) set(new RegExp(`\\b${years}\\b[^.;]{0,12}(?:years?|yrs?|-yr)|(?:years?|amorti)[^.;]{0,16}\\b${years}\\b`).test(r.low), 1.5, .4);
+      if (units) { if (/^(?:.{0,24}: )?(?:max(?:imum)?|up to) (?:of )?\d{1,2} units?/.test(r.low)) set(true, 1.6, 1); }
+      if (ratio && r.on[RATIO]) { const x = all(r, /(?<!ltv )(?<!ltv of )(?<!ltv to )\b([3-9]\d)(?:%|\/|\b)(?! ?(?:ltv|years?|yrs?|days?|months?))/g); if (x.length) set(Math.max(...x) >= ratio + (/\b(?:past|over|above|more than|higher than)\b/.test(whole) ? 1 : 0), 1.3, .5); else if (/no gds\/tds/.test(r.low)) set(true, 1.3); }
+      if (out && r.on[BROKE]) { const x = all(r, /\b(\d) years?/g); if (/recently discharged/.test(r.low)) set(true, 1.4); else if (x.length) set(Math.min(...x) <= out, 1.4, .6); }
+      if (share && new RegExp(`\\b${share} ?(?:%|percent)`).test(r.low)) f *= 1.25;
+      return f;
+    };
+  }
+  const at = k => topics.findIndex(t => t.card.test(k)), LTV = at("ltv"), PENALTY = at("ird"), FEES = topics.findIndex(t => t.mark.startsWith("(?:discharge|transfer")), SCORE = at("beacon"), SIZE = at("square feet"), DOORS = topics.findIndex(t => t.mark.includes("doors|portfolio")), YEARS = at("amortization"), RATIO = at("tds"), INSURED = at("insured"), LOC = at("heloc"), BROKE = at("bankruptcy"), PLAIN = at("conventional"), FEW = [PENALTY, at("privilege"), FEES, at("after year 5")];
+  function find(q, today = "", most = 8) {
+    learn(); const { named, on, own, words, whole, text } = split(q); if (!named.length) most = Math.min(most, 3); const alive = rows.filter(r => !(r.r.end && today && r.r.end < today) && (named.length ? named.includes(r.c) : r.c.kind !== "penalty only" || FEW.some(k => on.includes(k))));
+    for (const w of words) w.rare = weigh(rows.reduce((n, r) => n + (w.on.test(r.low) ? 1 : 0), 0));
+    const known = words.filter(w => alive.some(r => w.on.test(r.low))), asked = [...new Set(alive.flatMap(r => r.r.p || []).map(x => x.replace("=", "")))].filter(x => word(safe(x)).test(whole)), said = on.length + known.length + asked.length, fits = figure(whole, on); let best = [];
+    const missing = on.filter(k => topics[k].kind && !alive.some(r => r.on[k] || r.head[k])), lost = named.length && missing.length && !asked.length && missing.some(k => rare[k] >= Math.max(...on.map(x => rare[x])) - .01);
+    if (said && !lost) {
+      best = alive.map(r => {
+        let score = 0, hit = 0, all = 0;
+        for (const k of on) { const know = !topics[k].kind, w = Math.max(1.5, rare[k]) * (know ? 1.4 : 1), p = r.on[k] ? (r.top[k] ? 1.5 : 1) * (r.head[k] ? 1.25 : 1) : r.head[k] ? know ? .9 : .6 : 0; score += p * w * (own[k].test(r.low) ? 1.2 : 1) * (r.on[k] ? full(r, k) : 1); all += w; hit += p ? w * (r.on[k] ? 1 : know ? .9 : .6) : 0; }
+        const its = r.r.p, product = asked.length && asked.some(x => has(r, x)); if (product) { score += 4; hit = Math.max(hit, .5 * all) || (all = 1); }
+        let few = 0, only = false; for (const w of known) if (w.on.test(r.low)) { const one = w.rare > 5 && !/^\d/.test(w.w); if (one) only = true; score += (on.length ? one ? 1 : w.rare > 4 ? .6 : .3 : .8) * Math.min(one ? 5 : 3, w.rare) * (/^\d/.test(w.w) ? .5 : 1); few++; }
+        if (only && !hit) hit = .5 * all; if (on.length ? !hit : !few && !hit) return null;
+        score *= (on.length || product ? .3 + .7 * Math.min(1, hit / (all || 1)) : .55 + .45 * few / words.length) * (NOTHING.test(r.low) ? .55 : 1) / (1 + Math.max(0, r.low.length - 220) / 1300) * fits(r);
+        const strange = on.length + known.length ? r.lead.reduce((n, x, k) => n + (x && !on.includes(k) ? 1 : 0), 0) : 0; score *= .74 ** Math.min(3, strange);
+        if (on.some(k => !topics[k].kind) && !on.some(k => !topics[k].kind && (r.on[k] || r.head[k])) && !product && !only) score *= .5;
+        const wide = r.on.reduce((n, x, k) => n + (x && topics[k].kind && !on.includes(k) ? 1 : 0), 0); if (wide > 3) score *= .94 ** (wide - 3);
+        if (MUCH.test(whole) && !/\d/.test(r.low)) score *= .8;
+        score *= CASE ** on.reduce((n, k) => n + (topics[k].kind && !r.on[k] && !r.head[k] ? 1 : 0), 0); if (!named.length && NONE.test(r.low.slice(0, 160))) score *= .5;
+        if (on.includes(INSURED) !== on.includes(PLAIN) && r.lead && (on.includes(INSURED) ? r.top[PLAIN] && !r.top[INSURED] : r.top[INSURED] && !r.top[PLAIN])) score *= .7;
+        score *= asked.length ? (product ? 1.3 : its ? .5 : .8) : named.length && its && !its[0].startsWith("=") && !(on.includes(LOC) && (r.on[LOC] || r.head[LOC])) ? .62 : 1;
+        score *= (r.r.c === "unknown" ? .95 : 1) * (sure(r) > 2 ? .75 : 1); if (r.low.startsWith("...")) score *= .85;
+        return { ...r, score, sure_: on.some(k => !topics[k].kind && r.top[k]), cover: all ? hit / all : few / Math.max(1, words.length) - (words.length > 1 ? .16 : 0) };
+      }).filter(r => r && r.cover >= (r.sure_ && named.length ? .24 : .33)).sort((a, b) => b.score - a.score || a.i - b.i);
+      const top = best[0]?.score || 0; best = best.filter(r => r.score >= top * (named.length ? .45 : .5)); const tier = r => r.score >= top * NEAR ? 0 : r.score >= top * .66 ? 1 : 2;
+      best.sort((a, b) => tier(a) - tier(b) || sure(a) - sure(b) || when(b) - when(a) || b.score - a.score);
+    } else if (named.length && !words.length && !on.length) {
+      const first = new Map(); for (const r of alive) if (r.r.c !== "unknown" && !first.has(`${r.c.name}|${r.s.t}`)) first.set(`${r.c.name}|${r.s.t}`, { ...r, score: 100 - r.s.n }); best = [...first.values()].sort((a, b) => b.score - a.score);
+    }
+    const each = named.length === 1 ? most : named.length ? Math.max(1, Math.floor(most / named.length)) : 1, by = new Map(named.map(c => [c, []])); let n = 0;
+    for (const r of best) { const l = by.get(r.c) || []; if (n >= most || l.length >= each) continue; l.push(r); by.set(r.c, l); n++; }
+    const ASKS = /^\W*(?:who|which|what|where|when|why|does|do|can|could|will|would|is|are|how|any|anybody|anyone)\b/i, asks = /\?\s*$/.test(q) || ASKS.test(q) || named.length > 0 && ASKS.test(text), short = !words.length;
+    const marks = [...on.map(k => topics[k].mark), ...known.map(w => safe(w.w) + (/^\d/.test(w.w) ? "" : "\\w*"))], strong = named.length > 0 && said > 0 || on.length + named.length > 0 && (short || asks);
+    return { named: named.map(c => c.name), about: on.length > 0 || asked.length > 0 && asks || named.length > 0 && (said > 0 || short || asks), strong, looks: !n && strong, n,
+      groups: [...by].map(([c, l]) => ({ lender: c.name, lines: l.map(r => ({ x: r.r.x, from: start(r.r.x, on, known), d: r.r.d || "", c: r.r.c || "current", t: r.s.t || "", marks })) })).sort((a, b) => (b.lines.length > 0) - (a.lines.length > 0)) };
+  }
+  const NEAR = .84, CASE = .74, MUCH = /\bhow (?:much|many|high|low|long|far)\b|\bmax(?:imum)?\b|\bsmallest\b|\bwhat(?:'s| is) the\b/;
+  const full = (r, k) => 1 + .15 * (Math.min(4, new Set(r.low.match(topics[k].all)).size) - 1);
+  function start(x, on, known) {
+    if (x.length < 230) return 0;
+    let best = 0, most = 0, from = 0, deep = 0, quoted = false;
+    for (let i = 0; i <= x.length; i++) {
+      const c = x[i]; if (c === "\"") quoted = !quoted; deep = Math.max(0, deep + (c === "(") - (c === ")"));
+      if (i < x.length && (quoted || deep || !/[.;]/.test(c) || !/^\s+["(A-Z0-9]/.test(x.slice(i + 1, i + 5)))) continue;
+      const s = plain(x.slice(from, i + 1)), p = on.reduce((n, k) => n + (topics[k].card.test(s) ? rare[k] : 0), 0) + known.reduce((n, w) => n + (w.on.test(s) ? w.rare * (on.length ? .3 : 1) : 0), 0);
+      if (p > most + .01) { most = p; best = from; } from = i + 1;
+    }
+    return best + (x.slice(best).match(/^\s*/)[0].length);
+  }
+  const rate = x => /(?:\bprime|\bP) ?[-+\u2013] ?\d|\b\d\.\d\d ?%/.test(x) && !/qualif|stress|benchmark|premium|closing cost|contract \+/i.test(x);
+  return { load, learn, find, split, rate, word, get size() { return rows.length; }, get pay() { return pay; } };
+})();
+</script>
+<script id="ear-script">
+"use strict";
+const Ear = (() => {
+  const RATE = 16e3, MOST = 600, STILL = 45;
+  let on = null;
+  const can = () => !!(navigator.mediaDevices?.getUserMedia && globalThis.AudioContext);
+  async function start(ended) {
+    const ctx = new AudioContext({ sampleRate: RATE }), me = on = { ctx, parts: [], n: 0, loud: 0, peak: 0 };
+    try { me.mic = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); if (ctx.sampleRate !== RATE) throw new Error("rate"); } catch (ev) { off(me); throw ev; }
+    if (on !== me) { off(me); return false; }
+    const by = why => { if (on === me && !me.over) { me.over = true; ended(why); } };
+    await ctx.resume(); const from = ctx.createMediaStreamSource(me.mic), tap = ctx.createScriptProcessor(4096, 1, 1);
+    tap.onaudioprocess = ev => {
+      const x = ev.inputBuffer.getChannelData(0), y = new Int16Array(x.length); let sum = 0;
+      for (let i = 0; i < x.length; i++) { const v = Math.max(-1, Math.min(1, x[i])); y[i] = v < 0 ? v * 32768 : v * 32767; sum += v * v; if (v > me.peak) me.peak = v; }
+      me.parts.push(y); me.n += y.length; if (Math.sqrt(sum / x.length) > .008) me.loud = me.n;
+      if (me.n >= MOST * RATE) by("full"); else if (me.n - me.loud > STILL * RATE) by("still");
+    };
+    me.look = ctx.createAnalyser(); me.look.fftSize = 512; from.connect(me.look); from.connect(tap); tap.connect(ctx.destination); me.box = new Float32Array(512);
+    me.mic.getAudioTracks()[0].onended = () => by("left"); navigator.wakeLock?.request("screen").then(w => on === me ? me.wake = w : w.release()).catch(() => { });
+    return true;
+  }
+  function off(me) { me.mic?.getTracks().forEach(t => { t.onended = null; t.stop(); }); me.wake?.release().catch(() => { }); if (me.ctx.state !== "closed") me.ctx.close(); if (on === me) on = null; }
+  async function stop(now = false) {
+    const me = on; if (!me) return null; me.over = true; if (!now) await new Promise(r => setTimeout(r, 300)); off(me);
+    const head = new DataView(new ArrayBuffer(44)), put = (at, s) => [...s].forEach((c, i) => head.setUint8(at + i, c.charCodeAt(0))), size = me.n * 2;
+    put(0, "RIFF"); head.setUint32(4, 36 + size, true); put(8, "WAVEfmt "); head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true); head.setUint32(24, RATE, true); head.setUint32(28, RATE * 2, true); head.setUint16(32, 2, true); head.setUint16(34, 16, true); put(36, "data"); head.setUint32(40, size, true);
+    return { wav: new Blob([head, ...me.parts], { type: "audio/wav" }), secs: Math.round(me.n / RATE * 10) / 10, still: me.peak < .004 };
+  }
+  function level() { const me = on; if (!me?.look) return 0; me.look.getFloatTimeDomainData(me.box); let s = 0; for (const v of me.box) s += v * v; return Math.min(1, Math.sqrt(s / me.box.length) * 7) ** .6; }
+  return { can, start, stop, level, drop() { if (on) off(on); }, get on() { return !!on; } };
+})();
+</script>
+
 <script id="page">
 "use strict";
 const source = globalThis.SOURCE || {
   async ask(path, how) { const r = await fetch(path, { cache: "no-store", ...how }); if (!r.ok && r.status !== 304 && !(r.status === 404 && path.startsWith("file"))) throw r.status; return r; },
   async list(tag, used) { const r = await source.ask(used ? "list?used" : "list", { headers: tag ? { "If-None-Match": tag } : {} }); return r.status === 304 ? null : { tag: r.headers.get("ETag") || "", list: await r.json() }; },
-  async file(n) { const r = await source.ask(`file?${n}`); return r.status === 404 ? null : r.json(); },
+  async file(n) { const r = await source.ask(`file?${n}`); reached(); return r.status === 404 ? null : r.json(); },
   async send(call, what) { return (await source.ask(call, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what) })).json(); },
 };
 const $ = (s, r = document) => r.querySelector(s), root = document.documentElement, page = document.body, less = Motion.less;
 const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k !== "" && k != null && k !== false)); return e; };
 const button = (cls, text, does) => { const e = make("button", cls, text); e.type = "button"; if (does) e.onclick = does; return e; };
 const link = (cls, to, ...kids) => { const e = make("a", cls, ...kids); if (/^(#\d{5}$|claude:\/\/|https:\/\/claude\.ai\/code\/session_[\w-]+$)/.test(to)) e.href = to; if (/^https/.test(to)) { e.target = "_blank"; e.rel = "noopener"; } return e; };
-const css = getComputedStyle(root), px = n => parseFloat(css.getPropertyValue(n));
+const css = getComputedStyle(root), sizes = {}, px = n => sizes[n] ??= parseFloat(css.getPropertyValue(n));
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`, up = s => s.slice(0, 1).toUpperCase() + s.slice(1), quote = w => `\u201c${w}\u201d`;
 const near = s => s.replace(/(\d) (?=(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sep|Oct|Nov|Dec|AM|PM)\b)/g, "$1\u00a0");
 const MONTHS = "January February March April May June July August September October November December".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
@@ -546,7 +1041,7 @@ const bold = text => { const w = texts().word, i = text.search(new RegExp(`\\b${
 const PLAIN = ["yes", "no", "done", "go with your pick"], own = w => !!w && !PLAIN.includes(w.toLowerCase());
 const label = e => e.files.length > 1 ? `${e.files.length} files` : e.files[0] || "", told = e => e.files.length ? `${label(e)}: ${e.words}` : `${e.ask} ${e.words}`;
 const finger = matchMedia("(pointer: coarse)");
-let list = null, tag = "", used = false, lock = 0, view = "", sheet = null, came = false, from = 0;
+let list = null, tag = "", used = false, lock = 0, view = "", tool = "", door = false, sheet = null, came = false, from = 0;
 let turn = 0, heard = 0, off = false, out = false;
 const busy = new Set(), apart = {}, moving = () => performance.now() < lock, hold = t => { lock = performance.now() + t; };
 const read = n => { try { return JSON.parse(localStorage.getItem(n)) || {}; } catch { return {}; } };
@@ -556,8 +1051,8 @@ const store = () => { try { localStorage.setItem("kept", JSON.stringify(kept)); 
 const keep = (key, x) => { kept[key] = { ...kept[key], ...x }; store(); }, drop = key => { delete kept[key]; store(); };
 addEventListener("storage", ev => { if (ev.key === "saved") saved = read("saved"); if (ev.key === "kept") { kept = read("kept"); show(); } });
 const uid = () => crypto.randomUUID?.() || [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""), time = () => new Date().toISOString();
-const given = key => { const k = kept[key]; return !!k?.go && !k.hold && !k.undone; };
-const waiting = () => Object.entries(kept).filter(([key]) => given(key)).map(([key, k]) => ({ key, id: "", uid: k.uid, files: k.files || [], ask: k.ask || "", words: k.words, saved: false, why: k.say || "", sending: busy.has(key) && !k.tried }));
+const given = key => { const k = kept[key]; return !!k?.go && !k.hold && !k.undone || Quick.given(key); };
+const waiting = () => Object.entries(kept).filter(([key]) => given(key)).map(([key, k]) => ({ key, id: "", uid: k.uid, files: k.files || [], ask: k.ask || "", words: k.words, saved: false, why: k.say || "", sending: busy.has(key) && !k.tried })).concat(Quick.waiting());
 const answered = () => { const in_ = list && !list.problem ? list.answers : [], ids = new Set(in_.map(e => e.uid)); return [...in_, ...waiting().filter(e => !ids.has(e.uid))]; };
 const sees = q => JSON.stringify([q.ask, q.pick, q.facts, q.then, q.options, q.lines]);
 const keyOf = q => q.files.length > 1 ? `${q.late ? "late" : "all"}|${q.ask}|${q.pick}` : `${q.files[0] || "company"}|${q.ask}`;
@@ -573,23 +1068,30 @@ function asking() {
   return out;
 }
 function pageOf(n) {
-  const e = answered().find(e => e.ask && e.files.includes(n)), q = !e && list.questions.find(q => q.files.includes(n)), o = list.others.find(o => o.file === n);
-  if (q) return alone(q, n);
-  if (e) return { key: `said|${n}|${e.ask}`, files: [n], said: e, ask: e.ask };
-  const s = sheet?.file === n ? sheet.step : { text: "", turn: o?.turn || "", date: o?.date || "" }, who = s.turn === "you" ? "" : up(s.turn);
-  return { key: `page|${n}`, files: [n], other: true, ask: s.text === who ? "" : s.text, who, date: s.date };
+  const mine = answered().filter(e => e.ask && e.files.includes(n)), ask = list.questions.filter(q => q.files.includes(n) && !mine.some(e => e.ask === q.ask)), o = list.others.find(o => o.file === n), stands = sheet?.file === n && sheet.stands || "";
+  if (ask.length) return { ...alone(ask[0], n), stands, then_: ask.length - 1 };
+  if (mine.length) { const e = mine.at(-1); return { key: `said|${n}|${e.ask}`, files: [n], said: e, ask: e.ask, stands, next: following(n) }; }
+  const s = sheet?.file === n ? sheet.step : { text: "", turn: o?.turn || "", date: o?.date || "" }, who = s.turn === "you" ? "" : s.turn;
+  return { key: `page|${n}`, files: [n], other: true, ask: stands || (s.text === who ? "" : s.text), after: stands && s.text !== stands && !(sheet?.dates || []).some(d => d.x === s.text) ? s.text : "", who, date: s.date };
 }
+const following = n => asking().find(f => !f.stray && !f.of && f.files.length === 1 && f.files[0] !== n && !given(f.key))?.files[0] || "";
+const turnOf = (who, date) => [/^(we |on hold|not |its )/i.test(who) ? up(who) : `${up(who)}\u2019s turn`, date ? day(date) : ""].filter(Boolean).join(", ");
 const reached = () => { heard = Date.now(); out = false; if (off) { off = false; again(); } page.classList.remove("asking", "offline"); $("#notice").hidden = true; };
 function lost() {
   off = true; page.classList.remove("asking"); page.classList.add("offline"); const e = $("#notice"), text = list ? `${texts().lost} This is how it stood at ${clock(new Date(heard))}.` : "";
   if (e.textContent !== text) e.textContent = text; e.hidden = !text; show();
 }
 const aloud = text => { $("#aloud").textContent = text; };
-async function look() {
-  const was = used, mine = ++turn; used = false;
-  try { const r = await source.list(tag, was); reached(); if (mine !== turn && list) return; if (r) { tag = r.tag; take(r.list); if (view) visit(true); } else if (list) stamp(); else show(); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
+let looking = null, since_ = 0, more_ = false;
+function look() {
+  if (looking && Date.now() - since_ < 12e3) { more_ = true; return looking; }
+  const it = looking = (async () => { do { more_ = false; since_ = Date.now(); await lookOnce(); } while (more_ && looking === it); })().finally(() => { if (looking === it) looking = null; }); return it;
 }
-function signedOut(ev) { if (ev?.trouble) $("#sign-say").textContent = ev.trouble; out = true; off = false; list = null; tag = ""; view = ""; sheet = one = null; $("#file").replaceChildren(); $("#notice").hidden = true; page.classList.remove("asking", "offline"); show(); }
+async function lookOnce() {
+  const was = used, mine = ++turn; used = false;
+  try { const r = await source.list(tag, was); reached(); if (mine !== turn && list) return; if (r) { tag = r.tag; take(r.list); if (view) visit(true); Talk.knows(true); } else if (list) stamp(); else show(); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
+}
+function signedOut(ev) { if (ev?.trouble) $("#sign-say").textContent = ev.trouble; out = true; off = false; list = null; tag = ""; view = tool = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; $("#notice").hidden = true; page.classList.remove("asking", "offline"); show(); }
 function answer(c, f, words, byKey) {
   keep(f.key, { words, go: true, say: "", hold: false, undone: false, tried: false, unsure: false, uid: uid(), tapped: time(), id: f.id, files: f.files, ask: f.ask, sees: sees(f), off: false });
   c.next = byKey; push(f.key, c.bodies.get(f.key));
@@ -598,7 +1100,7 @@ async function push(key, b) {
   const k = kept[key], c = k?.files?.length && k.ask ? files : company;
   if (!k || !(k.go || k.undo) || k.hold || !list || busy.has(key)) return;
   busy.add(key); turn++;
-  if (b && !b.el.hidden) { fresh = { uid: k.uid }; opened = false; if (!view) fly(b); show(); if (c.next && !view) setTimeout(() => c.focus(), 60); c.next = false; }
+  if (b && !b.el.hidden) { fresh = { uid: k.uid }; opened = false; if (!view) fly(b); show(); if (c.next) setTimeout(() => c.focus(!!view), 60); c.next = false; }
   try {
     const r = await source.send(k.undo ? "undo" : "answer", { id: k.id, words: k.send || k.words, files: k.id === "tell" || !k.files?.length ? null : k.files, ask: k.ask || "", uid: k.uid, at: k.tapped }); reached(); turn++; busy.delete(key);
     const undone = kept[key]?.undone, note = key.startsWith("note|");
@@ -616,9 +1118,10 @@ async function push(key, b) {
   } catch (ev) { busy.delete(key); if (kept[key]) keep(key, { tried: true, unsure: true }); if (fresh?.uid === k.uid) fresh = null; ev?.signIn ? signedOut() : lost(); if (kept[key]?.undone) takeBack({ ...waitingOne(key) }); }
   show();
 }
-const again = () => { for (const key of Object.keys(kept)) push(key); };
+const again = () => { for (const key of Object.keys(kept)) push(key); Quick.push(); };
 const waitingOne = key => { const k = kept[key]; return { key, id: "", uid: k.uid, files: k.files || [], ask: k.ask || "", words: k.words, saved: false }; };
 async function takeBack(e) {
+  if (Quick.back(e)) return;
   if (e.key && kept[e.key]) {
     const k = kept[e.key], c = k.files?.length && k.ask ? files : company, note = e.key.startsWith("note|"); fresh = null;
     if (busy.has(e.key)) { keep(e.key, { undone: true }); if (!view && !note) { c.front = e.key; c.grow = barAt(); } return show(); }
@@ -640,6 +1143,7 @@ async function takeBack(e) {
   } catch (ev) { ev?.signIn ? signedOut() : lost(); }
   busy.delete(e.id); show();
 }
+const buzz = (ms = 9) => { try { navigator.vibrate?.(ms); } catch { } };
 const here = () => !!list?.button;
 async function start() {
   if (moving() || busy.has("go")) return; busy.add("go"); hold(900);
@@ -649,13 +1153,13 @@ async function start() {
 }
 function gone() {
   const g = list?.go, went = read("went"), since = g && new Date(g.at), min = g && (Date.now() - since) / 6e4; if (!g || (went.at === g.at || g.tap && went.tap === g.tap) && answered().some(e => !went.ids.includes(e.uid || e.id)) || g.state === "here" && min > 15) return null;
-  if (g.state === "here") return { text: `Your PC has it, ${clock(since)}.` };
+  if (g.state === "here") return { text: `Your PC has it, ${clock(since)}.`, quiet: min > 1 };
   return min < 3 ? { text: "Go is waiting for your PC.", why: list.wait } : { text: "Your PC doesn\u2019t answer. Is it on, with Claude open?", why: list.wait, link: g.link || list.home };
 }
 function refused(k, say) {
   const t = view && one && k.files?.[0] === view ? one : ask, words = t === one ? k.words : k.send || [k.files?.[0], k.words].filter(Boolean).join(": ");
   if (t.value.trim() && t.value.trim() !== words) return keep(`off|${uid()}`, { off: true, files: k.files || [], ask: "", words, say: say || "Taken back." });
-  keep(t.key, { words, say }); t.value = words; t.show(); if (!view) $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); t.focus({ preventScroll: true });
+  keep(t.key, { words, say }); t.value = words; $("#tell").hidden = false; t.show(); if (!view) $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); t.focus({ preventScroll: true });
 }
 function take(x) {
   list = x;
@@ -701,11 +1205,12 @@ function measure(b) {
   const a = pen.measureText(t[0]), e = pen.measureText(t.at(-1)), o = pen.measureText("1"), A = o.fontBoundingBoxAscent, D = o.fontBoundingBoxDescent;
   b.m = { F, left: -a.actualBoundingBoxLeft, wide: b.num.offsetWidth - gap + a.actualBoundingBoxLeft - (e.width - e.actualBoundingBoxRight), high: o.actualBoundingBoxAscent, top: (F - (A + D)) / 2 + A - o.actualBoundingBoxAscent };
 }
+let swing_ = null; const swing = () => swing_ ??= { duration: Motion.ms("--move"), easing: css.getPropertyValue("--spring") };
 class Cluster {
   constructor(box) {
     Object.assign(this, { box, items: [], bodies: new Map(), wide: new Set(), front: "" });
     this.glow = box.appendChild(make("div", "glow")); this.glow.hidden = true;
-    this.floor = new Motion.Body(a => { box.style.height = `${Math.max(0, a.h)}px`; box.parentNode.style.setProperty("--field-top", `${box.offsetTop + (a.f || 0)}px`); });
+    this.floor = new Motion.Body(a => { box.style.height = `${Math.max(0, a.h)}px`; if (this.broad) box.parentNode.style.setProperty("--field-top", `${this.top + (a.f || 0)}px`); });
   }
   set(items) {
     if (this === files && !view && !items.length && answered().length && !flying && !waiting().some(e => e.sending)) items = [{ key: "go", go: true, files: [], ask: "" }];
@@ -718,7 +1223,7 @@ class Cluster {
   }
   body(f) {
     let b = this.bodies.get(f.key); if (b) return b;
-    const el = make("article", f.go ? "bubble front is-said go" : "bubble"), num = make("span", "number"), cover = button("cover", make("span", "sr"), () => f.more ? (this.wide.add(f.more), this.arrange()) : moving() || this.bring(f.key));
+    const el = make("article", f.go ? "bubble front is-said go" : "bubble"), num = make("span", "number"), cover = button("cover", make("span", "sr"), () => { const g = b.f; g.more ? (this.wide.add(g.more), this.arrange()) : moving() || (this === files && !view && g.files.length === 1 && !g.of && !g.stray ? location.hash = `#${g.files[0]}` : this.bring(g.key)); });
     b = new Motion.Body(a => {
       el.style.translate = `${a.x}px ${a.y}px`; el.style.width = `${Math.max(0, a.w)}px`; el.style.height = `${Math.max(0, a.h)}px`; num.style.transform = `translate(${a.nx}px,${a.ny}px) scale(${a.z})`;
       if (this.front === f.key) { const g = this.glow.style; g.translate = el.style.translate; g.width = el.style.width; g.height = el.style.height; }
@@ -738,19 +1243,19 @@ class Cluster {
   }
   nudge() {
     const a = this.bodies.get(this.front); if (!a) return;
-    for (const b of this.bodies.values()) { if (b === a || b.el.hidden || b.to.x == null) continue; const dx = b.to.x + b.to.w / 2 - (a.to.x + a.to.w / 2), dy = b.to.y + b.to.h / 2 - (a.to.y + a.to.h / 2), d = Math.hypot(dx, dy) || 1; b.push(dx / d * 150, dy / d * 150); }
+    for (const b of this.bodies.values()) { if (b === a || b.el.hidden || b.to.x == null) continue; const dx = b.to.x + b.to.w / 2 - (a.to.x + a.to.w / 2), dy = b.to.y + b.to.h / 2 - (a.to.y + a.to.h / 2), d = Math.hypot(dx, dy) || 1; b.push(dx / d * 70, dy / d * 70); }
   }
   more(key, text, cls) { const b = this.body({ key: `more|${key}`, more: key, files: [], ask: text, cls }); dress(this, b, { ...b.f, ask: text }); return b.f; }
   arrange(jump = false) {
-    const W = this.box.clientWidth; if (!W || !list) return;
+    const W = this.box.clientWidth; if (!W || !list) return; this.broad = innerWidth >= 1000; this.top = this.box.offsetTop;
     const wide = W > 900, G = px("--gap"), RH = px("--row-h"), IN = px("--in"), FW = wide ? Math.round((W - G) * .5853) : W, X = wide ? FW + G : 0, CW = wide ? W - FW - G : W, many = page.classList.contains("many-files"), spots = new Map();
     let y = 0; this.high = 0;
     const front = this.items.find(f => f.key === this.front);
     if (front) {
       const f = front, b = this.body(f); b.el.hidden = false; b.inside.style.width = `${FW}px`; state(this, b);
-      const low = f.options || b.inside.classList.contains("saying") && !(b.only && b.idle), z = !b.m.high ? 0 : f.of ? 1 : low ? px("--number-choice") / b.m.F : Math.min(1, (FW - 2 * IN) / b.m.wide), high = b.m.high * z;
+      const low = f.options || b.inside.classList.contains("saying") && !(b.only && b.idle), z = !b.m.high ? 0 : f.of ? 1 : low ? px("--number-choice") / b.m.F : Math.min(1, (FW - 2 * IN) / b.m.wide) * (view && !wide ? .6 : 1), high = b.m.high * z;
       b.inside.style.height = ""; b.inside.style.paddingTop = `${IN + (high ? high + 14 : 0) - (high ? 0 : 6)}px`;
-      const h = Math.max(f.files.length === 1 && !f.of && !f.other && !f.said && !f.options ? px("--front-min") : 0, b.inside.offsetHeight), tap = $(".open-file", b.inside); b.inside.style.height = `${h}px`;
+      const h = Math.max(!view && this === files && !f.other && !f.said && !f.options && !f.stray ? px("--front-min") : 0, b.inside.offsetHeight), tap = $(".open-file", b.inside); b.inside.style.height = `${h}px`;
       if (tap) tap.style.height = `${IN + high + 8}px`;
       if (f.options) { amounts(b); if (this.shown !== f.key && !jump && !less.matches) { b.inside.classList.add("filling"); setTimeout(() => b.inside.classList.remove("filling"), Motion.ms("--move") / 2); } } this.shown = f.key;
       spots.set(b, { x: 0, y: 0, w: FW, h, kind: "front", nx: IN - b.m.left * z, ny: IN - b.m.top * z, z }); y = wide ? 0 : h + G; this.high = h;
@@ -779,6 +1284,7 @@ class Cluster {
       const f = b.f, first = !b.placed; b.el.hidden = false; b.placed = true;
       b.el.className = `bubble ${kind} ${f.go || f.said ? "is-said" : f.cls || (f.other || f.stray ? "is-other" : f.late ? "is-late" : "is-open")}${f.go ? " go" : ""}`;
       if (kind === "front" && this.grow && !jump) { const m = this.box.getBoundingClientRect(), g = this.grow; b.move({ x: g.x - m.left, y: g.y - m.top, w: g.w, h: g.h, nx: px("--black-in"), ny: 14, z: b.m.high ? px("--number-row") / b.m.F : 0 }, 1, true); b.move(to, .72); }
+      else if (!first && !jump && kind === "small" && Math.abs(to.y - b.to.y) > 9 && Math.abs(to.x - b.to.x) > 9 && !less.matches) { b.move(to, 1, true); b.el.animate([{ scale: .8, opacity: 0 }, { scale: 1, opacity: 1 }], swing()); }
       else b.move(to, kind === "front" ? .72 : kind === "group" ? .9 : 1.1, jump || first);
       if (kind === "front") this.grow = null;
     }
@@ -787,32 +1293,32 @@ class Cluster {
   }
 }
 function dress(c, b, f) {
-  const is = JSON.stringify([f.ask, f.pick, f.facts, f.then, f.date, f.notes, f.there, f.open, f.link, f.choices, f.options, f.lines, f.of || f.files, f.said, f.who, f.stray, f.late]);
+  const is = JSON.stringify([f.ask, f.pick, f.facts, f.then, f.date, f.notes, f.there, f.open, f.link, f.choices, f.options, f.lines, f.of || f.files, f.said, f.who, f.stray, f.late, f.stands, f.after, f.then_, f.next, !!view]);
   b.f = f; if (b.is === is) return void count(b);
   const had = b.inside?.contains(document.activeElement) && document.activeElement; b.is = is;
   if (!b.inside) { Object.assign(b, { word: make("p", "late-word"), brief: make("p", "brief"), line: make("p", "line", make("span")), inside: make("div", "inside"), trouble: make("p", "trouble") }); b.el.append(b.word, b.brief, b.line, b.inside); }
   $(".sr", b.cover).textContent = [label(f), due(f), f.ask].filter(Boolean).join(". "); b.brief.textContent = f.of || !f.files.length ? "" : near(f.ask); b.line.firstChild.textContent = near(f.ask); b.line.hidden = !f.of && f.files.length === 1;
   count(b);
   if (f.more) { b.line.classList.toggle("middle", f.more === "late" || f.more === "own"); return; }
-  fill(c, b); if (had && had.isConnected) had.focus({ preventScroll: true });
+  fill(c, b); if (had) had.isConnected ? had.focus({ preventScroll: true }) : view && setTimeout(() => c.focus(true), 60);
 }
 function count(b) { const f = b.f, n = f.go || f.more ? "" : f.of ? plural(f.files.length, "file", "files") : f.files[0] || ""; b.num.classList.toggle("count", !!f.of); if (b.num.textContent !== n || !b.m) { b.num.textContent = n; const h = b.el.hidden; b.el.hidden = false; measure(b); b.el.hidden = h; } }
 function fill(c, b) {
   const f = b.f, box = b.inside, line = (cls, text) => text ? make("p", cls, near(text)) : "", put = (...all) => box.replaceChildren(...all.filter(Boolean));
-  if (f.go) { b.ready = make("p", "ready"); b.word_ = make("p", "go-line"); b.go = button("button", texts().button, start); b.chat = make("span", "chat"); return put(b.word_, b.ready, make("div", "buttons", b.go, b.chat, b.see = button("button", "Look at them", () => { opened = true; bar(); }))); }
+  if (f.go) { b.ready = make("p", "ready"); b.word_ = make("p", "go-line"); b.go = button("button", texts().button, start); b.chat = make("span", "chat"); return put(b.word_, b.ready, make("div", "buttons", b.see = button("button", "Look at them", () => { opened = true; bar(); }), b.chat, b.go)); }
   const to = f.files.length === 1 && !f.of && !view ? link("open-file", `#${f.files[0]}`) : ""; if (to) to.setAttribute("aria-label", `Open the page of ${f.files[0]}`);
-  const when = f.said ? "Your answer" : f.of ? (due(f) ? `${due(f)}, same question` : "Same question") : f.stray || f.other ? "" : due(f), since = when && (to ? link("since", `#${f.files[0]}`, when, make("i", "", "\u203a")) : make("p", "since", when));
+  const when = f.said ? "Your answer" : f.of ? (due(f) ? `${due(f)}, same question` : "Same question") : f.stray ? "" : f.other ? (f.who ? turnOf(f.who, f.date) : f.date ? day(f.date) : "") : view && f.files.length ? ["Your turn", due(f) && due(f)[0].toLowerCase() + due(f).slice(1)].filter(Boolean).join(", ") : due(f), since = when && (to ? link("since", `#${f.files[0]}`, when, make("i", "", "\u203a")) : make("p", "since", when));
   b.row = make("div", `buttons${f.options ? " words-line" : ""}`); b.form = b.grow = null; box.classList.remove("saying");
   if (f.stray) {
     const k = f.stray, n = k.files?.length === 1 ? k.files[0] : "", mine = own(k.words) && (n || !k.ask);
     return put(line("question", f.ask), line("pick", k.ask && k.words && quote(k.words)), line("trouble", k.say), make("div", "buttons", mine ? button("button words", k.ask ? `Tell ${n}` : "Use it", () => { drop(f.was); show(); toField(k.ask ? `${n}: ${k.words}` : k.words); }) : "", button("button words", "Let it go", () => { drop(f.was); show(); })));
   }
-  if (f.said) return put(since, line("question", f.ask), line("pick", f.said.words), f.said.saved === false ? line("facts", `Waiting to be saved. ${f.said.why || ""}`.trim()) : "", make("div", "buttons", button("button todo", "Take back", () => takeBack(f.said))));
-  if (f.other) return put(line("question", f.ask || [f.who, f.date && day(f.date)].filter(Boolean).join(", ")), f.ask ? line("pick", [f.who, f.date ? day(f.date) : ""].filter(Boolean).join(", ")) : "");
+  if (f.said) return put(since, line("question", f.ask), line("pick", f.said.words), f.said.saved === false ? line("facts", `Waiting to be saved. ${f.said.why || ""}`.trim()) : "", make("div", "buttons", f.next ? button("button words", `Next: ${f.next} \u203a`, () => { history.replaceState(history.state, "", `#${f.next}`); visit(); }) : "", button("button words", "Take back", () => takeBack(f.said))));
+  if (f.other) return put(since, line("question", f.ask), line("facts", f.after && `Next: ${f.after}`));
   const lean = (/^(yes|no)\b/i.exec(f.pick) || [""])[0].toLowerCase(), more = [...(f.notes || []), f.facts, f.then].filter(Boolean).join("\n");
   for (const word of f.choices || []) {
     const p = button(`button${f.choices.length === 1 ? " todo" : ""}${lean === word.toLowerCase() ? " our-pick" : ""}`, word === "Go with your pick" ? "Go with it" : word, ev => {
-      if (moving() || busy.has(f.key)) return; hold(520); p.classList.add("is-said"); const byKey = ev.detail === 0; setTimeout(() => answer(c, b.f, word, byKey), less.matches ? 0 : 110);
+      if (moving() || busy.has(f.key)) return; hold(520); buzz(); p.classList.add("is-said"); const byKey = ev.detail === 0; setTimeout(() => answer(c, b.f, word, byKey), less.matches ? 0 : 110);
     });
     p.dataset.word = word; b.row.append(p);
   }
@@ -828,7 +1334,7 @@ function fill(c, b) {
     else b.row.append(button("button words", "Own words", () => { box.classList.add("saying"); c.arrange(); c.reveal(); t.focus({ preventScroll: true }); }));
   } else if (f.link) b.row.append(link("button todo", f.link, "Open its chat"));
   let facts = ""; if (more) { const long = more.length > 130; facts = long ? button("facts short", near(more), () => { facts.setAttribute("aria-expanded", !facts.classList.toggle("short")); c.arrange(); }) : make("p", "facts", near(more)); if (long) facts.setAttribute("aria-expanded", false); }
-  put(to, since, line(f.files.length ? "question" : "question big", f.ask), f.pick && !f.options ? line("pick", `Our pick: ${f.pick}`) : "", facts, f.of ? chips(c, b) : "", ...(f.options ? choice(c, b) : []), b.trouble, b.row, b.form);
+  put(to, since, line("stands", f.stands), line(f.files.length ? "question" : "question big", f.ask), f.pick && !f.options ? line("pick", `Our pick: ${f.pick}`) : "", facts, f.of ? chips(c, b) : "", ...(f.options ? choice(c, b) : []), b.trouble, b.row, b.form, line("facts", f.then_ && `${plural(f.then_, "more question", "more questions")} after this one`));
 }
 function state(c, b) {
   const f = b.f, k = kept[f.key] || {}, word = f.late && !f.of && f.files.length ? "Late" : "";
@@ -895,21 +1401,21 @@ function fly(b) {
 }
 function bar() {
   if (flying) return;
-  const all = answered(), w = all.filter(e => e.saved === false), n = all.length, r = n - w.length; if (!n) opened = false; const e = fresh?.uid && all.find(e => e.uid === fresh.uid); if (fresh?.uid && !e) fresh = null;
+  const all = answered(), w = all.filter(e => e.saved === false), n = all.length, r = n - w.length; if (!n) opened = false; const e = fresh?.uid && (Quick.bunch(fresh.uid) || all.find(e => e.uid === fresh.uid)); if (fresh?.uid && !e) fresh = null;
   const run = w.length || !here() ? null : gone(), how = opened ? "list" : fresh ? (fresh.say ? "say" : "fresh") : "rest", word = e ? (e.saved !== false ? "saved" : e.sending ? "saving" : "waiting to be saved") : "", is = JSON.stringify([how, how === "say" ? fresh.say : how === "fresh" ? [e.uid, e.files, e.words, word] : how === "list" ? all.map(e => [e.id, e.files, e.words, e.saved, e.key]) : [r, w.length, why(w), texts().go, here(), run, list?.wait]]);
   const g = files.front === "go" && files.bodies.get("go")?.el.getBoundingClientRect(), seen = !!g && g.bottom > 120 && g.top < innerHeight - 120;
-  black.hidden = !n && !fresh && !run || how === "rest" && seen; page.classList.toggle("has-answers", n > 0); black.classList.toggle("waits", w.length > 0 && !(how === "fresh" && word !== "waiting to be saved"));
+  black.hidden = !n && !fresh && (!run || run.quiet) || how === "rest" && seen || !!(view || tool) && how !== "say"; page.classList.toggle("has-answers", n > 0); black.classList.toggle("waits", w.length > 0 && !(how === "fresh" && word !== "waiting to be saved"));
   if (is === drawn) return; const had = black.contains(document.activeElement), same_ = drawn && JSON.parse(drawn)[0] === "fresh" && how === "fresh" && fresh.uid === black.uid; drawn = is; black.uid = fresh?.uid; if (!same_) clearTimeout(quiet);
   black.classList.toggle("wrap", how === "say" || how === "rest" && (w.length > 0 || !!run || !!list?.wait)); now.className = `now${how === "rest" ? " ready" : ""}`; answers.hidden = how !== "list"; black.style.height = "";
   const close = text => button("take-back", text, () => { opened = false; fresh = null; bar(); }), open_ = () => { opened = answered().length > 0; bar(); }, sum = `${plural(r, "answer", "answers")} ready`;
   const wait = `${r ? `${sum}, ${w.length}` : plural(w.length, "answer is", "answers are")} waiting to be saved`;
   if (how === "say") now.replaceChildren(button("", fresh.say), close("OK"));
-  else if (how === "fresh") { now.replaceChildren(button("", "", open_), make("span", "how", word), button("take-back", "Take back", () => { const e = answered().find(e => e.uid === black.uid); if (e) takeBack(e); })); now.firstChild.append(make("b", "", e.files.length ? `${label(e)}: ` : `${e.ask} `), e.words); const l = now.firstChild; if (word === "saved" && l.scrollWidth > l.clientWidth) l.nextSibling.hidden = true; }
+  else if (how === "fresh") { now.replaceChildren(button("", "", open_), make("span", "how", word), button("take-back", "Take back", () => { const e = Quick.bunch(black.uid) || answered().find(e => e.uid === black.uid); if (e) takeBack(e); })); now.firstChild.append(make("b", "", e.files.length ? `${label(e)}: ` : `${e.ask} `), e.words); const l = now.firstChild; if (word === "saved" && l.scrollWidth > l.clientWidth) l.nextSibling.hidden = true; }
   else if (run && how === "rest") { now.replaceChildren(button("", "", open_), run.link ? link("button go-pill", run.link, "Open the CEO chat") : ""); now.firstChild.append(make("b", "", run.text), run.why ? ` ${run.why}` : ""); }
   else if (how === "rest") { now.replaceChildren(button("", "", open_), ...(here() && !w.length ? [button("button go-pill", texts().button, start)] : [])); now.firstChild.append(...(w.length ? [make("b", "", `${wait}.`), why(w) ? ` ${why(w)}` : ""] : [...(here() ? [make("b", "", `${sum}.`)] : [`${sum}. `, ...bold(texts().go)]), list?.wait ? ` ${list.wait}` : ""])); }
   else {
     now.replaceChildren(button("", make("b", "", w.length ? wait : sum), () => { opened = false; bar(); }), close("Close"));
-    answers.replaceChildren(...all.map(e => { const b = button("take-back", "Take back", () => takeBack(e)); b.setAttribute("aria-label", `Take back ${told(e)}`); return make("li", "", make("b", "", [label(e), e.words].filter(Boolean).join(": ")), b, e.ask ? make("span", "", near(e.ask)) : "", e.saved === false ? make("span", "still", "Waiting to be saved") : ""); }));
+    answers.replaceChildren(...[...Quick.bunches(), ...all].map(e => { const b = button("take-back", "Take back", () => takeBack(e)); b.setAttribute("aria-label", `Take back ${told(e)}`); return make("li", "", make("b", "", [label(e), e.words].filter(Boolean).join(": ")), b, e.ask ? make("span", "", near(e.ask)) : "", e.saved === false ? make("span", "still", "Waiting to be saved") : ""); }));
     const H = px("--black-h"), h = Math.min(innerHeight * .7, H + answers.scrollHeight), grow = new Motion.Body(a => { if (opened) black.style.height = `${a.h}px`; }); answers.style.maxHeight = `${h - H}px`; grow.move({ h: H }, 1, true); grow.move({ h }, .9);
   }
   if ((how === "fresh" || how === "say") && !same_) quiet = setTimeout(() => { fresh = null; bar(); }, Math.max(Motion.ms("--take-back"), 60 * (fresh.say || "").length));
@@ -924,37 +1430,50 @@ function stamp() {
 }
 function show() {
   const x = list, ok = !!x && !x.problem, items = ok ? asking().filter(f => !given(f.key)) : [], need = items.filter(f => !f.stray), n = need.reduce((s, f) => s + f.files.length, 0), late = need.filter(f => f.late).reduce((s, f) => s + f.files.length, 0); stamp();
-  for (const id of ["#files", "#tell", "#company-part", "#others-part", "#money-part"]) $(id).hidden = !ok;
-  page.classList.toggle("on-file", !!view && ok); page.classList.toggle("none-left", !n); page.classList.toggle("no-list", !ok);
+  for (const id of ["#files", "#quick-door", "#company-part", "#others-part", "#money-part"]) $(id).hidden = !ok; $("#tell").hidden = !ok || !!source.says && !ask.value.trim();
+  $("#home span").textContent = view && ok || tool ? "Back" : "Where we stand"; page.classList.toggle("on-file", !!view && ok); page.classList.toggle("on-tool", !!tool); page.dataset.tool = tool; $("#tools").hidden = out || !ok && !off; $("#tools [data-to=timeline]").hidden = !Timeline.any; page.classList.toggle("none-left", !n); page.classList.toggle("no-list", !ok);
   $("#out").hidden = !out; page.classList.toggle("signed-out", out); $("#sign-out").hidden = !ok || !source.signOut; $("#who").textContent = ok && source.who ? `Signed in as ${source.who}` : ""; $("#work-part").hidden = !ok || !x.work?.length;
   if (!ok) {
     if (!x && !off && !out && !heard) return; $("#headline").hidden = $("#lead").hidden = out; const new_ = x ? x.stamp === "none" : !off; $("#headline").textContent = new_ ? "You\u2019re in." : x ? "Not just now." : "No connection.";
-    $("#lead").textContent = x ? x.problem.replace(/^You.re in\. /, "") : off ? "Nothing stands here, because it could be old. Your answers are kept and go in as soon as it is back." : "Your PC sends the list as soon as it is on."; $("#circle").hidden = true; if (!out) fitHeadline($("#headline")); bar(); if (out) black.hidden = true; document.title = "Where we stand"; return page.classList.add("ready");
+    $("#lead").textContent = x ? x.problem.replace(/^You.re in\. /, "") : off ? "Nothing stands here, because it could be old. Your answers are kept and go in as soon as it is back." : "Your PC sends the list as soon as it is on."; $("#circle").hidden = true; if (!out) fitHeadline($("#headline")); bar(); if (out) black.hidden = true; document.title = "Where we stand"; page.classList.add("ready"); if (tool) TOOLS[tool].show(); return Talk.show();
   }
   $("#brand").textContent = x.texts.brand.replace(" LP | ", "\u00a0LP\u00a0| "); page.classList.toggle("many-files", need.some(f => f.of) || need.length > 7);
-  const soon = x.company.filter(q => q.now), wait = x.company.filter(q => !q.now), firm = [...soon, ...wait.filter(q => later || kept[keyOf(q)])].map(q => ({ ...q, key: keyOf(q) })).filter(f => !given(f.key));
-  $("#company-part").hidden = !x.company.length; files.set(view ? [pageOf(view)] : items); if (!view) company.set(firm); $("#company").hidden = !firm.length;
+  const co = x.company.filter(q => !Quick.on(q)), soon = co.filter(q => q.now || q.quick), wait = co.filter(q => !q.now && !q.quick), firm = [...soon, ...wait.filter(q => later || kept[keyOf(q)])].map(q => ({ ...q, key: keyOf(q) })).filter(f => !given(f.key));
+  $("#company-part").hidden = !co.length; Quick.door(); if (!tool) files.set(view ? [pageOf(view)] : items); if (tool) TOOLS[tool].show(); else if (view) aside(); else company.set(firm); $("#company").hidden = !firm.length;
   const done = answered().length, blind = x.others.filter(o => o.turn === "not read just now").length, clear = !n && !done && !x.company.length && !x.told.length && !blind && !items.length && x.live.length > 0 && !(x.work || []).some(w => w.state === "next" || w.state === "asks") && !x.go?.state?.startsWith("sent");
   const text = n ? `${plural(n, "file needs", "files need")} you.` : done ? (firm.length || x.company.length > waiting().filter(e => !e.files.length && e.ask).length ? "Files answered." : "All answered.") : blind ? "Not every file could be read." : x.live.length ? "No file needs you." : "No files yet.";
   const h = $("#headline"); h.classList.toggle("many", n > 99); h.hidden = clear; if (h.textContent !== text) h.textContent = text; if (!view) fitHeadline(h); document.title = view || (clear ? "You\u2019re clear" : text.replace(/\.$/, ""));
   $("#circle").hidden = !clear || !!view; $("#next").textContent = x.next ? `Next: ${x.next.file}, ${day(x.next.date)}` : "";
-  $("#lead").hidden = clear; $("#lead").replaceChildren(...(x.wait && !done ? [x.wait] : away(x.made.split(" ")[0]) < 0 && !done ? bold(x.texts.old) : n > need.length ? [`${plural(need.length, "answer clears", "answers clear")} them all.`] : n || x.company.length ? bold(x.texts.start) : [""]));
+  $("#lead").hidden = clear; $("#lead").replaceChildren(...(x.wait && !done ? [x.wait] : away(x.made.split(" ")[0]) < 0 && !done ? bold(x.texts.old) : n > need.length ? [`${plural(need.length, "answer clears", "answers clear")} them all.`] : n ? bold(x.texts.start) : firm.length ? [`${plural(firm.length, "question", "questions")} for the company.`] : [""]));
   if (n) $("#left").replaceChildren(...(late ? [make("span", "late", `${late} late`)] : []), make("span", "", `${n} left`));
   const c = $("#can-wait"); c.hidden = !wait.length; c.textContent = later ? "Show fewer" : `${wait.length} ${soon.length ? "more " : ""}can wait`; c.setAttribute("aria-expanded", later);
-  work(); others(); money(); notes(); ask.show(); one?.show(); bar(); page.classList.add("ready");
+  work(); others(); money(); notes(); ask.show(); one?.show(); bar(); page.classList.add("ready"); Talk.show();
 }
 const same = (box, what, build) => { const is = JSON.stringify([what, list.today]); if (box.is !== is) { box.is = is; box.replaceChildren(...build()); } };
+function stage(w) {
+  if (w.state !== "next" || !list.go) return w.state;
+  const went = read("went"), at = new Date(went.tap && went.tap === list.go.tap ? went.at : list.go.at); return minute(w.at) <= at ? (list.go.state === "here" ? "has" : "sent") : "next";
+}
+const since = its => { const [d, t] = its.map(w => w.since || "").sort()[0].split(" "); return !d ? "" : /^\d+:\d+$/.test(d) ? ` since ${clock(new Date(`${list.today}T${d.padStart(5, "0")}`))}` : d === list.today && t ? ` since ${clock(new Date(`${d}T${t}`))}` : ` since ${day(d)}`; };
+const became = (w, files = (w.files || []).length, its = [w]) => ({ next: "Waits for Go.", sent: "Goes with your Go.", has: "Your PC has it.", now: `In work${since(its)}.`, asks: files > 1 ? "Needs your yes in their chats." : `Needs your yes in its chat${w.link ? "" : "."}`, done: w.result || "Done." })[stage(w)] || "In work.";
 function work() {
-  const by = new Map(); for (const w of list.work || []) { const key = JSON.stringify([w.what, w.said, w.state, w.state === "done" ? w.result : ""]); if (!by.has(key)) by.set(key, []); by.get(key).push(w); }
-  const all = [...by].sort(([, [a]], [, [b]]) => "asks now next done".indexOf(a.state) - "asks now next done".indexOf(b.state)), full = wide.has("work") || all.length <= 6; $("#work-head").textContent = all.some(([, [w]]) => w.state !== "done") ? "In work" : "Done";
-  const since = its => { const [d, t] = its.map(w => w.since || "").sort()[0].split(" "); return !d ? "" : /^\d+:\d+$/.test(d) ? ` since ${clock(new Date(`${list.today}T${d.padStart(5, "0")}`))}` : d === list.today && t ? ` since ${clock(new Date(`${d}T${t}`))}` : ` since ${day(d)}`; };
-  same($("#work"), [all, full, [...wide]], () => [...(full ? all : all.slice(0, 5)).flatMap(([key, its]) => {
-    const w = its[0], files = [...new Set(its.flatMap(w => w.files || []))], n = label({ files }), many = files.length > 1, on = wide.has(key), asks = w.state === "asks", cls = `rate bubble ${asks ? "is-open" : "is-other"}`;
-    const says = { next: "Waits for Go.", now: `In work${since(its)}.`, asks: many ? "Needs your yes in their chats." : `Needs your yes in its chat${w.link ? " \u203a" : "."}`, done: w.result || "Done." }[w.state] || "In work.";
-    const e = many ? button(cls, "", () => { on ? wide.delete(key) : wide.add(key); work(); [...document.querySelectorAll("#work button.rate")].find(x => x.dataset.key === key)?.focus({ preventScroll: true }); }) : asks && w.link ? link(cls, w.link) : make("div", cls); if (many) { e.dataset.key = key; e.setAttribute("aria-expanded", on); }
-    e.append(make("div", "", make("b", "", n ? n + (many ? " \u203a" : "") : near(w.what)), n ? make("span", "", near(w.what)) : "", make("span", "mark", near(says))), make("div", "", w.said ? make("b", "", w.said) : ""));
-    const chat = n => asks && its.find(w => w.files.includes(n))?.link; return [e, ...(on && many ? [make("div", "chips", ...files.map(n => link("chip", chat(n) || `#${n}`, n)))] : [])];
-  }), full ? "" : button("more", `${all.length - 5} more`, () => { wide.add("work"); work(); })].filter(Boolean));
+  const by = new Map(); for (const w of list.work || []) { const st = stage(w), key = JSON.stringify([w.what, w.said, st, st === "done" ? w.result : ""]); if (!by.has(key)) by.set(key, []); by.get(key).push(w); }
+  const all = [...by].map(([key, its]) => ({ key, its, st: stage(its[0]) })), of = (...st) => all.filter(x => st.includes(x.st)), done = of("done"), pc = of("now", "has", "sent"), next = of("next");
+  $("#work-head").textContent = all.some(x => x.st !== "done") ? "In work" : "Done";
+  const g = list.go, had = g?.state === "here" ? ` since ${clock(new Date(g.at))}` : "";
+  same($("#work"), [all, [...wide], g], () => {
+    const pile = (key, its, head, text) => {
+      const on = wide.has(key), b = button("rate bubble is-other", "", () => { on ? wide.delete(key) : wide.add(key); work(); [...document.querySelectorAll("#work button.rate")].find(x => x.dataset.key === key)?.focus({ preventScroll: true }); });
+      b.dataset.key = key; b.setAttribute("aria-expanded", on); b.append(make("div", "", make("b", "", `${head} \u203a`), text ? make("span", "", text) : "")); return [b, ...(on ? its.flatMap(item) : [])];
+    };
+    const item = ({ key, its, st }) => {
+      const w = its[0], files = [...new Set(its.flatMap(w => w.files || []))], n = label({ files }), many = files.length > 1, on = wide.has(key), asks = st === "asks", cls = `rate bubble ${asks ? "is-open" : "is-other"}`, says = became(w, files.length, its) + (asks && !many && w.link ? " \u203a" : "");
+      const e = many ? button(cls, "", () => { on ? wide.delete(key) : wide.add(key); work(); [...document.querySelectorAll("#work button.rate")].find(x => x.dataset.key === key)?.focus({ preventScroll: true }); }) : asks && w.link ? link(cls, w.link) : files.length ? link(cls, `#${files[0]}`) : make("div", cls); if (many) { e.dataset.key = key; e.setAttribute("aria-expanded", on); }
+      e.append(make("div", "", make("b", "", n ? n + (many ? " \u203a" : "") : near(w.what)), n ? make("span", "", near(w.what)) : "", make("span", "mark", near(says))), make("div", "", w.said ? make("b", "", w.said) : ""));
+      const chat = n => asks && its.find(w => w.files.includes(n))?.link; return [e, ...(on && many ? [make("div", "chips", ...files.map(n => link("chip", chat(n) || `#${n}`, n)))] : [])];
+    };
+    return [...of("asks").flatMap(item), ...(pc.length > 2 ? pile("pc", pc, `${pc.length} with your PC`, had && `It has them${had}.`) : pc.flatMap(item)), ...(next.length > 2 ? pile("next", next, `${next.length} wait for Go`, "") : next.flatMap(item)), ...(done.length > 3 ? [...done.slice(0, 2).flatMap(item), ...pile("done", done.slice(2), `${done.length - 2} more done`, "")] : done.flatMap(item))];
+  });
 }
 function others() {
   const all = list.others, box = $("#others"), by = new Map(), row = (cls, ...kids) => make("li", "", link(`row ${cls}`, ...kids)); $("#others-part").hidden = !all.length; $("#others-head").textContent = `${plural(all.length, "file doesn\u2019t", "files don\u2019t")} need you.`;
@@ -975,7 +1494,7 @@ function money() {
 function notes() {
   same($("#told"), list.told, () => list.told.map(e => { const b = button("dashed-row", make("b", "", quote([...e.files, e.words].join(": "))), () => takeBack({ ...e, ask: "" })); b.append(make("span", "", e.why)); return b; }));
 }
-const toField = words => { keep("tell", { words, say: "" }); ask.value = words; ask.show(); $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); ask.focus({ preventScroll: true }); };
+const toField = words => { keep("tell", { words, say: "" }); ask.value = words; $("#tell").hidden = false; ask.show(); $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); ask.focus({ preventScroll: true }); };
 function field(form, key, n, found) {
   const t = $("textarea", form), save = $("button", form), say = make("p", `trouble below${n ? "" : " home-only"}`), only = () => !/[a-z]/i.test(t.value); say.setAttribute("role", "status"); say.hidden = true; form.after(say); t.say = say; t.key = key;
   t.grow = () => { t.style.height = ""; if (t.value) t.style.height = `${t.scrollHeight}px`; form.classList.toggle("ready", !!t.value.trim() && (!!n || !only())); if (found) finds(t, found); };
@@ -996,51 +1515,382 @@ function finds(t, box) {
 }
 let one = null; const ask = field($("#tell"), "tell", "", $("#found"));
 async function visit(again) {
-  const n = (/^#(\d{5})$/.exec(location.hash) || [])[1];
-  if (!n) { if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); files.front = ""; show(); scrollTo(0, from); } return; }
+  const n = (/^#(\d{5})$/.exec(location.hash) || [])[1], to = Object.hasOwn(TOOLS, location.hash.slice(1)) && !out ? location.hash.slice(1) : "";
+  if (to) { const first = tool !== to; if (!view && !tool) from = scrollY; if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; } tool = to; show(); if (first) { scrollTo(0, 0); TOOLS[to].show(true, door); } door = false; return; }
+  if (!n && tool) { tool = ""; show(); return scrollTo(0, from); }
+  if (!n) { if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; files.front = ""; show(); scrollTo(0, from); } return; }
   try {
-    const s = await source.file(n); reached(); if (!s) { history.replaceState(null, "", location.pathname); return visit(); }
-    if (location.hash !== `#${n}` || again && view === n && JSON.stringify(s) === JSON.stringify(sheet)) return;
-    const first = view !== n; if (!view) from = scrollY; view = n; sheet = s; aside(s, first); show(); if (first) scrollTo(0, 0);
+    const s = await source.file(n); if (!s) { history.replaceState(null, "", location.pathname); return visit(); }
+    if (location.hash !== `#${n}`) return;
+    const first = view !== n; if (!view && !tool) from = scrollY; tool = ""; view = n; sheet = s; show(); if (first) { scrollTo(0, 0); files.focus(true); Motion.arrive([...$("#file").children]); }
   } catch { lost(); }
 }
-function aside(s, first) {
-  const typed = one && document.activeElement === one, out = [], part = (cls, head, ...kids) => { const e = make("section", cls, make("h2", "", head), ...kids); out.push(e); return e; }, rows = s.rates.rows || [], main = rows.find(r => r.kind === "first");
-  const catch_ = r => r.words.length ? up(near(r.words.join(", "))) : "", some = (box, all, max, build) => { const cut = all.length > max + 1 ? max : all.length; box.append(...all.slice(0, cut).map(build)); if (cut < all.length) box.append(button("more", `${all.length - cut} more`, ev => { const e = ev.target, had = document.activeElement === e, new_ = all.slice(cut).map(build); e.before(...new_); e.remove(); if (had) box.tabIndex = -1, box.focus({ preventScroll: true }); })); };
-  if (s.income) part("income", "Income", make("div", "rate bubble is-said", make("div", "", make("b", "", s.income), make("span", "", "Your choice"))));
-  if (rows.length || s.rates.ask?.length) some(part("rates", "Rates", ...(s.rates.ask || []).map(x => make("p", "in", near(x)))), rows, 5, r => {
-    const y = r.next, like = main && r !== main && r.kind === "term" && r.lender === main.lender && r.date === main.date, side = [like ? "" : `${r.lender}, ${day(r.date)}`, r.picked ? `Your pick, ${near(r.picked)}` : "", catch_(r), y ? near([`${y.lender} ${y.rate}`, ...y.words].join(", ")) : ""].filter(Boolean);
-    return make("div", `rate bubble ${r.picked ? "is-said" : "is-other"}${side.length ? "" : " short"}`, make("div", "", make("b", "", r.of ? `${r.term}, ${r.of}` : r.term), ...side.map(x => make("span", "", x))), make("div", "", make("b", "percent", r.rate), r.month && !like ? make("span", "", r.month) : ""));
-  });
-  if (s.missing.length || s.inside?.length) {
-    const has = s.inside?.length || 0, all = has + s.missing.length, box = part("papers", s.missing.length ? `${plural(s.missing.length, "paper", "papers")} missing` : "All papers are in");
-    if (has) {
-      const share = has / all, b = button("bar", "", () => { list_.hidden = !list_.hidden; b.setAttribute("aria-expanded", !list_.hidden); }), full = make("span", "fill"), sum = make("span", "amount", `${has} of ${all} in`), list_ = make("p", "in", s.inside.join(", "));
-      list_.hidden = true; b.setAttribute("aria-expanded", false); b.style.setProperty("--share", `${(share * 100).toFixed(2)}%`); (share < .4 ? b : full).append(sum); b.classList.toggle("low", share < .4); b.prepend(full); box.append(b, list_);
+function aside() {
+  const s = sheet, n = view, said = [
+    ...answered().filter(e => !e.ask && e.files.includes(n)).map(e => ({ at: Infinity, words: e.words, what: "", became: e.saved === false ? "Waiting to be saved." : "Goes with your next Go." })),
+    ...(list.work || []).filter(w => (w.files || []).includes(n)).map(w => ({ at: +minute(w.at), words: w.said, what: near(w.what), became: near(became(w, 1)), link: stage(w) === "asks" ? w.link : "" })),
+    ...Talk.about(n).map(e => ({ at: +Talk.when(e.at), words: Talk.text(e), what: "", became: e.state === "you" ? `Needs your look. ${e.a}` : e.a || Talk.stateOf(e), link: e.state === "you" ? e.link : "" })),
+  ].sort((a, b) => b.at - a.at), dates = s.dates || (list.line || []).filter(x => x.file === n && x.d >= list.today).map(x => ({ d: x.d, x: x.x })), chat = s.chat || list.questions.find(q => q.files.includes(n) && q.link)?.link || "";
+  same($("#file"), [n, s, said, dates, chat, [...wide]], () => {
+    const out = [], part = (cls, head, ...kids) => { const e = make("section", cls, make("h2", "", head), ...kids); out.push(e); return e; }, rows = s.rates?.rows || [], main = rows.find(r => r.kind === "first"), catch_ = r => r.words.length ? up(near(r.words.join(", "))) : "";
+    const some = (box, key, all, max, build) => { const cut = all.length > max + 1 && !wide.has(key) ? max : all.length; box.append(...all.slice(0, cut).map(build)); if (cut < all.length) box.append(button("more", `${all.length - cut} more`, () => { wide.add(key); show(); })); };
+    if (said.length) some(part("said", "What you said"), `said|${n}`, said, 3, e => {
+      const t = Number.isFinite(e.at) ? new Date(e.at) : null, b = e.link ? link("said-one bubble is-open", e.link) : make("div", "said-one bubble is-other");
+      b.append(make("b", "", e.words || "\u2026"), make("span", "", t ? (iso(t) === list.today ? clock(t) : day(iso(t))) : ""), e.what ? make("span", "what", e.what) : "", make("span", "became", e.became + (e.link ? " \u203a" : ""))); return b;
+    });
+    if (dates.length) { const ul = make("ul", "dates bubble is-other"); part("", "Next dates", ul); some(ul, `dates|${n}`, dates, 6, x => make("li", x.d < list.today ? "late" : away(x.d) <= 7 ? "soon" : "", make("b", "", day(x.d)), make("span", "", near(x.x)))); }
+    if (s.missing?.length || s.inside === true || s.inside?.length) {
+      const has = s.inside?.length || 0, all = has + s.missing.length, odd = s.missing.filter(m => m.ask).length, gone = s.missing.length - odd;
+      const box = part("papers", gone && odd ? `${gone} missing, ${odd} to check` : gone ? `${plural(gone, "paper", "papers")} missing` : odd ? `${plural(odd, "paper", "papers")} to check` : "All papers are in"), key = `inside|${n}`;
+      if (has) {
+        const share = has / all, on = wide.has(key), b = button("bar", "", () => { on ? wide.delete(key) : wide.add(key); show(); }), full = make("span", "fill"), sum = make("span", "amount", `${has} of ${all} in`);
+        b.setAttribute("aria-expanded", on); b.style.setProperty("--share", `${(share * 100).toFixed(2)}%`); (share < .4 ? b : full).append(sum); b.classList.toggle("low", share < .4); b.prepend(full); box.append(b); if (on) box.append(make("p", "in", s.inside.join(", ")));
+      }
+      if (s.missing.length) some(box.appendChild(make("div", "dashed")), `missing|${n}`, s.missing, 9, m => make("span", "", m.name, make("i", "", [/^clients?$/i.test(m.who) ? "" : m.who, m.expired ? "expired" : m.ask ? "to check" : ""].filter(Boolean).map(x => `, ${x}`).join(""))));
     }
-    some(box, s.missing, 7, m => make("div", "dashed-row", make("b", "", m.name), make("span", "", [m.who, m.expired ? "expired" : ""].filter(Boolean).join(", "))));
-  }
-  if (s.say) out.push(make("section", "", make("p", "in", s.say)));
-  const form = first || !one ? make("form", "field", make("textarea"), make("button", "button is-said", "Save")) : one.form, tell = make("section", "tell", form); out.push(tell);
-  if (first || !one) { const t = $("textarea", form); t.rows = 1; t.maxLength = 2000; t.placeholder = `Tell ${s.file} something`; t.setAttribute("aria-label", `Tell ${s.file} something`); t.enterKeyHint = "done"; one = field(form, `tell|${s.file}`, s.file); } else tell.append(one.say);
-  $("#file").replaceChildren(...out); if (first) Motion.arrive(out); if (typed) one.focus({ preventScroll: true });
+    if (rows.length || s.rates?.ask?.length || s.income) {
+      const box = part("rates", rows.length || s.rates?.ask?.length ? s.income ? "Rate and income" : "Rate" : "Income", ...(s.rates?.ask || []).map(x => make("p", "in", near(x))));
+      some(box, `rates|${n}`, [...rows].sort((a, b) => !!b.picked - !!a.picked), 1, r => {
+        const y = r.next, like = main && r !== main && r.kind === "term" && r.lender === main.lender && r.date === main.date, side = [like ? "" : `${r.lender}, ${day(r.date)}`, r.picked ? `Your pick, ${near(r.picked)}` : "", catch_(r), y ? near([`${y.lender} ${y.rate}`, ...y.words].join(", ")) : ""].filter(Boolean);
+        return make("div", `rate bubble ${r.picked ? "is-said" : "is-other"}${side.length ? "" : " short"}`, make("div", "", make("b", "", r.of ? `${r.term}, ${r.of}` : r.term), ...side.map(x => make("span", "", x))), make("div", "", make("b", "percent", r.rate), r.month && !like ? make("span", "", r.month) : ""));
+      });
+      if (s.income) box.append(make("div", "rate bubble is-said", make("div", "", make("b", "", s.income), make("span", "", "The income you chose")), make("div")));
+    }
+    if (s.say) out.push(make("section", "", make("p", "in", s.say)));
+    if (chat) out.push(link("button wide", chat, "Open its chat"));
+    if (!source.says) out.push(make("section", "tell", ...tellIt(n)));
+    return out;
+  });
 }
-$("#home").onclick = () => { if (!view) return scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" }); if (came) return history.back(); history.replaceState(null, "", location.pathname); visit(); };
+function tellIt(n) {
+  if (one?.of !== n) { const f = make("form", "field", make("textarea"), make("button", "button is-said", "Save")), t = $("textarea", f); t.rows = 1; t.maxLength = 2000; t.placeholder = `Tell ${n} something`; t.setAttribute("aria-label", t.placeholder); t.enterKeyHint = "done"; one = field(f, `tell|${n}`, n); one.of = n; }
+  return [one.form, one.say];
+}
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, minute = at => new Date((at || "").replace(" ", "T"));
+for (const b of document.querySelectorAll("#tools .door")) b.onclick = () => { if (!moving()) { door = true; location.hash = `#${b.dataset.to}`; } };
+$("#home").onclick = () => { if (!view && !tool) return scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" }); if (came) return history.back(); history.replaceState(null, "", location.pathname); visit(); };
 addEventListener("hashchange", () => { came = true; visit(); });
+</script>
+
+<script id="talk-script">
+"use strict";
+const Talk = (() => {
+  const can = () => !!source.says, read = n => { try { return JSON.parse(localStorage.getItem(n)); } catch { return null; } }, write = (n, x) => { try { x == null ? localStorage.removeItem(n) : localStorage.setItem(n, JSON.stringify(x)); } catch { } };
+  const ear = $("#ear"), sheet = $("#sheet"), says_ = $("#says"), button_ = $("#talk"), typed = $("textarea", $("#say")), bars = [];
+  let open = false, rec = "", about = "", held = null, began = 0, mine = [], seen = read("seen"), wide = new Set(), note = "", clock_ = 0, cards = null, asked = 0;
+  const when = at => new Date(at.replace(" ", "T")), mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const all = () => { const known = can() ? source.says : [], ids = new Set(known.map(s => s.id)); return [...mine.filter(m => !ids.has(m.id)), ...known]; };
+  const back = s => s.state === "here" || s.state === "you", runs = s => !back(s) && !s.no;
+  async function tap() {
+    if (rec === "asks" || rec === "ends") return;
+    if (rec === "on") return buzz(), done();
+    if (rec === "held") return leave(held);
+    if (!Ear.can()) { note = "This browser can\u2019t record. Type it instead."; show_(true); return typed.focus(); }
+    rec = "asks"; about = view; note = ""; draw(); grow();
+    try { if (!await Ear.start(stopped)) return; } catch (ev) { rec = ""; note = ev?.name === "NotAllowedError" ? "The microphone is shut for this app. Open it in your phone\u2019s settings, or type." : ev?.name === "NotFoundError" ? "There is no microphone here. Type it instead." : "The microphone didn\u2019t start. Try it once more, or type."; draw(); return show_(true); }
+    if (document.hidden) return Ear.drop(), rec = "", draw();
+    rec = "on"; began = performance.now(); buzz(18); draw(); tick(); aloud("Recording. Tap Stop when you\u2019re done.");
+  }
+  async function done() {
+    rec = "ends"; const r = await Ear.stop(), first = !read("told"); rec = ""; if (first) write("told", true);
+    if (!r || r.secs < .8) { note = "That was too short. Tap, talk, tap."; return draw(), flash(); }
+    if (r.still) { note = "Not a sound came in. Is another app using the microphone?"; return draw(), flash(); }
+    leave({ ...r, file: about });
+  }
+  async function stopped(why) {
+    const r = await Ear.stop(why === "left"); if (!r || r.secs < .8 || r.still) { rec = ""; held = null; return draw(); }
+    held = { ...r, file: about, why }; rec = "held"; draw();
+    try { if (globalThis.caches) { await (await caches.open("talk")).put("held.wav", new Response(r.wav)); write("held", { secs: r.secs, file: about, why }); } } catch { }
+  }
+  async function found() {
+    const h = read("held"); if (!h || !globalThis.caches || rec) return; const r = await (await caches.open("talk")).match("held.wav"); if (!r) return write("held", null);
+    held = { ...h, wav: await r.blob() }; rec = "held"; draw();
+  }
+  function away() { Ear.drop(); rec = ""; held = null; forget(); draw(); aloud("Thrown away."); }
+  const forget = () => { write("held", null); globalThis.caches?.open("talk").then(c => c.delete("held.wav")).catch(() => { }); };
+  function leave(r) { rec = ""; held = null; send({ words: "", file: r.file || "", wav: r.wav, secs: r.secs, after: forget }); }
+  async function send(w) {
+    const s = { id: uid(), at: time(), file: w.file, q: w.words, secs: w.secs || 0, state: "waits", a: "", bdm: "", link: "" }; mine.unshift(s); note = ""; show_(true); sheet.scrollTo({ top: 0 }); if (w.words) knows(true);
+    try { turn++; const r = await source.send("say", { uid: s.id, at: s.at, words: w.words, file: w.file, wav: w.wav, secs: s.secs, kept: () => { mine = mine.filter(m => m !== s); w.after?.(); } }); reached(); turn++; if (r.list) take(r.list); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
+    draw(); show();
+  }
+  function grow() { if (!less.matches) ear.animate([{ scale: .3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: Motion.ms("--move") * 1.6, easing: css.getPropertyValue("--spring") }); }
+  function tick() {
+    if (rec !== "on") return; const now = performance.now(), l = Ear.level(); button_.style.setProperty("--level", l.toFixed(2)); $("#secs").textContent = mmss((now - began) / 1000);
+    if (now - clock_ > 70) { clock_ = now; for (let i = 0; i < bars.length - 1; i++) bars[i].style.transform = bars[i + 1].style.transform; bars.at(-1).style.transform = `scaleY(${Math.max(.1, l).toFixed(2)})`; }
+    requestAnimationFrame(tick);
+  }
+  function flash() { ear.hidden = false; setTimeout(() => { note = ""; draw(); }, 4200); }
+  function show_(on) {
+    if (on === open) return draw(); open = on; if (on) { history.pushState({ sheet: true }, ""); knows(true); } root.classList.toggle("sheet-open", on); draw(); if (on) Motion.arrive([...says_.children].slice(0, 3)); else show();
+  }
+  addEventListener("popstate", ev => { const on = !!ev.state?.sheet; if (on !== open) { open = on; if (!on) note = ""; root.classList.toggle("sheet-open", on); draw(); if (!on) show(); } });
+  let long = read("long") || {}; const secs = s => { if (s.secs && long[s.id] !== s.secs) { long = Object.fromEntries([...Object.entries(long).slice(-30), [s.id, s.secs]]); write("long", long); } return s.secs || long[s.id] || 0; };
+  const text = s => s.q || (secs(s) ? `${mmss(secs(s))} recorded` : "Recorded");
+  const born = {}, age = s => { const k = s.id + s.state; born[k] ??= born[s.id] ? Date.now() : +when(s.at); born[s.id] = 1; return Date.now() - born[k]; };
+  const stuck = s => { const t = age(s); return s.state === "sent" && t > 18e4 || s.state === "hears" && t > 3e5 + 2e3 * secs(s); };
+  const stateOf = s => s.no ? s.no : s.state === "waits" ? (off ? "No connection. It goes out by itself." : "On its way.") : s.state === "hears" ? (stuck(s) ? "Your PC has it, but no chat has taken it yet." : s.q ? "Your PC has it." : "Your PC is listening to it.") : s.state === "reading" ? "Your PC is on it." : stuck(s) ? "Your PC doesn\u2019t answer. Is it on, with Claude open?" : "Waiting for your PC.";
+  function one(s) {
+    const lines = s.q && cards ? Cards.find(s.q, (list?.today || time().slice(0, 10))) : null, at = when(s.at), out = make("article", "one");
+    out.append(make("p", "top-line", s.file ? link("", `#${s.file}`, `${s.file} \u203a`) : make("span"), make("span", "", `${at.toDateString() === new Date().toDateString() ? "" : `${near(`${DAYS[at.getDay()]} ${at.getDate()} ${MONTHS[at.getMonth()].slice(0, 3)}`)}, `}${clock(at)}`)));
+    out.append(make("p", "his bubble is-said", text(s)));
+    if (!back(s) && s.a) out.append(make("b", "head-line", "Your PC"), make("div", "its bubble is-open", s.a));
+    if (!back(s)) out.append(make("p", `state${runs(s) ? " runs" : ""}`, stateOf(s))); if (!back(s) && stuck(s) && list?.home) out.append(link("near to-chat bubble is-other", list.home, "Open the CEO chat"));
+    if (back(s)) {
+      const needs = s.state === "you", b = make("div", "its bubble is-open", needs ? make("b", "need", "Needs your look") : "", s.a || "", needs || s.link ? make("div", "buttons", s.link ? link("button", s.link, "Open its chat") : "") : "");
+      out.append(make("b", "head-line", "Your PC\u2019s answer"), b); if (s.bdm) out.append(bdm(s));
+    }
+    if (lines?.looks && !back(s)) out.append(make("p", "head-line wide-look", unchecked(s) ? "Nothing in your cards fits." : "Your PC looks it up."));
+    if (lines?.about && lines.n) out.append(...facts(s, lines));
+    return out;
+  }
+  function bdm(s) {
+    const p = make("p", "", s.bdm), copy = button("button", "Copy", async () => {
+      try { await navigator.clipboard.writeText(s.bdm); copy.textContent = "Copied"; } catch { getSelection().selectAllChildren(p); copy.textContent = "Marked, now copy"; }
+      setTimeout(() => { copy.textContent = "Copy"; }, 2500);
+    });
+    return make("div", "bdm", make("b", "head", "For the lender\u2019s BDM"), p, make("div", "buttons", copy, navigator.share ? button("button", "Share", () => navigator.share({ text: s.bdm }).catch(() => { })) : ""));
+  }
+  const dated = d => { const m = /^(\d\d)\/(\d{4})$/.exec(d), i = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d); return m ? `${MONTHS[m[1] - 1].slice(0, 3)} ${m[2]}` : i ? near(`${+i[3]} ${MONTHS[i[2] - 1].slice(0, 3)} ${i[1]}`) : d; };
+  const unchecked = s => off || !!s.no || stuck(s);
+  function facts(s, r) {
+    const all_ = !r.named.length && !back(s) && !unchecked(s) ? [make("p", "head-line wide-look", "Your PC looks through all lenders.")] : [];
+    const says = back(s) ? "From your cards" : unchecked(s) ? "From your cards. Check it before you use it." : all_.length ? "First look in your cards." : "First look in your cards. Your PC checks it.";
+    const key = `cards|${s.id}`, on = wide.has(key) !== r.strong, head = r.strong && r.n < 1 ? make("b", "head-line", says) : button("head-line", on ? says : `From your cards: ${plural(r.n, "line", "lines")}`, () => { wide.has(key) ? wide.delete(key) : wide.add(key); draw(); }); if (head.tagName === "BUTTON") head.setAttribute("aria-expanded", on); head.classList.toggle("first", on && !back(s));
+    if (!on && r.n) return [head];
+    return [head, ...all_, ...r.groups.map(g => make("section", "lender bubble is-other", make("h3", "", g.lender), ...(g.lines.length ? g.lines.map((l, i) => fact(`${key}|${g.lender}|${i}`, l)) : [make("p", "nothing", back(s) || unchecked(s) ? "Nothing found on its card." : "Your PC looks it up.")])))];
+  }
+  function fact(key, l) {
+    const long = l.x.length > 190, on = wide.has(key), text = on || !l.from ? l.x : `\u2026 ${l.x.slice(l.from)}`, x = make("span", "x"), mark = l.marks.length ? new RegExp(`(?<![a-z0-9])(?:${l.marks.join("|")})(?![a-z0-9])`, "gi") : null; let at = 0;
+    if (mark) for (const m of text.matchAll(mark)) { x.append(text.slice(at, m.index), make("b", "", m[0])); at = m.index + m[0].length; } x.append(text.slice(at));
+    const old = Cards.rate(l.x) ? `, so its rates aren\u2019t today\u2019s` : "", src = make("span", "src", l.c === "likely" ? make("b", "", "Likely. ") : l.c === "unknown" ? make("b", "", "Not confirmed. ") : "", `${l.t}, ${l.d ? dated(l.d) : "no date"}${old}`);
+    if (!long) return make("div", "fact", x, src);
+    const e = button("fact", "", () => { on ? wide.delete(key) : wide.add(key); draw(); }); e.append(x, src); e.setAttribute("aria-expanded", on); return e;
+  }
+  const learn = () => { const later_ = globalThis.requestIdleCallback || (f => setTimeout(f, 60)); later_(() => { if (!Cards.learn(8)) learn(); }); };
+  async function knows(now) {
+    if (!source.cards || !now && !open) return; const newer = async tag => { const r = await source.cards(tag).catch(() => null); if (r) { cards = r.tag; Cards.load(r.cards); learn(); draw(); if (tool) TOOLS[tool].show(); } };
+    if (!cards) await newer(""); if (cards && Date.now() - asked > 6e5) { asked = Date.now(); newer(cards); }
+  }
+  const made = new Map();
+  function draw() {
+    const on = can() && !out && page.classList.contains("ready"), its = on ? all() : [], fresh_ = its.filter(s => back(s) && !(seen || []).includes(s.id)), busy_ = its.some(runs), black_ = !!rec || !!note && !open;
+    if (!on && rec === "on") return stopped("left"); if (!on && rec === "asks") return away();
+    if (seen === null && on && list) { seen = its.filter(back).map(s => s.id); write("seen", seen); }
+    $("#dock").hidden = !on; page.classList.toggle("has-dock", on); $("#dock").classList.toggle("busy", open || black_); page.classList.toggle("talking", open || black_);
+    button_.classList.toggle("on", rec === "on" || rec === "ends"); $("span", button_).textContent = rec === "on" || rec === "ends" ? "Stop" : rec === "held" ? "Say it" : "Talk"; button_.setAttribute("aria-label", rec === "on" ? "Stop recording" : rec === "held" ? "Say it to your PC" : view ? `Talk about ${view}` : "Talk"); $(".stop", button_).toggleAttribute("hidden", rec !== "on" && rec !== "ends"); $(".mic", button_).toggleAttribute("hidden", rec === "on" || rec === "ends");
+    const r = $("#replies"); r.hidden = !its.length; r.classList.toggle("new", fresh_.length > 0); r.textContent = fresh_.length ? plural(fresh_.length, "reply", "replies") : busy_ ? "On it\u2026" : "Replies"; $("#type").setAttribute("aria-label", view ? `Type something about ${view}` : "Or type");
+    ear.hidden = !on || !black_; $("#ear-about").textContent = about && (rec || held) ? `About ${about}` : ""; $("#secs").hidden = !rec; if (rec === "asks") $("#secs").textContent = "One moment\u2026"; $("#level").hidden = rec !== "on" && rec !== "ends"; $("#throw").hidden = !rec || rec === "ends";
+    if (rec === "held") $("#secs").textContent = mmss(held.secs); const tip = note || (rec === "held" ? { full: "Ten minutes are full.", still: "It was quiet for a while, so it stopped.", left: "It stopped when you left the app." }[held.why] + " Say it, or throw it away?" : rec === "on" && !read("told") ? "Leave out SIN, bank and ID numbers. You type those in yourself." : ""); $("#tip").textContent = tip; $("#tip").hidden = !tip;
+    sheet.hidden = !on || !open; if (sheet.hidden) return;
+    if (fresh_.length) { seen = [...(seen || []), ...fresh_.map(s => s.id)].slice(-200); write("seen", seen); }
+    $("#sheet-about").textContent = view ? `About ${view}` : stampText(); typed.placeholder = view ? `Type it here, about ${view}` : "Type it here"; const h = $("#hint"); h.textContent = note || (its.length ? "" : "Say it or type it, just as you would at the PC: a question about a lender, a word to a file, a new file, your day."); h.hidden = !h.textContent;
+    const had = document.activeElement?.closest("#says"), kids = its.map(s => {
+      const is = JSON.stringify([s, cards, off, stateOf(s), stuck(s), [...wide].filter(k => k.includes(s.id)), new Date().toDateString()]), old = made.get(s.id); if (old?.is === is) return old.e;
+      const e = one(s); made.set(s.id, { is, e }); if (old && back(s) && !old.back) Motion.arrive([...e.querySelectorAll(".its")]); made.get(s.id).back = back(s); return e;
+    });
+    kids.forEach((e, i) => { if (says_.children[i] !== e) says_.insertBefore(e, says_.children[i] || null); }); while (says_.children.length > kids.length) says_.lastChild.remove();
+    $("#clear-says").hidden = !its.length; if (had && !had.contains(document.activeElement)) typed.focus({ preventScroll: true });
+  }
+  const stampText = () => off ? "No connection" : "";
+  function grown() { typed.style.height = ""; if (typed.value) typed.style.height = `${typed.scrollHeight}px`; $("#say").classList.toggle("ready", !!typed.value.trim()); }
+  for (let i = 0; i < 34; i++) { const b = make("i"); $("#level").append(b); bars.push(b); }
+  button_.onclick = tap; $("#throw").onclick = away; $("#type").onclick = () => { show_(true); typed.focus({ preventScroll: true }); }; $("#replies").onclick = () => show_(true); $("#sheet-back").onclick = () => history.back();
+  typed.value = read("saying") || ""; typed.oninput = () => { write("saying", typed.value || null); grown(); }; typed.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $("#say").requestSubmit(); } };
+  $("#say").onsubmit = ev => { ev.preventDefault(); const w = typed.value.trim(); if (!w) return typed.focus(); typed.value = ""; write("saying", null); grown(); if (finger.matches) typed.blur(); send({ words: w, file: view }); };
+  $("#clear-says").onclick = async () => {
+    const b = $("#clear-says"); if (!b.sure) { b.sure = true; b.textContent = "Clear all of it?"; return setTimeout(() => { b.sure = false; b.textContent = "Clear"; }, 6000); }
+    b.sure = false; b.textContent = "Clear"; mine = []; try { turn++; const r = await source.send("clear", { uid: uid(), at: time() }); reached(); if (r.list) take(r.list); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); } draw();
+  };
+  addEventListener("visibilitychange", () => { if (document.hidden && (rec === "on" || rec === "asks")) { if (rec === "on") stopped("left"); else away(); } }); addEventListener("pagehide", () => { if (rec === "on") stopped("left"); });
+  addEventListener("hashchange", () => { if (open && !history.state?.sheet) { open = false; root.classList.remove("sheet-open"); } draw(); });
+  setTimeout(() => { grown(); found(); }, 0);
+  return { show: draw, knows, get open() { return open; }, get recording() { return !!rec && rec !== "held"; }, get busy() { return can() && all().some(s => runs(s) && age(s) < 9e5); }, about: n => can() ? all().filter(s => s.file === n || new RegExp(`(?<!\\d)${n}(?!\\d)`).test(s.q || "")) : [], stateOf, when, text,
+    forget() { mine = []; seen = null; note = ""; cards = null; asked = 0; typed.value = ""; wide.clear(); made.clear(); for (const n of ["seen", "saying", "told", "held", "long", "pay"]) write(n, null); long = {}; globalThis.caches?.delete("talk"); if (rec) { Ear.drop(); rec = ""; held = null; } } };
+})();
+</script>
+
+<script id="tools-script">
+"use strict";
+const Timeline = (() => {
+  const box = $("#track"), DAY_MS = 864e5, rank = k => ["late", "you", "file", "rest"].indexOf(k);
+  const items = () => (list?.line || []).filter(x => /^\d{4}-\d\d-\d\d$/.test(x.d)).map(x => ({ ...x, on: x.k === "late" && x.d < list.today ? list.today : x.d }));
+  function bubble(x) {
+    const cls = `hang bubble ${x.k === "late" ? "is-late" : x.k === "you" ? "is-open" : "is-other"}`, its = x.file && list.live.includes(x.file) ? link(cls, `#${x.file}`) : make("div", cls);
+    its.append(make("b", "", x.who), x.k === "late" ? make("i", "", x.d < list.today ? `Since ${day(x.d)}` : "Late") : "", make("span", "", near(x.x))); return its;
+  }
+  function show(first, door) {
+    const all = items(), high = innerHeight - 330, rows = Math.max(2, Math.floor(high / 126)), top = Math.max(1, Math.ceil(rows * .6)), low = Math.max(1, rows - top);
+    const drawn = box.is; same(box, [all, rows, list?.today, list?.live], () => {
+      const days = [...new Set([list.today, ...all.map(x => x.on)])].sort(), out = []; let last = null;
+      for (const d of days) {
+        const mine = all.filter(x => x.on === d).sort((a, b) => rank(a.k) - rank(b.k)), up_ = mine.filter(x => x.k !== "rest"), down = mine.filter(x => x.k === "rest"), wide_ = Math.max(1, Math.ceil(up_.length / top), Math.ceil(down.length / low)), when = d === list.today ? "now" : d < list.today ? "past" : "next", gap = last ? Math.round((at(d) - at(last)) / DAY_MS) - 1 : 0;
+        if (gap > 0) out.push(make("div", `gap ${d <= list.today ? "past" : "next"}`, make("span", "", gap < 3 ? Array.from({ length: gap }, (_, i) => new Date(+at(last) + (i + 1) * DAY_MS).getUTCDate()).join("  ") : gap < 14 ? `${gap} days` : `${Math.round(gap / 7)} weeks`)));
+        const e = make("section", `day ${when}`), put = (cls, its, n) => { const g = make("div", cls); its.forEach((x, i) => { const b = bubble(x); b.style.gridColumn = Math.floor(i / n) + 1; b.style.gridRow = cls === "up" ? n - i % n : i % n + 1; g.append(b); }); g.style.setProperty("--rows", n); return g; };
+        const strong = mine[0]?.k || "rest", name = `${DAYS[at(d).getUTCDay()]} ${day(d)}`; e.style.setProperty("--wide", wide_); e.append(put("up", up_, top), make("div", `dot ${strong}`, make("span", "", d === list.today ? `Today, ${name}` : name)), put("down", down, low)); out.push(e); last = d;
+      }
+      return out;
+    });
+    box.style.setProperty("--up", `${top * 126 - 8}px`); if (door || !drawn) today_(true);
+  }
+  function today_(jump) { const e = $(".day.now", box); if (e) box.scrollTo({ left: Math.max(0, e.offsetLeft - 44), behavior: jump || less.matches ? "auto" : "smooth" }); }
+  box.addEventListener("scroll", () => { const e = $(".day.now", box); if (e) $("#to-today").hidden = Math.abs(box.scrollLeft - Math.max(0, e.offsetLeft - 44)) < 200; }, { passive: true }); $("#to-today").onclick = () => today_();
+  return { show, name: "Timeline", get any() { return !!list && !list.problem && items().length > 0; } };
+})();
+const Pay = (() => {
+  const PER = { "semi-annual": 2, monthly: 12, annual: 1, quarterly: 4 }, S = 10n ** 10n, HUNDRED = 100n * S;
+  const dec = x => { const m = /^(\d+)(?:\.(\d*))?$/.exec(String(x).trim()); return m ? BigInt(m[1]) * S + BigInt((m[2] || "").padEnd(10, "0").slice(0, 10)) : null; };
+  const half = (a, b) => (2n * a + b) / (2n * b);
+  const cents = x => Number(half(x * 100n, S));
+  function months(years) {
+    const s = String(years).toLowerCase().replace(/\s/g, ""), m = /^(?:(\d+(?:\.\d+)?)y)?(?:(\d+(?:\.\d+)?)m?)?$/.exec(s), t = /[ym]/.test(s) ? m && dec(m[1] || "0") * 12n + dec(m[2] || "0") : dec(s) != null ? dec(s) * 12n : null; if (t == null || t === false) return null;
+    const n = Number(half(t, S)); return n >= 1 && n <= 480 ? n : null;
+  }
+  function monthly(amount, rate, n, how) {
+    const p = Number(amount) / 1e10, r = Math.expm1(Math.log1p(Number(rate) / 100 / PER[how]) * PER[how] / 12); return Math.round(p * r / -Math.expm1(-n * Math.log1p(r)) * 100);
+  }
+  function table(line) {
+    const t = { bands: [], borrowed: [], min: {}, caps: {}, over: null, round: null };
+    for (const part of line.split(";").map(x => x.trim()).filter(Boolean)) {
+      const b = /^(borrowed_)?ltv<=([\d.]+)=([\d.]+)$/.exec(part), k = /^(\w+)=([\d.]+)$/.exec(part);
+      if (b) (b[1] ? t.borrowed : t.bands).push([dec(b[2]), dec(b[3])]); else if (!k) return null;
+      else if (k[1] === "surcharge_over25") t.over = dec(k[2]); else if (k[1] === "ltv_round" && +k[2] <= 4) t.round = +k[2]; else if (/^min_down_(pct|tier|pct_above)$/.test(k[1])) t.min[k[1].slice(9)] = dec(k[2]); else if (/^price_cap(_ltv_le80)?$/.test(k[1])) t.caps[k[1]] = dec(k[2]); else return null;
+    }
+    return t.bands.length && t.bands.every((b, i) => !i || b[0] > t.bands[i - 1][0]) && Object.keys(t.min).length === 3 ? t : null;
+  }
+  const show = c => `$${(c / 100).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  function premium(base, price, t, n, eligible) {
+    const top = 1500000n * S; if (price >= top) return { stop: `At ${show(cents(top))} or more it can\u2019t be insured.` };
+    const ltv = t.round == null ? [base * 100n, price] : [half(base * 100n * 10n ** BigInt(t.round), price), 10n ** BigInt(t.round)], under = x => ltv[0] * S <= x * ltv[1], low = under(80n * S), cap = [t.caps.price_cap, low ? t.caps.price_cap_ltv_le80 : null].filter(x => x != null).sort((a, b) => a < b ? -1 : 1)[0];
+    if (cap != null && price >= cap) return { stop: `From a price of ${show(cents(cap))} on it can\u2019t be insured.` };
+    if (!under(95n * S)) return { stop: "Less than 5% down can\u2019t be insured." };
+    const tier = price < t.min.tier ? price : t.min.tier, need = t.min.pct * tier + t.min.pct_above * (price - tier), most = [price * HUNDRED - need, price];
+    const short = t.round == null ? (price - base) * HUNDRED < need : ltv[0] > half(most[0] * 10n ** BigInt(t.round), most[1] * S); if (short) return { stop: `The least down at this price is ${show(Number(half(need * 100n, HUNDRED * S)))}.` };
+    let rate = t.bands.find(b => under(b[0]))?.[1]; if (rate == null) return { stop: "The insurer\u2019s table has no rate for this." };
+    if (n > 360) return { stop: "Insured goes to 25 years, or to 30 for a first home or a new build." };
+    if (n > 300) { if (eligible == null) return { ask: true }; if (!eligible || low) return { stop: "Insured goes to 25 years here. 30 only for a first home or a new build." }; if (t.over == null) return { stop: "The insurer\u2019s table has no rate for over 25 years." }; rate += t.over; }
+    const c = half(base * rate * 100n, HUNDRED * S); return { rate: Number(rate) / 1e10, cents: Number(c), total: base + c * S / 100n };
+  }
+  function work(q) {
+    const n = months(q.years), rate = dec(String(q.rate).replace("%", "")), price = q.price == null ? null : dec(q.price); let base = price == null ? dec(q.amount) : price - (dec(q.down) ?? 0n), prem = null;
+    if (base == null || price === null && q.price != null || rate == null || n == null) return { stop: "" }; if (base < 1000n * S) return { stop: "That amount looks too small." }; if (rate < S || rate > 25n * S) return { stop: "The rate in percent, like 4.29." };
+    if (price != null && base * 100n > 80n * price) {
+      const t = (q.insurers || []).map(x => ({ ...x, t: table(x.line) })).find(x => x.t && (!q.insurer || x.name === q.insurer)); if (!t) return { stop: "Under 20% down the insurance premium belongs in it, and its table isn\u2019t on this phone yet." };
+      prem = premium(base, price, t.t, n, q.eligible); if (prem.stop || prem.ask) return prem; prem.name = t.name; base = prem.total;
+    }
+    const how = q.product === "fixed" ? ["semi-annual"] : q.how ? [q.how.split(";")[0].trim().toLowerCase()] : ["semi-annual", "monthly"]; if (!how.every(h => PER[h])) return { stop: "How this lender counts isn\u2019t clear on its card." };
+    return { pays: how.map(h => { const c = monthly(base, Number(rate) / 1e10, n, h); return { how: h, month: c, cents: q.weeks ? Math.floor((c + 1) / 2) : c }; }), total: cents(base), premium: prem, months: n };
+  }
+  return { work, premium, table, months, dec, show };
+})();
+const Payment = (() => {
+  const read = () => { try { return JSON.parse(localStorage.getItem("pay")) || {}; } catch { return {}; } }, F = { amount: $("#pay-amount"), down: $("#pay-down"), rate: $("#pay-rate"), years: $("#pay-years") };
+  let q = { kind: "mortgage", product: "fixed", every: "month", unit: "%", years: "25", amount: "", down: "", rate: "", lender: "", eligible: "" };
+  const bare = x => String(x || "").replace(/[\s$,%]/g, ""), money_ = x => { const s = bare(x).toLowerCase(), k = /k$/.test(s), v = Pay.dec(s.replace(/k$/, "")); return v == null ? "" : k || v < 1000n * 10n ** 10n && !s.includes(".") ? `${s.replace(/k$/, "")}000` : s; };
+  const comma = x => { const [a, b] = bare(x).split("."); return a.replace(/\B(?=(\d{3})+$)/g, ",") + (b != null ? `.${b}` : ""); };
+  function figure() {
+    const amount = money_(q.amount), rate = bare(q.rate.replace(/^(\d{1,2}),(\d+)$/, "$1.$2")), rules = Cards.pay; if (!amount || !rate || !q.years) return null;
+    const down = q.kind !== "price" ? null : q.unit === "%" ? (Pay.dec(bare(q.down)) == null ? null : (Number(amount) * Number(bare(q.down)) / 100).toFixed(2)) : money_(q.down) || null; if (q.kind === "price" && down == null) return null;
+    return { down, amount, rate, ...Pay.work({ ...(q.kind === "price" ? { price: amount, down } : { amount }), rate, years: q.years, product: q.product, how: q.product === "variable" && q.lender ? rules?.variable?.[q.lender] || "" : "", insurers: rules?.premium, eligible: q.eligible ? q.eligible === "yes" : null, weeks: q.every === "weeks" }) };
+  }
+  const HOW = { "semi-annual": "compounded twice a year", monthly: "compounded monthly", annual: "compounded once a year", quarterly: "compounded every quarter" };
+  function show(first) {
+    if (first) { q = { ...q, ...read() }; for (const k in F) F[k].value = k === "amount" || k === "down" && q.unit === "$" ? comma(q[k]) : q[k] || ""; Talk.knows(true); }
+    const r = figure(), v = Cards.pay?.variable || {}, names = Object.keys(v), box = $("#paid"), per = q.every === "weeks" ? "every two weeks" : "a month";
+    for (const s of document.querySelectorAll("#pay .switch")) for (const b of s.children) b.setAttribute("aria-pressed", q[s.dataset.of] === b.dataset.v);
+    $("#pay-what").textContent = q.kind === "price" ? "Price" : "Mortgage"; $("#pay-down-line").hidden = q.kind !== "price"; $("#pay-unit").textContent = q.unit; $("#pay-lenders").hidden = q.product !== "variable" || !names.length; $("#pay-first").hidden = !(r?.ask || r?.premium && r.months > 300 || q.eligible === "no" && r?.stop);
+    same($("#pay-lenders .chips"), [names, q.lender], () => names.map(x => { const b = button("chip", x, () => { q.lender = q.lender === x ? "" : x; keep_(); }); b.setAttribute("aria-pressed", q.lender === x); return b; }));
+    const small = (cls, t) => make("p", cls, t), two = r?.pays?.length > 1;
+    const lines = !r ? [small("figure empty", "$\u2013"), small("unit-line", q.kind === "price" ? "Type the price, the down payment and the rate." : "Type the mortgage and the rate.")] : r.ask ? [small("figure empty", "$\u2013"), small("unit-line", "One question is left, below.")] : r.stop != null ? [small("figure empty", "$\u2013"), small("unit-line", r.stop || "Something isn\u2019t a number yet.")] : [
+      ...r.pays.map(p => { const e = small(`figure${two ? " two" : ""}`, Pay.show(p.cents)); if (two) e.append(make("small", "", HOW[p.how])); return e; }), make("p", "unit-line", make("b", "", per), make("span", "", "For you, no quote")),
+      small("basis", [`${Pay.show(r.total)} at ${r.rate}% ${q.product}, ${r.months % 12 ? `${Math.floor(r.months / 12)} years ${r.months % 12} months` : `${r.months / 12} years`}.`, r.premium ? `With the ${r.premium.name} premium of ${r.premium.rate.toFixed(2)}%, ${Pay.show(r.premium.cents)}.` : "", two ? "Which one it is depends on the lender." : q.product === "variable" ? `${q.lender}: ${HOW[r.pays[0].how]}${/not_for=/.test(v[q.lender]) ? `, not for ${v[q.lender].split("not_for=")[1]}` : ""}.` : "", q.every === "weeks" ? "Accelerated: half of the monthly one." : ""].filter(Boolean).join(" "))];
+    box.replaceChildren(...lines); const big = $(".figure:not(.two)", box); if (big) { big.style.fontSize = ""; const w = big.scrollWidth, room = big.clientWidth; if (w > room) big.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(big).fontSize) * room / w)}px`; }
+  }
+  const keep_ = () => { try { localStorage.setItem("pay", JSON.stringify(q)); } catch { } show(); };
+  for (const k in F) { F[k].oninput = () => { q[k] = bare(F[k].value) === "" ? "" : F[k].value.trim(); if (k === "amount" || k === "down" && q.unit === "$") { const e = F[k], end = e.value.length - e.selectionEnd; if (/^[\d,. ]*$/.test(e.value)) { e.value = comma(e.value); const at = Math.max(0, e.value.length - end); e.setSelectionRange(at, at); } } keep_(); }; F[k].onfocus = () => F[k].select(); }
+  for (const s of document.querySelectorAll("#pay .switch")) s.onclick = ev => { const b = ev.target.closest("button"); if (b) { q[s.dataset.of] = b.dataset.v; keep_(); } };
+  $("#pay-unit").onclick = ev => { ev.preventDefault(); q.unit = q.unit === "%" ? "$" : "%"; q.down = F.down.value = ""; keep_(); F.down.focus(); }; $("#pay").onsubmit = ev => { ev.preventDefault(); document.activeElement.blur(); };
+  return { show, name: "Payment" };
+})();
+const TOOLS = { timeline: Timeline, payment: Payment };
+</script>
+
+<script id="quick-script">
+"use strict";
+const Quick = (() => {
+  const PICKED = "Go with your pick", read = n => { try { return JSON.parse(localStorage.getItem(n)) || []; } catch { return []; } }, write = (n, x) => { try { x.length ? localStorage.setItem(n, JSON.stringify(x)) : localStorage.removeItem(n); } catch { } };
+  let off = read("unticked"), bags = read("quick"), going = false; const wide = new Set();
+  const store = () => write("quick", bags), key = ask => keyOf({ files: [], ask }), of = (e, id) => (e.uid || "").startsWith(`${id}-q`), ours = () => bags.filter(b => !b.back && !b.undone);
+  const alone = q => { const k = kept[keyOf(q)]; return !!k && (!!k.say || !!k.go || own(k.words || "")); };
+  const all = () => !list || list.problem ? [] : list.company.filter(q => q.quick && !given(keyOf(q)) && !alone(q)).sort((a, b) => a.quick.n - b.quick.n), ticked = q => !off.includes(q.quick.id);
+  function line(q) {
+    const id = q.quick.id, is = ticked(q), open = wide.has(id), know = [q.facts, q.then].filter(Boolean).join("\n");
+    const tick = button("tick", "", () => { off = is ? [...off, id].slice(-200) : off.filter(x => x !== id); write("unticked", off); buzz(); show(); }), words = button("words", "", () => { open ? wide.delete(id) : wide.add(id); show(); });
+    tick.append($("#tick-mark").content.cloneNode(true)); tick.setAttribute("role", "checkbox"); tick.setAttribute("aria-checked", is); tick.setAttribute("aria-label", q.ask); words.setAttribute("aria-expanded", open); tick.dataset.id = words.dataset.id = id;
+    words.append(make("b", "", near(q.ask)), make("span", know ? "opens" : "", near(up(q.pick))), open && know ? make("span", "know", near(know)) : ""); return make("li", is ? "" : "off", tick, words);
+  }
+  function show_() {
+    const its = all(), n = its.filter(ticked).length, at = document.activeElement?.closest("#ones") ? document.activeElement : null, b = $("#go-all"), text = n > 1 ? `Go with these ${n}` : n ? "Go with this one" : its.length ? "None has a tick" : "Nothing left here";
+    same($("#ones"), [its.map(q => [q.quick, q.ask, q.pick]), off, [...wide]], () => its.map(line)); $("#ones").hidden = !its.length;
+    if (at && !at.isConnected) [...document.querySelectorAll("#ones button")].find(b => b.className === at.className && b.dataset.id === at.dataset.id)?.focus({ preventScroll: true });
+    if (b.textContent !== text) b.textContent = text; b.disabled = !n; $("#go-all-say").textContent = n ? "That saves your answers. Nothing starts before your Go." : its.length ? "They stand on the first page, one by one." : "";
+  }
+  function door_() { const n = all().filter(ticked).length, b = $("#quick-door"); b.hidden = !n; b.firstChild.textContent = plural(n, "quick one", "quick ones"); }
+  function go() {
+    const its = all().filter(ticked), id = uid(); if (!its.length || moving()) return; hold(520); buzz();
+    bags.push({ uid: id, at: time(), items: its.map((q, k) => ({ uid: `${id}-q${k + 1}`, id: q.id, mark: q.quick.id, ask: q.ask })) }); store(); fresh = { uid: id }; opened = false; $("#home").click(); show(); push_();
+  }
+  async function push_() {
+    const b = bags[0]; if (!b || going || !list || out) return; going = true; turn++; const call = b.back ? "unquick" : "quick"; let next = false;
+    try {
+      const r = await source.send(call, { uid: b.uid, at: b.at, words: PICKED, items: b.items }); reached(); turn++; going = false; const x = r.list;
+      if (!r.ok && r.retry && !b.undone) { b.tried = true; b.say = r.say; }
+      else {
+        bags = bags.slice(1); next = true; if (b.undone && r.ok) bags.unshift({ ...b, at: time(), back: true, undone: false, say: "" });
+        if (!r.ok && !b.undone) { fresh = { say: r.say }; opened = false; } else if (b.back && fresh?.uid === b.uid) fresh = null; aloud(!r.ok ? r.say : b.back ? "Taken back." : `Saved. ${plural(b.items.length, "answer", "answers")}.`);
+        if (x && r.no) x.back = [...(x.back || []), ...b.items.filter(i => r.no[i.uid]).map(i => ({ uid: i.uid, files: [], ask: i.ask, words: PICKED, say: r.no[i.uid] }))];
+      }
+      if (x && !b.undone) take(x);
+    } catch (ev) { going = false; b.tried = true; if (fresh?.uid === b.uid) fresh = null; ev?.signIn ? signedOut(ev) : lost(); }
+    store(); show(); if (next && bags.length) push_();
+  }
+  function back(e) {
+    const b = bags.find(b => !b.back && (b.uid === e.uid || of(e, b.uid))); if (!e.bunch && !b) return false; if (!b && bags.some(b => b.uid === e.uid)) return true;
+    if (b && b.uid !== e.uid) { if (going || b.tried) fresh = { say: "That one is on its way. Take it back in a moment." }; else { b.items = b.items.filter(i => i.uid !== e.uid); if (!b.items.length) bags = bags.filter(x => x !== b); } }
+    else if (b && going && b === bags[0]) b.undone = true;
+    else if (b && !b.tried) bags = bags.filter(x => x !== b);
+    else if (b) Object.assign(b, { back: true, at: time(), say: "" });
+    else bags.push({ uid: e.uid, at: time(), back: true, items: e.its.map(i => ({ uid: i.uid, id: i.id, ask: i.ask })) });
+    if (b && !fresh?.say) { fresh = null; aloud("Taken back."); } opened = opened && answered().length > 0; store(); show(); push_(); return true;
+  }
+  const bunch = id => { const its = answered().filter(e => of(e, id)); return its.length ? { bunch: true, its, uid: id, id: "", files: [], ask: `${plural(its.length, "quick one", "quick ones")}:`, words: "our pick", saved: its.every(e => e.saved !== false), sending: its.some(e => e.sending) } : null; };
+  $("#quick-door").onclick = () => { if (!moving()) { door = true; location.hash = "#quick"; } }; $("#go-all").onclick = go;
+  return {
+    show: show_, door: door_, push: push_, back, bunch, on: q => !!q.quick && ticked(q) && !alone(q), given: k => ours().some(b => b.items.some(i => key(i.ask) === k)),
+    waiting: () => ours().flatMap(b => b.items.map(i => ({ key: "", id: "", uid: i.uid, files: [], ask: i.ask, words: PICKED, saved: false, why: b.say || "", sending: !b.tried }))),
+    bunches: () => [...new Set(answered().map(e => /^(.+)-q\d+$/.exec(e.uid || "")?.[1]).filter(Boolean))].map(bunch).filter(b => b.its.length > 1).map(b => ({ ...b, words: `${b.ask} ${b.words}`, ask: "All of them together. One by one below." })),
+    forget() { off = []; bags = []; wide.clear(); write("unticked", off); store(); },
+  };
+})();
+TOOLS.quick = Quick;
+</script>
+
+<script id="start">
+"use strict";
 addEventListener("click", ev => { if (moving() && ev.detail && ev.target.closest(".cluster")) { ev.preventDefault(); ev.stopPropagation(); } }, true);
 $("#sign-in").onclick = async () => { const b = $("#sign-in"); b.textContent = "One moment\u2026"; $("#sign-say").textContent = "With your work email."; try { await source.signIn(); await look(); } catch (ev) { $("#sign-say").textContent = ev?.trouble || "That didn\u2019t work, please try again."; } b.textContent = "Sign in"; };
 $("#sign-out").onclick = async () => {
   const b = $("#sign-out"), n = waiting().length; if (n && !b.sure) { b.sure = true; b.textContent = `${plural(n, "answer isn\u2019t", "answers aren\u2019t")} saved yet. Sign out all the same?`; return setTimeout(() => { b.sure = false; b.textContent = "Sign out"; }, 8000); }
-  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
+  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); Talk.forget(); Quick.forget(); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
 };
 $("#can-wait").onclick = () => { later = !later; show(); };
-new IntersectionObserver(([e]) => page.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-44px 0px 0px" }).observe($("#headline"));
+new IntersectionObserver(([e]) => page.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-48px 0px 0px" }).observe($("#headline"));
 addEventListener("scroll", () => { if (files.front === "go") bar(); }, { passive: true });
-const refit = () => { for (const c of [files, company]) { for (const b of c.bodies.values()) { const h = b.el.hidden; b.el.hidden = false; measure(b); b.el.hidden = h; } c.arrange(true); } if (list && !list.problem) fitHeadline($("#headline")); };
+const refit = () => { for (const k in sizes) delete sizes[k]; for (const c of [files, company]) { for (const b of c.bodies.values()) { const h = b.el.hidden; b.el.hidden = false; measure(b); b.el.hidden = h; } c.arrange(true); } if (list && !list.problem) fitHeadline($("#headline")); };
 let was = innerWidth; addEventListener("resize", () => { if (innerWidth !== was) { was = innerWidth; refit(); requestAnimationFrame(() => requestAnimationFrame(refit)); } }); matchMedia("(min-width:1000px)").addEventListener("change", refit);
 for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, () => { used = true; }, { passive: true });
 addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - heard > 30000) { page.classList.add("asking"); stamp(); } look(); });
-addEventListener("online", look); setInterval(() => { if (!document.hidden && !off) look(); }, 10000); setInterval(() => { off ? look() : again(); if (list?.go) show(); }, 4000);
+addEventListener("online", look); let beat = 0; setInterval(() => { if (!document.hidden && !off && !Talk.recording && (Talk.busy || list?.go?.state === "sent" || ++beat % 3 === 0)) look(); }, 3000); setInterval(() => { if (document.hidden) return; off ? look() : again(); if (list?.go) show(); }, 4000);
 for (const [key, k] of Object.entries(kept)) { k.hold = false; if (k.go) k.unsure = k.tried = true; if (k.undone) { k.go = k.undone = false; kept[`undo|${k.uid}`] = { undo: true, id: "", uid: k.uid, words: k.words, files: k.files, ask: k.ask, tapped: time() }; if (!own(k.words)) delete kept[key]; } }
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(() => { }); navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && performance.now() < 4000) location.reload(); });
@@ -1048,7 +1898,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 look().then(() => {
   const typing = Object.entries(kept).filter(([, k]) => k.at && !k.go && !k.off && own(k.words)).sort((a, b) => b[1].at - a[1].at)[0];
   if (typing && list && !list.problem) for (const c of [files, company]) if (c.items.some(f => f.key === typing[0])) { c.front = typing[0]; c.arrange(true); }
-  again(); if (location.hash) visit(); if (list) Motion.arrive([...document.querySelectorAll("#files>.bubble:not([hidden]), #circle:not([hidden])")]);
+  again(); if (location.hash && !tool) visit(); if (list) Motion.arrive([...document.querySelectorAll("#files>.bubble:not([hidden]), #circle:not([hidden])")]);
 });
 </script>
 </body>
