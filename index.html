@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-wzBOD7x1/8Bo1wGQErDGnigWMfSkSbzSCilwQeA4JSw='; style-src 'sha256-UvtnOyXylxGMCABg6WeQB6QkawZxqOGTHgNoZ3FPOWQ=' 'sha256-TiAQryCTT/PvF/Bw+iAEEPkd5h5JfZh/ZM0xc/K1SdU=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<script src="onedrive.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Where we stand</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rambo">
+
+<style id="values">
+:root{
+  color-scheme:light dark;
+  --page:              light-dark(#FFFFFF, #000000);
+  --ink:               light-dark(#111114, #F6F6F9);
+  --quiet:             light-dark(#5F6069, #A6A7B1);
+  --late-top:          light-dark(#FFF1E4, #A33707);  
+  --late-bottom:       light-dark(#FFCBA4, #7A2203);
+  --late-ink:          light-dark(#B82400, #FFD7AD);
+  --late-word:         light-dark(#9C1D00, #FFD7AD);  
+  --late-button:       light-dark(#FFFFFF, #FFD7AD);
+  --late-button-ink:   light-dark(#111114, #4A1200);
+  --late-under:        light-dark(rgb(214 74 10/.30), rgb(40 8 0/.55));
+  --late-glow:         light-dark(rgb(226 82 12/.30), rgb(255 122 46/.36));
+  --open-top:          light-dark(#EAF4FD, #1F3A72);  
+  --open-bottom:       light-dark(#C5E1FF, #152A58);
+  --open-ink:          light-dark(#1250DB, #A1CBFF);
+  --open-button:       light-dark(#FFFFFF, #A1CBFF);
+  --open-button-ink:   light-dark(#111114, #0A2350);
+  --open-under:        light-dark(rgb(28 100 235/.26), rgb(2 8 30/.55));
+  --open-glow:         light-dark(rgb(28 100 235/.26), rgb(48 110 255/.40));
+  --way:               light-dark(#FFFFFF, #0F2147);  
+  --way-under:         light-dark(rgb(40 110 235/.13), rgb(0 4 20/.5));
+  --way-note:          light-dark(#4A4B54, #C3C9D8);
+  --bar:               light-dark(#E8F2FF, #1B3365);
+  --bar-fill:          light-dark(#B9D8FF, #A1CBFF);
+  --bar-ink:           light-dark(#0B3AA8, #0A2350);
+  --bar-off:           light-dark(#F4F4F6, #1C1C1F);
+  --bar-off-fill:      light-dark(#DCDCE1, #3A3A40);
+  --bar-off-ink:       light-dark(#4A4B54, #C3C9D8);
+  --label:             light-dark(#1250DB, #A1CBFF);  
+  --label-ink:         light-dark(#FFFFFF, #0A2350);
+  --chip:              light-dark(#F3F9FF, #0F2147);
+  --chip-ink:          light-dark(#1250DB, #A1CBFF);
+  --said:              light-dark(#111114, #FFFFFF);  
+  --said-ink:          light-dark(#FFFFFF, #111114);
+  --said-quiet:        light-dark(#BDBDBE, #5F6069);
+  --said-under:        light-dark(rgb(0 0 0/.6), rgb(20 24 50/.16));
+  --said-bar:          light-dark(#2B2B30, #E3E3E8);
+  --said-bar-fill:     light-dark(#FFFFFF, #111114);
+  --said-bar-ink:      light-dark(#111114, #FFFFFF);
+  --other:             light-dark(#F4F4F6, #1C1C1F);  
+  --other-under:       light-dark(rgb(40 44 70/.075), rgb(0 0 0/.5));
+  --clear-top:         light-dark(#E7FDF3, #11573C);  
+  --clear-bottom:      light-dark(#BDF4DC, #08382A);
+  --clear-ink:         light-dark(#006B40, #74E5AF);
+  --clear-under:       light-dark(rgb(0 140 84/.28), rgb(0 20 12/.55));
+  --clear-glow:        rgb(0 119 72/.18);
+  --field-line:        #8A8B94;
+  --dash:              light-dark(#6E6F79, #A6A7B1);
+  --rim:               light-dark(rgb(255 255 255/.95), rgb(255 255 255/.30));  
+  --lit:               light-dark(rgb(255 255 255/.72), rgb(255 255 255/.06));  
+  --bounce:            light-dark(rgb(255 255 255/.50), rgb(255 255 255/.10));  
+  --said-rim:          light-dark(rgb(255 255 255/.30), #FFFFFF);               
+  --said-lit:          light-dark(rgb(255 255 255/.14), transparent);
+  --said-bounce:       light-dark(rgb(255 255 255/.10), #FFFFFF);
+  --bar-rim:           light-dark(rgb(255 255 255/.70), rgb(255 255 255/.35));
+  --touch-light:       rgb(255 255 255/.75);                                    
+  --touch-said:        rgb(128 128 140/.50);
+  --glow-shape:        0 12px 38px 2px;
+  --button-shadow:     light-dark(rgb(0 0 0/.12), transparent);
+  --black-shadow:      0 8px 24px rgb(0 0 0/.25);
+  --big:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",Roboto,sans-serif;
+  --text:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;
+  --t-headline:600 40px/44px;
+  --t-count:600 40px/44px;      
+  --t-section:600 28px/34px;    
+  --t-question:600 22px/28px;   
+  --t-name:600 17px/22px;       
+  --t-field:400 17px/22px;
+  --t-small:400 15px/20px;
+  --t-small-bold:600 15px/20px;
+  --number-front:150px;         
+  --headline-many:36px;         
+  --number-choice:40px;
+  --number-small:28px;
+  --number-row:17px;            
+  --r-front:52px; --in:24px; --r-button:28px;
+  --r-small:32px;
+  --r-way:34px;   --way-in:12px; --r-bar:22px;
+  --r-rate:40px;  --r-label:12px;
+  --r-black:26px; --r-tail:8px; --r-tail-front:12px; 
+  --edge:12px; --gap:10px; --section:56px;
+  --top-bar:44px; --front-min:318px;
+  --small-h:64px; --small-in:28px; --small-top:24px;   
+  --row-h:64px;                 
+  --button-h:56px; --bar-h:44px; --field-h:56px; --dashed-h:56px; --rate-h:84px; --line-h:48px; --label-h:24px;
+  --black-h:52px; --black-in:20px;
+  --tap:44px;                   
+  --ring:-2px;                  
+  --press:80ms;                 
+  --settle:450ms;               
+  --light-out:500ms;            
+  --move:320ms;                 
+  --damping:.7;                 
+  --swap:200ms;                 
+  --blacken:90ms;               
+  --fill:600ms;                 
+  --fade:120ms;                 
+  --hold:900ms;                 
+  --take-back:6s;
+  --breath:5s;                  
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--ring:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ring:2px}}
+@media (min-width:1000px){:root{
+  --t-headline:600 88px/92px;
+  --t-count:600 56px/60px;
+  --t-section:600 44px/50px;
+  --t-question:600 26px/32px;
+  --t-name:600 20px/26px;
+  --t-field:400 20px/26px;
+  --t-small:400 17px/22px;
+  --t-small-bold:600 17px/22px;
+  --headline-many:72px; --number-front:300px; --number-choice:56px; --number-small:34px; --number-row:20px;
+  --r-front:68px; --in:36px; --r-button:32px; --r-small:44px;
+  --gap:16px; --section:88px; --top-bar:56px; --front-min:446px;
+  --small-h:138px; --button-h:64px; --field-h:64px;
+  --left:calc((100% - var(--gap))*.5853);           
+}}
+</style>
+
+<style id="parts">
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top-bar) + 12px)}
+body{background:var(--page);color:var(--ink);font:var(--t-small) var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,textarea{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:inherit;border-radius:0}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+ul{list-style:none;padding:0}
+b{font-weight:600}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--mark,var(--ink));outline-offset:3px}
+main,.top{width:min(100% - 2*var(--edge),576px);margin:0 auto}
+main{padding-bottom:calc(var(--section) + 76px + env(safe-area-inset-bottom,0px))}
+section{margin-top:var(--section)}
+section.first{margin-top:0}
+h1,h2,.lead{padding:0 var(--in)}
+h2{font:var(--t-section) var(--big);letter-spacing:-.01em;margin-bottom:16px}
+.headline{font:var(--t-headline) var(--big);letter-spacing:-.01em;white-space:nowrap;padding-top:10px}
+.headline.many{font-size:var(--headline-many)}
+.lead{color:var(--quiet);overflow:hidden;height:42px;padding-top:6px;transition:height var(--move) var(--spring),opacity var(--fade)}
+.lead b{color:var(--ink)}
+.has-answers .lead{height:18px;opacity:0}
+.top{position:sticky;top:0;z-index:20;height:var(--top-bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--in);background:var(--page);font:var(--t-small-bold) var(--text)}
+.top::after{content:"";position:absolute;inset:100% calc(-1*var(--edge)) auto;height:14px;background:linear-gradient(var(--page),transparent);pointer-events:none;opacity:0;transition:opacity var(--swap)}
+.scrolled .top::after{opacity:1}
+.top .home{min-height:var(--tap);margin-left:-8px;padding:0 8px;display:flex;align-items:center;gap:6px}
+.top .home i{font-style:normal;font-size:1.5em;line-height:1;margin-top:-.16em;display:none}
+.on-file .top .home i{display:block}
+.top .when,.top .left{transition:opacity var(--swap),translate var(--move) var(--spring)}
+.top .when{font:var(--t-small) var(--text);color:var(--quiet)}
+.top .left{position:absolute;right:var(--in);display:flex;gap:14px;opacity:0;translate:0 10px;pointer-events:none}
+.top .left .late{color:var(--late-ink)}
+.scrolled:not(.on-file,.none-left) .top .when{opacity:0;translate:0 -10px}
+.scrolled:not(.on-file,.none-left) .top .left{opacity:1;translate:0 0}
+.is-late {--top:var(--late-top); --bottom:var(--late-bottom); --mark:var(--late-ink); --button:var(--late-button);--button-ink:var(--late-button-ink);--under:var(--late-under);--glow:var(--late-glow)}
+.is-open {--top:var(--open-top); --bottom:var(--open-bottom); --mark:var(--open-ink); --button:var(--open-button);--button-ink:var(--open-button-ink);--under:var(--open-under);--glow:var(--open-glow)}
+.is-other{--top:var(--other);    --bottom:var(--other);       --mark:var(--ink);      --under:var(--other-under);--glow:transparent}
+.is-clear{--top:var(--clear-top);--bottom:var(--clear-bottom);--mark:var(--clear-ink);--under:var(--clear-under);--glow:var(--clear-glow)}
+.is-said {--top:var(--said);     --bottom:var(--said);        --mark:var(--said-ink); --button:var(--said-ink);--button-ink:var(--said);--under:var(--said-under);--glow:transparent;color:var(--said-ink)}
+.bubble{position:relative;border-radius:var(--r);
+  background:radial-gradient(78% 52% at 50% 12%,var(--lit),transparent),linear-gradient(var(--top),var(--bottom));
+  box-shadow:inset 0 2px 2px var(--rim),inset 0 -3px 5px -1px var(--bounce),inset 0 -20px 28px -16px var(--under),inset 0 0 24px -10px var(--under)}
+.bubble::after,.button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--light-out);
+  background:radial-gradient(circle 130px at var(--tx,50%) var(--ty,50%),var(--touch,var(--touch-light)),transparent 72%)}
+.touched::after{opacity:1;transition-duration:var(--press)}
+.bubble.is-said{--rim:var(--said-rim);--lit:var(--said-lit);--bounce:var(--said-bounce);--touch:var(--touch-said)}
+.cluster{position:relative}
+.cluster>.bubble{position:absolute;left:0;top:0;overflow:hidden;overflow:clip;z-index:1;transition:border-radius var(--move),opacity var(--fade),scale var(--settle) var(--spring)}
+.cluster>.bubble:has(>.cover:active){scale:.97;transition:border-radius var(--move),scale var(--press)}
+.cover{position:absolute;inset:0;z-index:3;border-radius:inherit}
+.number{position:absolute;left:0;top:0;font:700 var(--number-front)/1 var(--big);letter-spacing:-.04em;color:var(--mark);white-space:nowrap;transform-origin:0 0;pointer-events:none}
+.number.count{font:var(--t-count) var(--big);line-height:1;letter-spacing:-.01em}
+.glow{position:absolute;left:0;top:0;z-index:0;border-radius:var(--r-front);box-shadow:var(--glow-shape) var(--glow);transition:box-shadow var(--swap);pointer-events:none;animation:breath var(--breath) ease-in-out infinite}
+@keyframes breath{50%{opacity:.72}}
+.front{--r:var(--r-front)}
+.cluster>.front{z-index:2}
+.front>.cover{display:none}
+.inside{position:absolute;left:0;top:0;display:flex;flex-direction:column;padding:0 var(--in) var(--in);opacity:0;visibility:hidden;transition:opacity var(--press),visibility 0s var(--press)}
+.front>.inside{opacity:1;visibility:visible;transition:opacity var(--swap) 100ms}
+.open-file{position:absolute;left:0;top:0;width:100%;border-radius:var(--r-front)}
+.since{font:var(--t-name) var(--text);color:var(--mark);align-self:flex-start;display:flex;align-items:center;min-height:var(--tap);margin:-11px 0 -7px;position:relative;z-index:1}
+.since i{font-style:normal;padding-left:5px}
+.on-file .since i{display:none}
+.question{font:var(--t-question) var(--big);letter-spacing:-.01em;text-wrap:pretty}
+.question.big{font:var(--t-section) var(--big);letter-spacing:-.01em}
+.pick{font:var(--t-name) var(--text);color:var(--mark);margin-top:4px}
+.buttons{display:flex;gap:12px;margin-top:auto;padding-top:20px}
+.button{position:relative;flex:88 1 0;height:var(--button-h);border-radius:var(--r-button);background:var(--button);color:var(--button-ink);font:var(--t-question) var(--big);letter-spacing:-.01em;text-align:center;white-space:nowrap;
+  --touch:color-mix(in srgb,var(--mark) 26%,transparent);
+  box-shadow:0 3px 8px var(--button-shadow),inset 0 -9px 12px -9px var(--under);transition:scale var(--settle) var(--spring),background var(--fade),color var(--fade)}
+.button:active{scale:.94;transition:scale var(--press),background var(--fade),color var(--fade)}
+.button.words{flex-grow:118;font:var(--t-name) var(--text);letter-spacing:0;white-space:normal}
+.button.todo{flex-grow:188}
+.button.our-pick{outline:2px solid var(--mark);outline-offset:var(--ring)}
+.button.is-said{background:var(--said);color:var(--said-ink);box-shadow:none;outline:0}
+.say{display:none;flex-direction:column;margin-top:auto;padding-top:14px}
+.saying>.say{display:flex}
+.saying>.buttons{display:none}
+.say textarea{display:block;width:100%;min-height:var(--button-h);border-radius:var(--r-button);background:var(--button);color:var(--button-ink);font:var(--t-field) var(--text);padding:17px 20px;resize:none;outline:0;overflow:hidden;box-shadow:0 3px 8px var(--button-shadow)}
+.say textarea::placeholder{color:var(--button-ink);opacity:.7}
+.say .buttons{padding-top:12px}
+.say .button:last-child{flex-grow:218}
+.small{--r:var(--r-small)}
+.small .late-word,.small .brief{position:absolute;pointer-events:none}
+.late-word{left:0;right:0;text-align:center;font:var(--t-small-bold) var(--text);color:var(--late-word);opacity:0}
+.small>.late-word{opacity:1;transition:opacity var(--swap) 100ms}
+.brief{display:none}
+.group{--r:var(--r-small)}
+.line{position:absolute;left:var(--in);top:0;bottom:0;display:flex;align-items:center;font:var(--t-name) var(--text);line-height:20px;opacity:0;transition:opacity var(--press);pointer-events:none}
+.line span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance;padding-bottom:4px;margin-bottom:-4px}
+.group>.line{opacity:1;transition:opacity var(--swap) 100ms}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.chip{height:var(--bar-h);border-radius:var(--r-bar);background:var(--chip);color:var(--chip-ink);font:var(--t-small-bold) var(--text);text-align:center;transition:scale var(--settle) var(--spring),background var(--fade)}
+.chip:active{scale:.94;transition-duration:var(--press)}
+.chip[aria-pressed=false]{background:none;color:var(--ink);text-decoration:line-through;outline:1.5px dashed var(--dash);outline-offset:-1.5px}
+.is-late .chip{background:color-mix(in srgb,var(--button) 62%,transparent);color:var(--mark)}
+.terms{margin-top:8px;color:var(--way-note)}
+.terms p{text-wrap:balance}
+.ways{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:26px calc(var(--way-in) - var(--in)) 0}
+.way{--r:var(--r-way);--top:var(--way);--bottom:var(--way);--under:var(--way-under);--touch:color-mix(in srgb,var(--open-ink) 18%,transparent);display:flex;flex-direction:column;width:100%;padding:14px var(--way-in) var(--way-in);color:var(--ink);transition:scale var(--settle) var(--spring),background var(--swap),color var(--swap)}
+.way:active{scale:.98;transition-duration:var(--press)}
+.way .name{display:flex;justify-content:space-between;gap:10px;padding:0 12px;font:var(--t-name) var(--text)}
+.way .does{padding:0 12px;color:var(--way-note);white-space:pre-line;text-wrap:balance}
+.label{position:absolute;left:24px;top:calc(var(--label-h)/-2);height:var(--label-h);padding:0 10px;border-radius:var(--r-label);display:flex;align-items:center;font:var(--t-small-bold) var(--text);background:var(--label);color:var(--label-ink)}
+.bar{position:relative;display:flex;align-items:center;height:var(--bar-h);border-radius:var(--r-bar);background:var(--bar);margin-top:10px;overflow:clip}
+.bar .fill{height:100%;width:var(--share);border-radius:inherit;background:var(--bar-fill);display:flex;align-items:center;transition:width var(--fill) cubic-bezier(.2,.8,.2,1),background var(--swap);box-shadow:inset 0 1.5px 1px var(--bar-rim),inset 0 -10px 12px -11px color-mix(in srgb,var(--bar-ink) 34%,transparent)}
+.bar .amount{padding-left:16px;font:var(--t-question) var(--big);letter-spacing:-.01em;color:var(--bar-ink);white-space:nowrap}
+.bar .amount small{font:var(--t-small) var(--text);letter-spacing:0}
+.bar.dashed{background:none;outline:1.5px dashed var(--dash);outline-offset:-1.5px}
+.bar.dashed .amount{color:var(--ink);padding-right:12px;overflow:hidden;text-overflow:ellipsis}
+.filling .bar .fill{width:0;transition:none}
+.decided .way{--bar:var(--bar-off);--bar-fill:var(--bar-off-fill);--bar-ink:var(--bar-off-ink)}
+.decided .way.is-said{--top:var(--said);--bottom:var(--said);--bar:var(--said-bar);--bar-fill:var(--said-bar-fill);--bar-ink:var(--said-bar-ink);--dash:var(--said-quiet);--ink:var(--said-ink);color:var(--said-ink)}
+.decided .way.is-said .does{color:var(--said-quiet)}
+.words-line{padding-top:12px}
+.words-line .button{flex:1}
+.is-open .words-line .button{background:var(--way);color:var(--ink)}
+.black{--r:var(--r-black);position:fixed;z-index:30;left:50%;margin-left:calc(min(100vw - 2*var(--edge),366px)/-2);width:min(100vw - 2*var(--edge),366px);bottom:max(12px,env(safe-area-inset-bottom,0px));height:var(--black-h);border-radius:var(--r) var(--r) var(--r-tail) var(--r);overflow:clip;transition:scale var(--settle) var(--spring),opacity var(--fade)}
+.bubble.black{box-shadow:var(--black-shadow),inset 0 1.5px 1px var(--rim)}
+.black .now{display:flex;align-items:center;height:var(--black-h);width:100%;padding:0 6px 0 var(--black-in);gap:10px}
+.black .now>button:first-child{flex:1;height:var(--black-h);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.black .now.ready>button:first-child{font:var(--t-small) var(--text);white-space:normal;text-wrap:balance}
+.black .now b{font:var(--t-name) var(--text)}
+.black .now.ready b{font:var(--t-small-bold) var(--text)}
+.take-back{height:var(--tap);padding:0 14px;border-radius:calc(var(--tap)/2);font:var(--t-small-bold) var(--text);white-space:nowrap;color:var(--said-quiet)}
+.answers{padding:0 6px 10px var(--black-in);overflow-y:auto}
+.answers li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;min-height:var(--black-h)}
+.answers li b{font:var(--t-name) var(--text)}
+.answers li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghost{position:fixed;left:0;top:0;z-index:31;overflow:clip;pointer-events:none;border-radius:var(--r-front)}
+.ghost::before{content:"";position:absolute;inset:0;background:var(--said);animation:blacken var(--blacken) var(--blacken) both}
+.ghost .number{animation:whiten var(--blacken) var(--blacken) both}
+@keyframes blacken{from{opacity:0}}
+@keyframes whiten{to{color:var(--said-ink)}}
+.go-line{font:var(--t-count) var(--big);letter-spacing:-.01em;text-wrap:balance}
+.cluster>.go{transition:none}
+.front.go{border-radius:var(--r-front) var(--r-front) var(--r-tail-front) var(--r-front)}
+.front.go .ready{font:var(--t-name) var(--text);color:var(--said-quiet);margin-top:10px}
+.field{position:relative;display:flex;margin-top:var(--gap);min-height:var(--field-h);border-radius:calc(var(--field-h)/2);background:var(--page);box-shadow:inset 0 0 0 1px var(--field-line)}
+.field textarea{flex:1;height:var(--field-h);font:var(--t-field) var(--text);padding:calc((var(--field-h) - 22px)/2) 24px;resize:none;outline:0;overflow:hidden}
+.field textarea::placeholder{color:var(--quiet);opacity:1}
+.field:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.field .button{position:absolute;right:6px;bottom:6px;height:calc(var(--field-h) - 12px);padding:0 18px;font:var(--t-name) var(--text);display:none}
+.field.ready .button{display:block}
+.field.ready textarea{padding-right:92px}
+.found{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.found:not(:empty){margin-top:var(--gap)}
+.found .small{height:var(--row-h);--r:calc(var(--row-h)/2);text-align:center;font:700 28px/34px var(--big);letter-spacing:-.02em;color:var(--mark);transition:scale var(--settle) var(--spring)}
+.found .small:active{scale:.97;transition-duration:var(--press)}
+.rows{--r:var(--r-small);padding:8px 0}
+.row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;width:100%;min-height:var(--line-h);padding:0 var(--in);border-radius:calc(var(--line-h)/2);color:var(--quiet);transition:scale var(--settle) var(--spring)}
+.row:active{scale:.98;transition-duration:var(--press)}
+.row b{font:var(--t-name) var(--text);color:var(--ink)}
+.row.holder{grid-template-columns:1fr 72px 56px}.row.holder span{text-align:right}
+.rows .chips{padding:4px var(--in) 14px;margin:0}.rows .shut .chips{display:none}
+.rows .chip{display:grid;place-items:center;background:var(--page);color:var(--ink);cursor:default}
+.more{color:var(--quiet);padding:14px var(--in) 0}
+.rate{--r:var(--r-rate);min-height:var(--rate-h);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px var(--in)}
+.rate+.rate{margin-top:var(--gap)}
+.rate.short{--r:calc(var(--row-h)/2);min-height:var(--row-h)}
+.rate b{display:block;font:var(--t-name) var(--text)}
+.rate span{color:var(--quiet);display:block}
+.rate div:last-child{text-align:right}
+.rate .percent{font:var(--t-question) var(--big);letter-spacing:-.01em}
+.dashed-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:var(--dashed-h);margin-top:var(--gap);padding:8px var(--in);border-radius:calc(var(--dashed-h)/2);outline:1.5px dashed var(--dash);outline-offset:-1.5px}
+.dashed-row b{font:var(--t-name) var(--text)}
+.dashed-row span{color:var(--quiet)}
+.papers .bar{--bar:var(--other);--bar-fill:var(--said);--bar-ink:var(--said-ink);height:var(--dashed-h);border-radius:calc(var(--dashed-h)/2);padding:6px;margin:0}
+.clear{--r:50%;width:100%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-top:16px}
+.bubble.clear{box-shadow:var(--glow-shape) var(--glow),inset 0 2px 1px var(--rim),inset 0 -3px 8px -1px var(--bounce),inset 0 -46px 60px -40px var(--under),inset 0 0 40px -10px var(--under)}
+.clear .go-line{padding:0}
+.clear p{font:var(--t-name) var(--text);color:var(--mark);margin-top:8px}
+.on-file .home-only{display:none}
+body:not(.on-file) .file-only{display:none}
+.on-file .cluster{margin-top:12px}
+@media (max-width:350px){.top{padding-right:10px}.top .home,.top .when,.lead{white-space:nowrap}.lead{padding-right:0}.buttons{gap:6px}.chips{gap:6px}.chip{font-size:14px}}
+@media (min-width:1000px){
+  main,.top{width:min(100% - 80px,1200px)}
+  .first{position:relative}
+  .headline{padding-top:26px}
+  .lead{position:absolute;left:calc(var(--left) + var(--gap));top:88px;height:auto;padding:0 var(--small-in);transition:opacity var(--fade)}
+  .has-answers .lead{height:auto}
+  .cluster{margin-top:28px}
+  .small>.brief{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;left:var(--small-in);right:22px;font:400 15px/20px var(--text)}
+  .small.is-late>.brief{-webkit-line-clamp:2}
+  .many-files .small>.brief{display:none}
+  .small .late-word{text-align:left;left:var(--small-in);font:600 15px/20px var(--text)}
+  .many-files .small .late-word{text-align:center;left:0}
+  .ways{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:28px -20px 0}
+  .way,.terms{font:400 15px/20px var(--text)}
+  .way .name{font:600 17px/22px var(--text)}
+  .bar .amount{font:600 22px/28px var(--big)}
+  .bar .amount small{font:400 15px/20px var(--text)}
+  .label{font:600 15px/20px var(--text)}
+  .way .bar{margin-top:auto}
+  .way .does{padding-bottom:10px}
+  .since{margin:-9px 0 -5px}
+  .buttons{gap:14px;justify-content:flex-start;padding-top:24px}
+  .button{flex:0 0 112px}.button.words{flex:0 0 148px}.button.todo{flex:0 0 238px}.go .button{flex:0 0 auto;padding:0 36px}
+  .words-line{padding-top:20px}.words-line .button{flex:0 0 200px}
+  .say .button:last-child{flex:0 0 148px}
+  .chips{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+  .field{width:var(--left);margin-top:var(--gap)}
+  #tell{position:absolute;left:0;top:var(--field-top);margin:0}
+  .field textarea{padding-top:19px}
+  .found{position:absolute;left:calc(var(--left) + var(--gap));right:0;top:var(--found-top,var(--field-top));margin:0!important}
+  .line{line-height:24px}
+  .rows{width:var(--left)}
+  .row{grid-template-columns:130px 1fr auto}.row.holder{grid-template-columns:1fr 110px 90px}
+  .black{width:491px;margin-left:-245px}
+  .clear{width:446px;margin:40px auto 0}
+  .on-file main{display:grid;grid-template-columns:58.53fr 41.47fr;column-gap:var(--gap);align-items:start}
+  .on-file .file-side{margin-top:12px}
+  .on-file .file-side section:first-child{margin-top:0}
+  .file-side section{margin-top:56px}
+  .file-side{position:static}.file-side .tell{position:absolute;left:0;width:var(--left);margin:0;top:calc(var(--under-front,380px) + 12px + var(--gap))}
+  .on-file main{position:relative}.file-side .field{width:100%;margin:0}
+}
+@media (hover:hover){.button:hover{scale:1.03}.button:active{scale:.94}.cluster>.bubble:has(>.cover:hover){scale:1.015}.cluster>.bubble:has(>.cover:active){scale:.97}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:var(--fade)!important;transition-delay:0s!important;animation:none!important}.bubble,.button,.chip,.way,.row{scale:1!important}}
+</style>
+<style id="extra">
+body:not(.ready) main>:not(.first),body:not(.ready) .first>:not(.headline){visibility:hidden}
+a{color:inherit;text-decoration:none}
+.question,.pick,.facts,.line span,.answers,.rate,.dashed-row,.row,.way,.trouble{overflow-wrap:anywhere}
+a.button{display:flex;align-items:center;justify-content:center}
+.no-list .lead{height:auto;opacity:1}
+.top::before{content:"";position:absolute;inset:0 max(-60px,calc((100% - 100vw)/2));z-index:-1;background:var(--page)}
+.notice{--r:26px;position:sticky;top:calc(var(--top-bar) + 4px);z-index:19;width:min(100% - 2*var(--edge),576px);margin:0 auto 12px;padding:14px var(--in);font:var(--t-small-bold) var(--text);text-wrap:pretty}
+.facts{margin-top:8px;color:var(--quiet);white-space:pre-line}
+.is-late .facts,.is-open .facts{color:var(--way-note)}.is-said .facts{color:var(--said-quiet)}
+.facts.short{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.trouble{margin-top:14px;font:var(--t-small-bold) var(--text)}
+.trouble.below{padding:0 var(--in)}
+.black.waits{outline:1.5px dashed var(--dash);outline-offset:3px}
+.black .how{color:var(--said-quiet);white-space:nowrap}.black .how+.take-back{margin-left:-6px}
+.offline main,.asking main{filter:grayscale(1)}
+body:not(.ready) .headline{animation:come .01s .6s both}@keyframes come{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color!important}}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.top{top:0;margin-top:calc(-1*env(safe-area-inset-top,0px));height:calc(var(--top-bar) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+html{background:var(--page);overscroll-behavior-y:none}
+.line.middle{left:0;right:0;width:auto!important;justify-content:center;opacity:1}
+.more{display:block}
+button.more{width:100%;padding:14px var(--in);margin-bottom:-14px}
+button.more::after{content:"\203a";padding-left:5px}
+button.more[aria-expanded=true]::after{content:none}
+.row.all{display:block;font:var(--t-small-bold) var(--text)}
+.rows a.chip{cursor:pointer}
+.row.sum{grid-template-columns:1fr auto;gap:0 8px;padding-block:7px}.row.sum span{grid-area:2/1}.row.sum span:empty{display:none}.row.sum b:last-child{grid-area:1/2/3/3;font-variant-numeric:tabular-nums}.row.sum:active{scale:1}
+.none{grid-column:1/-1;color:var(--quiet);padding:4px var(--in)}
+.found .its-page{grid-column:1/-1;display:grid;place-items:center;font:var(--t-name) var(--text);letter-spacing:0}
+#out{margin-top:18vh;padding:var(--in);display:flex;flex-direction:column}#out .go-line{padding:0;margin-top:-6px}#out[hidden]{display:none}
+#out .buttons{padding:28px 0 14px}#out .button{flex:1}#out p{color:var(--way-note);text-align:center}
+.signed-out .top,.signed-out .home-only:not(#out),.signed-out footer{display:none}
+#work>*+*{margin-top:var(--gap)}#work button.rate{width:100%}#work .chips{padding:0 var(--in)}#work .chip{display:grid;place-items:center;background:var(--other);color:var(--ink)}
+.rate .mark{color:var(--ink);font:var(--t-small-bold) var(--text)}
+.rate.is-open span{color:var(--way-note)}.rate.is-open .mark{color:var(--ink)}
+.rate div:last-child{align-self:center;max-width:9em}
+.go-pill{flex:0 0 auto;height:var(--tap);border-radius:calc(var(--tap)/2);margin-right:-2px;padding:0 22px;font:var(--t-name) var(--text);box-shadow:none}
+.front.go .button.words{white-space:nowrap}.front.go .chat{display:contents}.front.go .chat[hidden]{display:none}.front.go .chat .button{flex:118 1 0;font:var(--t-name) var(--text);white-space:normal}
+#who{margin-top:14px}#who:empty{display:none}#sign-out{min-height:var(--tap);padding:0 16px}
+.black.wrap,.black.wrap .now{height:auto;min-height:52px}
+.black.wrap .now>button:first-child{height:auto;white-space:normal;padding:10px 0;font:var(--t-small) var(--text)}
+.answers{overscroll-behavior:contain}
+.answers li{grid-template-columns:1fr auto;gap:0 10px;align-items:start;padding:8px 0}
+.answers li .take-back{position:relative;z-index:1;margin-bottom:-11px}
+.answers li b{padding-top:11px}
+.answers li b,.answers li span{white-space:pre-line;overflow:visible}
+.answers li span{grid-column:1/-1;padding-right:12px;color:var(--said-quiet)}.answers li .still{color:var(--said-ink)}
+.way{--beside:light-dark(var(--bar-ink),var(--bar-fill))}.decided .way{--beside:var(--bar-off-ink)}.decided .way.is-said{--beside:var(--said-bar-fill)}
+.bar:not(.dashed)>.amount{color:var(--beside)}
+.papers .bar{--beside:var(--ink)}
+.rate.is-said span{color:var(--said-quiet)}
+.papers .bar{width:100%;text-align:left}
+.papers .in,.rates .in,.file-side p.in{padding:12px var(--in) 0;color:var(--quiet)}
+.dashed-row{text-align:left}
+#told:not(:empty){margin-top:0}
+footer.more{width:min(100% - 2*var(--edge),576px);margin:0 auto;padding:0 var(--in) calc(96px + env(safe-area-inset-bottom,0px));text-align:center;text-wrap:balance}
+main{padding-bottom:var(--section)}
+@media (min-width:1000px){
+  #work{width:var(--left)}#out{width:min(100%,520px);margin:16vh auto 0}
+  .notice,footer.more{width:min(100% - 80px,1200px)}
+  #told,.trouble.below{width:var(--left)}
+  #tell~.trouble.below{position:absolute;left:0;top:calc(var(--field-top) + var(--field-h) + 10px)}
+  .file-side .trouble.below{width:100%}
+  .on-file main{min-height:calc(var(--under-front,380px) + var(--field-h) + 2*var(--section))}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="home" id="home" type="button"><i aria-hidden="true">‹</i>Where we stand</button>
+  <span class="when" id="when"></span>
+  <span class="left" id="left" aria-hidden="true"></span>
+</header>
+<p class="notice bubble is-other" id="notice" role="alert" hidden></p>
+
+<main>
+  <section class="bubble front is-open" id="out" hidden>
+    <h1 class="go-line">Where we stand</h1>
+    <div class="buttons"><button class="button sign-in" id="sign-in" type="button">Sign in</button></div>
+    <p id="sign-say" role="status">With your work email.</p>
+  </section>
+
+  <section class="first">
+    <h1 class="headline home-only" id="headline" aria-live="polite">One moment.</h1>
+    <p class="lead home-only" id="lead"></p>
+    <div class="clear bubble is-clear home-only" id="circle" hidden><h1 class="go-line">You’re clear.</h1><p id="next"></p></div>
+    <div class="cluster" id="files"></div>
+    <form class="field home-only" id="tell" hidden><textarea rows="1" maxlength="2000" placeholder="Tell any file something" aria-label="Tell any file something: its number, then what you want done" enterkeyhint="done"></textarea><button class="button is-said">Save</button></form>
+    <div class="found home-only" id="found"></div>
+    <div class="home-only" id="told"></div>
+  </section>
+
+  <section class="home-only" id="work-part" hidden>
+    <h2 id="work-head">In work</h2>
+    <div id="work"></div>
+  </section>
+
+  <section class="home-only" id="company-part" hidden>
+    <h2>The company</h2>
+    <div class="cluster" id="company"></div>
+    <button class="more" id="can-wait" type="button" hidden></button>
+  </section>
+
+  <section class="home-only" id="others-part" hidden>
+    <h2 id="others-head"></h2>
+    <ul class="rows bubble is-other" id="others"></ul>
+  </section>
+
+  <section class="home-only" id="money-part" hidden>
+    <h2>Expected income</h2>
+    <ul class="rows bubble is-other" id="money"></ul>
+    <p class="more" id="uncounted"></p>
+  </section>
+
+  <div class="file-side file-only" id="file"></div>
+</main>
+<footer class="more"><p id="brand"></p><p id="who"></p><button id="sign-out" type="button" hidden>Sign out</button></footer>
+
+<aside class="black bubble is-said" id="black" aria-label="Your answers" hidden>
+  <div class="now" id="now"></div>
+  <ul class="answers" id="answers" hidden></ul>
+</aside>
+<p class="sr" id="aloud" role="status"></p>
+
+<script id="motion">
+const Motion=(()=>{
+  const css=getComputedStyle(document.documentElement), less=matchMedia('(prefers-reduced-motion: reduce)');
+  const ms=n=>{const v=css.getPropertyValue(n).trim();return v.endsWith('ms')?parseFloat(v):parseFloat(v)*1000};
+  const z=parseFloat(css.getPropertyValue('--damping')), w=2*Math.PI/(ms('--move')/1000), k=w*w, c=2*z*w;
+  { const p=[],d=Math.sqrt(1-z*z);for(let i=0;i<=40;i++){const t=i/40*7;p.push((1-Math.exp(-z*t)*(Math.cos(d*t)+z/d*Math.sin(d*t))).toFixed(4))}p[40]=1;
+    document.documentElement.style.setProperty('--spring',`linear(${p.join(',')})`) }
+  const awake=new Set(); let last=0,on=false;
+  const tick=now=>{ const n=Math.max(1,Math.min(16,Math.round((now-last)/2))); last=now;
+    for(const b of awake){ let busy=false;
+      for(const i in b.to){ for(let s=0;s<n;s++){b.v[i]+=(b.pull*k*(b.to[i]-b.at[i])-Math.sqrt(b.pull)*(b.pull<.8?1.2:1)*c*b.v[i])*.002;b.at[i]+=b.v[i]*.002}
+        const e=i=='z'?.0004:.04; if(Math.abs(b.v[i])>e*30||Math.abs(b.to[i]-b.at[i])>e)busy=true;else{b.at[i]=b.to[i];b.v[i]=0} }
+      b.draw(b.at); if(!busy)awake.delete(b) }
+    awake.size?requestAnimationFrame(tick):on=false };
+  class Body{
+    constructor(draw){this.at={};this.v={};this.to={};this.pull=1;this.draw=draw}
+    move(to,pull=1,jump=false){ this.pull=pull; jump||=less.matches;
+      for(const i in to){this.to[i]=to[i];this.v[i]??=0;if(jump||!(i in this.at)){this.at[i]=to[i];this.v[i]=0}}
+      if(jump){awake.delete(this);this.draw(this.at);return}
+      awake.add(this); if(!on){on=true;last=performance.now();requestAnimationFrame(tick)} }
+    push(x,y){ if(!less.matches){this.v.x=(this.v.x||0)+x;this.v.y=(this.v.y||0)+y} }
+  }
+  addEventListener('pointerdown',e=>{const t=e.target.closest('.button,.way,.bubble');if(!t)return;const r=t.getBoundingClientRect();
+    t.style.setProperty('--tx',e.clientX-r.left+'px');t.style.setProperty('--ty',e.clientY-r.top+'px');t.classList.add('touched');
+    const off=()=>setTimeout(()=>t.classList.remove('touched'),60);addEventListener('pointerup',off,{once:true});addEventListener('pointercancel',off,{once:true})},{passive:true});
+  addEventListener('touchstart',()=>{},{passive:true}); 
+  const arrive=(els)=>{ if(!less.matches) els.forEach((e,i)=>e.animate([{scale:.86,opacity:0},{scale:1,opacity:1}],{duration:ms('--move')*1.7,delay:i*34,easing:css.getPropertyValue('--spring'),fill:'backwards'})) };
+  return {Body,arrive,ms,less};
+})();
+</script>
+
+<script id="page">
+"use strict";
+const source = globalThis.SOURCE || {
+  async ask(path, how) { const r = await fetch(path, { cache: "no-store", ...how }); if (!r.ok && r.status !== 304 && !(r.status === 404 && path.startsWith("file"))) throw r.status; return r; },
+  async list(tag, used) { const r = await source.ask(used ? "list?used" : "list", { headers: tag ? { "If-None-Match": tag } : {} }); return r.status === 304 ? null : { tag: r.headers.get("ETag") || "", list: await r.json() }; },
+  async file(n) { const r = await source.ask(`file?${n}`); return r.status === 404 ? null : r.json(); },
+  async send(call, what) { return (await source.ask(call, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what) })).json(); },
+};
+const $ = (s, r = document) => r.querySelector(s), root = document.documentElement, page = document.body, less = Motion.less;
+const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k !== "" && k != null && k !== false)); return e; };
+const button = (cls, text, does) => { const e = make("button", cls, text); e.type = "button"; if (does) e.onclick = does; return e; };
+const link = (cls, to, ...kids) => { const e = make("a", cls, ...kids); if (/^(#\d{5}$|claude:\/\/|https:\/\/claude\.ai\/code\/session_[\w-]+$)/.test(to)) e.href = to; if (/^https/.test(to)) { e.target = "_blank"; e.rel = "noopener"; } return e; };
+const css = getComputedStyle(root), px = n => parseFloat(css.getPropertyValue(n));
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`, up = s => s.slice(0, 1).toUpperCase() + s.slice(1), quote = w => `\u201c${w}\u201d`;
+const near = s => s.replace(/(\d) (?=(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sep|Oct|Nov|Dec|AM|PM)\b)/g, "$1\u00a0");
+const MONTHS = "January February March April May June July August September October November December".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
+const parts = d => d.split("-").map(Number), day = d => { const [y, m, n] = parts(d); return `${n}\u00a0${MONTHS[m - 1].slice(0, 3)}${y - parts(list.today)[0] > 1 ? " " + y : ""}`; };
+const at = d => { const [y, m, n] = parts(d); return new Date(Date.UTC(y, m - 1, n)); }, away = d => Math.round((at(d) - at(list.today)) / 864e5);
+const due = q => !q.date ? "" : q.late ? `Late since ${day(q.date)}` : away(q.date) === 0 ? "Today" : away(q.date) === 1 ? "By tomorrow" : `By ${day(q.date)}`;
+const clock = d => near(`${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${d.getHours() < 12 ? "AM" : "PM"}`);
+const dollars = x => (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-CA");
+const texts = () => list?.texts || { start: "", go: "", word: "go", brand: "", old: "", lost: "No connection." };
+const bold = text => { const w = texts().word, i = text.search(new RegExp(`\\b${w}\\b`)); return i < 0 ? [text] : [text.slice(0, i), make("b", "", w), text.slice(i + w.length)]; };
+const PLAIN = ["yes", "no", "done", "go with your pick"], own = w => !!w && !PLAIN.includes(w.toLowerCase());
+const label = e => e.files.length > 1 ? `${e.files.length} files` : e.files[0] || "", told = e => e.files.length ? `${label(e)}: ${e.words}` : `${e.ask} ${e.words}`;
+const finger = matchMedia("(pointer: coarse)");
+let list = null, tag = "", used = false, lock = 0, view = "", sheet = null, came = false, from = 0;
+let turn = 0, heard = 0, off = false, out = false;
+const busy = new Set(), apart = {}, moving = () => performance.now() < lock, hold = t => { lock = performance.now() + t; };
+const read = n => { try { return JSON.parse(localStorage.getItem(n)) || {}; } catch { return {}; } };
+let kept = read("kept"), saved = read("saved");
+let heardBack = read("back"); if (!Array.isArray(heardBack)) heardBack = [];
+const store = () => { try { localStorage.setItem("kept", JSON.stringify(kept)); localStorage.setItem("saved", JSON.stringify(saved)); } catch { } };
+const keep = (key, x) => { kept[key] = { ...kept[key], ...x }; store(); }, drop = key => { delete kept[key]; store(); };
+addEventListener("storage", ev => { if (ev.key === "saved") saved = read("saved"); if (ev.key === "kept") { kept = read("kept"); show(); } });
+const uid = () => crypto.randomUUID?.() || [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""), time = () => new Date().toISOString();
+const given = key => { const k = kept[key]; return !!k?.go && !k.hold && !k.undone; };
+const waiting = () => Object.entries(kept).filter(([key]) => given(key)).map(([key, k]) => ({ key, id: "", uid: k.uid, files: k.files || [], ask: k.ask || "", words: k.words, saved: false, why: k.say || "", sending: busy.has(key) && !k.tried }));
+const answered = () => { const in_ = list && !list.problem ? list.answers : [], ids = new Set(in_.map(e => e.uid)); return [...in_, ...waiting().filter(e => !ids.has(e.uid))]; };
+const sees = q => JSON.stringify([q.ask, q.pick, q.facts, q.then, q.options, q.lines]);
+const keyOf = q => q.files.length > 1 ? `${q.late ? "late" : "all"}|${q.ask}|${q.pick}` : `${q.files[0] || "company"}|${q.ask}`;
+const alone = (q, n) => ({ ...q, files: [n], key: `${n}|${q.ask}` });
+function asking() {
+  const out = Object.entries(kept).filter(([, k]) => k.off).map(([key, k]) => ({ key: `off|${key}`, was: key, stray: k, files: k.files || [], ask: k.ask || quote(k.words) }));
+  for (const q of [...list.questions].sort((a, b) => b.late - a.late || (a.date || "9999").localeCompare(b.date || "9999"))) {
+    const key = keyOf(q), left = q.files.filter(n => given(key) ? !kept[key].files.includes(n) : apart[key]?.has(n));
+    if (q.files.length < 2) out.push({ ...q, key });
+    else if (left.length >= q.files.length) out.push({ ...q, key, of: q.files });
+    else out.push({ ...q, key, of: q.files, files: q.files.filter(n => !left.includes(n)) }, ...left.map(n => ({ ...alone(q, n), left: true })));
+  }
+  return out;
+}
+function pageOf(n) {
+  const e = answered().find(e => e.ask && e.files.includes(n)), q = !e && list.questions.find(q => q.files.includes(n)), o = list.others.find(o => o.file === n);
+  if (q) return alone(q, n);
+  if (e) return { key: `said|${n}|${e.ask}`, files: [n], said: e, ask: e.ask };
+  const s = sheet?.file === n ? sheet.step : { text: "", turn: o?.turn || "", date: o?.date || "" }, who = s.turn === "you" ? "" : up(s.turn);
+  return { key: `page|${n}`, files: [n], other: true, ask: s.text === who ? "" : s.text, who, date: s.date };
+}
+const reached = () => { heard = Date.now(); out = false; if (off) { off = false; again(); } page.classList.remove("asking", "offline"); $("#notice").hidden = true; };
+function lost() {
+  off = true; page.classList.remove("asking"); page.classList.add("offline"); const e = $("#notice"), text = list ? `${texts().lost} This is how it stood at ${clock(new Date(heard))}.` : "";
+  if (e.textContent !== text) e.textContent = text; e.hidden = !text; show();
+}
+const aloud = text => { $("#aloud").textContent = text; };
+async function look() {
+  const was = used, mine = ++turn; used = false;
+  try { const r = await source.list(tag, was); reached(); if (mine !== turn && list) return; if (r) { tag = r.tag; take(r.list); if (view) visit(true); } else if (list) stamp(); else show(); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
+}
+function signedOut(ev) { if (ev?.trouble) $("#sign-say").textContent = ev.trouble; out = true; off = false; list = null; tag = ""; view = ""; sheet = one = null; $("#file").replaceChildren(); $("#notice").hidden = true; page.classList.remove("asking", "offline"); show(); }
+function answer(c, f, words, byKey) {
+  keep(f.key, { words, go: true, say: "", hold: false, undone: false, tried: false, unsure: false, uid: uid(), tapped: time(), id: f.id, files: f.files, ask: f.ask, sees: sees(f), off: false });
+  c.next = byKey; push(f.key, c.bodies.get(f.key));
+}
+async function push(key, b) {
+  const k = kept[key], c = k?.files?.length && k.ask ? files : company;
+  if (!k || !(k.go || k.undo) || k.hold || !list || busy.has(key)) return;
+  busy.add(key); turn++;
+  if (b && !b.el.hidden) { fresh = { uid: k.uid }; opened = false; if (!view) fly(b); show(); if (c.next && !view) setTimeout(() => c.focus(), 60); c.next = false; }
+  try {
+    const r = await source.send(k.undo ? "undo" : "answer", { id: k.id, words: k.send || k.words, files: k.id === "tell" || !k.files?.length ? null : k.files, ask: k.ask || "", uid: k.uid, at: k.tapped }); reached(); turn++; busy.delete(key);
+    const undone = kept[key]?.undone, note = key.startsWith("note|");
+    if (k.undo) { drop(key); if (r.list) take(r.list); return; }
+    if (r.ok) {
+      if (!note) { saved[key] = { words: k.words, files: k.files, ask: k.ask, made: list.made }; delete apart[key]; }
+      drop(key); aloud(`Saved. ${told({ files: k.files || [], ask: k.ask, words: k.words })}`); if (!b && !undone) { fresh = { uid: k.uid }; } take(r.list);
+      const e = list.answers?.find(e => e.uid === k.uid); if (undone && e) takeBack(e);
+    } else if (r.retry && !undone) { keep(key, { say: r.say, tried: true, unsure: false }); if (fresh?.uid === k.uid) fresh = null; aloud(`Waiting to be saved. ${r.say}`); if (r.list) take(r.list); }
+    else {
+      if (fresh?.uid === k.uid) fresh = null; aloud(r.say);
+      if (note) { drop(key); refused(k, r.say); } else { keep(key, { go: false, undone: false, uid: "", say: undone ? "" : r.say }); if (!view) { c.front = key; c.grow = b ? barAt() : null; hold(420); } }
+      if (r.list) take(r.list);
+    }
+  } catch (ev) { busy.delete(key); if (kept[key]) keep(key, { tried: true, unsure: true }); if (fresh?.uid === k.uid) fresh = null; ev?.signIn ? signedOut() : lost(); if (kept[key]?.undone) takeBack({ ...waitingOne(key) }); }
+  show();
+}
+const again = () => { for (const key of Object.keys(kept)) push(key); };
+const waitingOne = key => { const k = kept[key]; return { key, id: "", uid: k.uid, files: k.files || [], ask: k.ask || "", words: k.words, saved: false }; };
+async function takeBack(e) {
+  if (e.key && kept[e.key]) {
+    const k = kept[e.key], c = k.files?.length && k.ask ? files : company, note = e.key.startsWith("note|"); fresh = null;
+    if (busy.has(e.key)) { keep(e.key, { undone: true }); if (!view && !note) { c.front = e.key; c.grow = barAt(); } return show(); }
+    if (k.unsure) kept[`undo|${k.uid}`] = { undo: true, id: "", uid: k.uid, words: k.words, files: k.files, ask: k.ask, tapped: time() };
+    if (note) { drop(e.key); refused(k, ""); } else { keep(e.key, { go: false, undone: false, uid: "", say: "", words: own(k.words) && !JSON.parse(k.sees || "[]")[4]?.some(o => o.name === k.words) ? k.words : "" }); if (!view) { c.front = e.key; c.grow = opened || black.hidden ? null : barAt(); } }
+    if (!answered().length) opened = false; hold(420); aloud("Taken back."); show(); if (!view && !note && !opened) { c.reveal(); c.focus(true); } return again();
+  }
+  if (!e.id || busy.has(e.id)) return;
+  busy.add(e.id); turn++;
+  try {
+    const r = await source.send("undo", { id: e.id, words: e.words, files: e.files.length ? e.files : null, ask: e.ask, uid: e.uid || "", at: time() }), here = r.list && !r.list.problem ? [...r.list.questions, ...r.list.company] : []; reached(); turn++;
+    if (r.ok) {
+      const q = here.find(q => q.ask === e.ask && (e.files.length ? q.files.includes(e.files[0]) : !q.files.length)), key = q && keyOf(q), c = e.files.length ? files : company;
+      for (const [k, s] of Object.entries(saved)) if (s.ask === e.ask && (!e.files.length || s.files.some(n => e.files.includes(n)))) delete saved[k];
+      if (q && e.ask) { if (own(e.words) && !q.options?.some(o => o.name === e.words)) keep(key, { words: e.words, go: false, say: "", files: q.files, ask: q.ask, id: q.id, sees: sees(q) }); if (!view) { c.front = key; c.grow = opened || black.hidden ? null : barAt(); } }
+      store(); hold(420); fresh = null; if (!r.list.answers.length && !waiting().length) opened = false; aloud("Taken back.");
+      take(r.list); if (!e.ask) refused({ files: e.files, words: e.words }, ""); else if (!opened && !view) { c.reveal(); c.focus(true); }
+    } else { fresh = { say: r.say }; opened = false; aloud(r.say); if (r.list) take(r.list); }
+  } catch (ev) { ev?.signIn ? signedOut() : lost(); }
+  busy.delete(e.id); show();
+}
+const here = () => !!list?.button;
+async function start() {
+  if (moving() || busy.has("go")) return; busy.add("go"); hold(900);
+  const at = time(), tap = uid(); localStorage.setItem("went", JSON.stringify({ at, tap, ids: answered().map(e => e.uid || e.id) }));
+  try { turn++; const r = await source.send("go", { uid: tap, at }); reached(); turn++; opened = false; if (r.list) take(r.list); fresh = r.ok && gone() ? null : { say: r.say || (r.ok ? "It is on its way." : "That didn\u2019t work, please try again.") }; aloud(gone()?.text || fresh?.say || ""); } catch (ev) { ev?.signIn ? signedOut() : lost(); }
+  busy.delete("go"); show();
+}
+function gone() {
+  const g = list?.go, went = read("went"), since = g && new Date(g.at), min = g && (Date.now() - since) / 6e4; if (!g || (went.at === g.at || g.tap && went.tap === g.tap) && answered().some(e => !went.ids.includes(e.uid || e.id)) || g.state === "here" && min > 15) return null;
+  if (g.state === "here") return { text: `Your PC has it, ${clock(since)}.` };
+  return min < 3 ? { text: "Go is waiting for your PC.", why: list.wait } : { text: "Your PC doesn\u2019t answer. Is it on, with Claude open?", why: list.wait, link: g.link || list.home };
+}
+function refused(k, say) {
+  const t = view && one && k.files?.[0] === view ? one : ask, words = t === one ? k.words : k.send || [k.files?.[0], k.words].filter(Boolean).join(": ");
+  if (t.value.trim() && t.value.trim() !== words) return keep(`off|${uid()}`, { off: true, files: k.files || [], ask: "", words, say: say || "Taken back." });
+  keep(t.key, { words, say }); t.value = words; t.show(); if (!view) $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); t.focus({ preventScroll: true });
+}
+function take(x) {
+  list = x;
+  if (!x.problem) {
+    const here = [...x.questions, ...x.company], same = (k, q) => k.files?.length ? k.files.every(n => q.files.includes(n)) : !q.files.length;
+    for (const [key, k] of Object.entries(kept)) {
+      if (k.uid && x.answers.some(e => e.uid === k.uid)) { delete kept[key]; continue; }
+      if (k.off || /^(tell|note|undo)/.test(key) || busy.has(key) || here.some(q => q.id === k.id)) continue;
+      const move = (q, more) => { delete kept[key]; if (k.unsure && more) kept[`undo|${k.uid}`] = { undo: true, id: "", uid: k.uid, words: k.words, files: k.files, ask: k.ask, tapped: time() }; const to = k.files.length === 1 ? `${k.files[0]}|${q.ask}` : keyOf(q); kept[to] = { ...k, id: q.id, ask: q.ask, sees: sees(q), ...more, ...kept[to] }; };
+      let q = here.find(q => same(k, q) && sees(q) === k.sees);
+      if (q) { move(q); continue; }
+      q = here.find(q => same(k, q) && (k.files.length || q.ask === k.ask));
+      const e = x.answers.find(e => e.ask === k.ask && (k.files.length ? k.files.some(n => e.files.includes(n)) : !e.files.length));
+      if (q) move(q, { words: own(k.words) ? k.words : "", go: false, say: "This question changed while you answered, please look again." });
+      else if (e && k.go) continue;
+      else if (own(k.words) || k.go || k.say) Object.assign(k, { off: true, go: false, say: k.say || (e ? `Another answer is in already: ${quote(e.words)}.` : "This question is off the list by now, nothing was saved.") });
+      else delete kept[key];
+    }
+    for (const r of x.back || []) {
+      if (heardBack.includes(r.uid)) continue;
+      heardBack.push(r.uid); try { localStorage.setItem("back", JSON.stringify(heardBack.splice(-300))); heardBack = JSON.parse(localStorage.getItem("back")); } catch { }
+      if (r.undo) { fresh = { say: r.say }; opened = false; continue; }
+      const f = r.files || [], q = r.ask && here.find(q => q.ask === r.ask && (f.length ? f.every(n => q.files.includes(n)) : !q.files.length)), key = q && (f.length === 1 ? `${f[0]}|${q.ask}` : keyOf(q));
+      for (const [k, s] of Object.entries(saved)) if (s.ask === r.ask && s.files.some(n => f.includes(n))) delete saved[k];
+      if (q && !kept[key]?.words) { kept[key] = { words: own(r.words) && !q.options?.some(o => o.name === r.words) ? r.words : "", say: `${quote(r.words)}: ${r.say}`, id: q.id, files: f, ask: q.ask, sees: sees(q) }; if (f.length === 1 && q.files.length > 1) (apart[keyOf(q)] ??= new Set()).add(f[0]); (f.length ? files : company).front = key; }
+      else kept[`off|${r.uid}`] = { off: true, files: f, ask: r.ask || "", words: r.words, say: r.say };
+    }
+    for (const [key, s] of Object.entries(saved)) {
+      if (x.answers.some(e => e.ask === s.ask && (s.files.length ? s.files.every(n => e.files.includes(n)) : !e.files.length))) continue;
+      const q = here.find(q => q.ask === s.ask && (s.files.length ? s.files.some(n => q.files.includes(n)) : !q.files.length));
+      if (q && x.made <= s.made && !kept[keyOf(q)]) { kept[keyOf(q)] = { words: own(s.words) ? s.words : "", id: q.id, files: q.files, ask: q.ask, sees: sees(q), say: `${quote(s.words)} is gone again, please answer once more.` }; (q.files.length ? files : company).front = keyOf(q); }
+      delete saved[key];
+    }
+    store();
+  }
+  show();
+}
+const pen = document.createElement("canvas").getContext("2d");
+function measure(b) {
+  const s = getComputedStyle(b.num), F = parseFloat(s.fontSize), gap = parseFloat(s.letterSpacing) || 0, t = b.num.textContent;
+  if (!t) return void (b.m = { F, left: 0, wide: 1, high: 0, top: 0 });
+  pen.font = `${s.fontWeight} ${F}px ${s.fontFamily}`;
+  const a = pen.measureText(t[0]), e = pen.measureText(t.at(-1)), o = pen.measureText("1"), A = o.fontBoundingBoxAscent, D = o.fontBoundingBoxDescent;
+  b.m = { F, left: -a.actualBoundingBoxLeft, wide: b.num.offsetWidth - gap + a.actualBoundingBoxLeft - (e.width - e.actualBoundingBoxRight), high: o.actualBoundingBoxAscent, top: (F - (A + D)) / 2 + A - o.actualBoundingBoxAscent };
+}
+class Cluster {
+  constructor(box) {
+    Object.assign(this, { box, items: [], bodies: new Map(), wide: new Set(), front: "" });
+    this.glow = box.appendChild(make("div", "glow")); this.glow.hidden = true;
+    this.floor = new Motion.Body(a => { box.style.height = `${Math.max(0, a.h)}px`; box.parentNode.style.setProperty("--field-top", `${box.offsetTop + (a.f || 0)}px`); });
+  }
+  set(items) {
+    if (this === files && !view && !items.length && answered().length && !flying && !waiting().some(e => e.sending)) items = [{ key: "go", go: true, files: [], ask: "" }];
+    const keys = new Set(items.map(f => f.key)), was = this.front; this.items = items;
+    if (!keys.has(this.front)) this.front = items[0]?.key || "";
+    if (this.front === "go" && was !== "go") { this.grow = black.hidden ? null : barAt(); if (this.grow) scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" }); }
+    for (const [key, b] of this.bodies) if (!keys.has(key) && !b.f.more) { b.el.remove(); this.bodies.delete(key); }
+    for (const f of items) { const b = this.bodies.get(f.key); if (b) dress(this, b, f); }
+    this.arrange(); if (was && was !== this.front && !this.grow && !view) this.nudge();
+  }
+  body(f) {
+    let b = this.bodies.get(f.key); if (b) return b;
+    const el = make("article", f.go ? "bubble front is-said go" : "bubble"), num = make("span", "number"), cover = button("cover", make("span", "sr"), () => f.more ? (this.wide.add(f.more), this.arrange()) : moving() || this.bring(f.key));
+    b = new Motion.Body(a => {
+      el.style.translate = `${a.x}px ${a.y}px`; el.style.width = `${Math.max(0, a.w)}px`; el.style.height = `${Math.max(0, a.h)}px`; num.style.transform = `translate(${a.nx}px,${a.ny}px) scale(${a.z})`;
+      if (this.front === f.key) { const g = this.glow.style; g.translate = el.style.translate; g.width = el.style.width; g.height = el.style.height; }
+    });
+    el.append(num, cover); this.box.append(el); this.bodies.set(f.key, b);
+    dress(this, Object.assign(b, { el, num, cover }), f);
+    return b;
+  }
+  bring(key) { this.front = key; this.arrange(); this.nudge(); this.reveal(); this.focus(true); }
+  reveal() {
+    const y = this.box.getBoundingClientRect().top, top = px("--top-bar");
+    if (y < top || y + this.high > innerHeight - 8) scrollTo({ top: Math.max(0, scrollY + y - top - (this.high > innerHeight - top - 120 ? 6 : 96)), behavior: less.matches ? "auto" : "smooth" });
+  }
+  focus(quiet) {
+    const b = this.bodies.get(this.front), e = b && [...b.inside.querySelectorAll("button, a.button, a.way, textarea")].find(e => e.checkVisibility() && !e.matches(".chip, .facts") && (quiet !== true || e.tagName !== "TEXTAREA"));
+    if (e) e.focus({ preventScroll: true });
+  }
+  nudge() {
+    const a = this.bodies.get(this.front); if (!a) return;
+    for (const b of this.bodies.values()) { if (b === a || b.el.hidden || b.to.x == null) continue; const dx = b.to.x + b.to.w / 2 - (a.to.x + a.to.w / 2), dy = b.to.y + b.to.h / 2 - (a.to.y + a.to.h / 2), d = Math.hypot(dx, dy) || 1; b.push(dx / d * 150, dy / d * 150); }
+  }
+  more(key, text, cls) { const b = this.body({ key: `more|${key}`, more: key, files: [], ask: text, cls }); dress(this, b, { ...b.f, ask: text }); return b.f; }
+  arrange(jump = false) {
+    const W = this.box.clientWidth; if (!W || !list) return;
+    const wide = W > 900, G = px("--gap"), RH = px("--row-h"), IN = px("--in"), FW = wide ? Math.round((W - G) * .5853) : W, X = wide ? FW + G : 0, CW = wide ? W - FW - G : W, many = page.classList.contains("many-files"), spots = new Map();
+    let y = 0; this.high = 0;
+    const front = this.items.find(f => f.key === this.front);
+    if (front) {
+      const f = front, b = this.body(f); b.el.hidden = false; b.inside.style.width = `${FW}px`; state(this, b);
+      const low = f.options || b.inside.classList.contains("saying") && !(b.only && b.idle), z = !b.m.high ? 0 : f.of ? 1 : low ? px("--number-choice") / b.m.F : Math.min(1, (FW - 2 * IN) / b.m.wide), high = b.m.high * z;
+      b.inside.style.height = ""; b.inside.style.paddingTop = `${IN + (high ? high + 14 : 0) - (high ? 0 : 6)}px`;
+      const h = Math.max(f.files.length === 1 && !f.of && !f.other && !f.said && !f.options ? px("--front-min") : 0, b.inside.offsetHeight), tap = $(".open-file", b.inside); b.inside.style.height = `${h}px`;
+      if (tap) tap.style.height = `${IN + high + 8}px`;
+      if (f.options) { amounts(b); if (this.shown !== f.key && !jump && !less.matches) { b.inside.classList.add("filling"); setTimeout(() => b.inside.classList.remove("filling"), Motion.ms("--move") / 2); } } this.shown = f.key;
+      spots.set(b, { x: 0, y: 0, w: FW, h, kind: "front", nx: IN - b.m.left * z, ny: IN - b.m.top * z, z }); y = wide ? 0 : h + G; this.high = h;
+    }
+    if (!view || this !== files) {
+      const rest = this.items.filter(f => f !== front), tight = many || !wide, cols = tight ? 3 : 2, sh = tight ? RH : px("--small-h"), w = (CW - (cols - 1) * G) / cols; let n = 0;
+      const cell = f => {
+        const b = this.body(f), word = state(this, b), z = f.more || !b.m.high ? 0 : Math.min(px("--number-small") / b.m.F, (w - 24) / b.m.wide), k = b.m.high * z, left = tight ? (w - b.m.wide * z) / 2 : px("--small-in"), top = tight ? (sh - k - (word ? 19 : 0)) / 2 : px("--small-top");
+        b.word.style.top = `${top + k + (tight ? 4 : 6)}px`; b.brief.style.top = `${top + k + 10 + (word ? 24 : 0)}px`;
+        spots.set(b, { x: X + n % cols * (w + G), y: y + Math.floor(n / cols) * (sh + G), w, h: sh, kind: "small", nx: left - b.m.left * z, ny: top - b.m.top * z, z }); n++;
+      };
+      const turn = () => { if (n) { y += Math.ceil(n / cols) * (sh + G); n = 0; } };
+      const line = f => {
+        const b = this.body(f), z = b.m.high && !f.more ? px("--number-row") / b.m.F : 0, k = z ? b.m.wide * z : 0; state(this, b); b.line.style.width = `${CW - 2 * IN - (k ? k + 16 : 0)}px`;
+        spots.set(b, { x: X, y, w: CW, h: RH, kind: "group", nx: CW - IN - k - b.m.left * z, ny: (RH - b.m.high * z) / 2 - b.m.top * z, z }); y += RH + G;
+      };
+      const some = (all, key, put, text, cls) => { const full = this.wide.has(key) || all.length <= 6; for (const f of full ? all : all.slice(0, 5)) put(f); if (!full) put(this.more(key, text(all.length - 5), cls)); };
+      const one = f => f.files.length > 0 && !f.of, groups = rest.filter(f => f.of).sort((a, b) => b.late - a.late || b.files.length - a.files.length);
+      some(rest.filter(f => one(f) && (f.late || f.stray)), "late", cell, c => `${c} more late`, "is-late"); if (groups.length) turn();
+      some(groups, "groups", line, c => plural(c, "more question", "more questions"), "is-other");
+      some(rest.filter(f => one(f) && !f.late && !f.stray).sort((a, b) => !!b.left - !!a.left), "own", cell, c => `${c} more`, "is-other");
+      turn(); some(rest.filter(f => !f.files.length), "text", line, c => plural(c, "more question", "more questions"), "is-other");
+    }
+    for (const b of this.bodies.values()) if (!spots.has(b)) { b.el.hidden = true; b.el.className = "bubble"; }
+    for (const [b, { kind, ...to }] of spots) {
+      const f = b.f, first = !b.placed; b.el.hidden = false; b.placed = true;
+      b.el.className = `bubble ${kind} ${f.go || f.said ? "is-said" : f.cls || (f.other || f.stray ? "is-other" : f.late ? "is-late" : "is-open")}${f.go ? " go" : ""}`;
+      if (kind === "front" && this.grow && !jump) { const m = this.box.getBoundingClientRect(), g = this.grow; b.move({ x: g.x - m.left, y: g.y - m.top, w: g.w, h: g.h, nx: px("--black-in"), ny: 14, z: b.m.high ? px("--number-row") / b.m.F : 0 }, 1, true); b.move(to, .72); }
+      else b.move(to, kind === "front" ? .72 : kind === "group" ? .9 : 1.1, jump || first);
+      if (kind === "front") this.grow = null;
+    }
+    this.glow.hidden = !front || this !== files || front.other || front.go || front.stray || front.said; this.glow.className = `glow ${front?.late ? "is-late" : "is-open"}`;
+    const under = wide && this === files && !view ? this.high + (this.high ? G : 0) : 0; this.floor.move({ h: Math.max(this.high, y - G, under ? under + px("--field-h") : 0), f: under }, .9, jump); if (view && this === files) root.style.setProperty("--under-front", `${this.high}px`);
+  }
+}
+function dress(c, b, f) {
+  const is = JSON.stringify([f.ask, f.pick, f.facts, f.then, f.date, f.notes, f.there, f.open, f.link, f.choices, f.options, f.lines, f.of || f.files, f.said, f.who, f.stray, f.late]);
+  b.f = f; if (b.is === is) return void count(b);
+  const had = b.inside?.contains(document.activeElement) && document.activeElement; b.is = is;
+  if (!b.inside) { Object.assign(b, { word: make("p", "late-word"), brief: make("p", "brief"), line: make("p", "line", make("span")), inside: make("div", "inside"), trouble: make("p", "trouble") }); b.el.append(b.word, b.brief, b.line, b.inside); }
+  $(".sr", b.cover).textContent = [label(f), due(f), f.ask].filter(Boolean).join(". "); b.brief.textContent = f.of || !f.files.length ? "" : near(f.ask); b.line.firstChild.textContent = near(f.ask); b.line.hidden = !f.of && f.files.length === 1;
+  count(b);
+  if (f.more) { b.line.classList.toggle("middle", f.more === "late" || f.more === "own"); return; }
+  fill(c, b); if (had && had.isConnected) had.focus({ preventScroll: true });
+}
+function count(b) { const f = b.f, n = f.go || f.more ? "" : f.of ? plural(f.files.length, "file", "files") : f.files[0] || ""; b.num.classList.toggle("count", !!f.of); if (b.num.textContent !== n || !b.m) { b.num.textContent = n; const h = b.el.hidden; b.el.hidden = false; measure(b); b.el.hidden = h; } }
+function fill(c, b) {
+  const f = b.f, box = b.inside, line = (cls, text) => text ? make("p", cls, near(text)) : "", put = (...all) => box.replaceChildren(...all.filter(Boolean));
+  if (f.go) { b.ready = make("p", "ready"); b.word_ = make("p", "go-line"); b.go = button("button", texts().button, start); b.chat = make("span", "chat"); return put(b.word_, b.ready, make("div", "buttons", b.go, b.chat, b.see = button("button", "Look at them", () => { opened = true; bar(); }))); }
+  const to = f.files.length === 1 && !f.of && !view ? link("open-file", `#${f.files[0]}`) : ""; if (to) to.setAttribute("aria-label", `Open the page of ${f.files[0]}`);
+  const when = f.said ? "Your answer" : f.of ? (due(f) ? `${due(f)}, same question` : "Same question") : f.stray || f.other ? "" : due(f), since = when && (to ? link("since", `#${f.files[0]}`, when, make("i", "", "\u203a")) : make("p", "since", when));
+  b.row = make("div", `buttons${f.options ? " words-line" : ""}`); b.form = b.grow = null; box.classList.remove("saying");
+  if (f.stray) {
+    const k = f.stray, n = k.files?.length === 1 ? k.files[0] : "", mine = own(k.words) && (n || !k.ask);
+    return put(line("question", f.ask), line("pick", k.ask && k.words && quote(k.words)), line("trouble", k.say), make("div", "buttons", mine ? button("button words", k.ask ? `Tell ${n}` : "Use it", () => { drop(f.was); show(); toField(k.ask ? `${n}: ${k.words}` : k.words); }) : "", button("button words", "Let it go", () => { drop(f.was); show(); })));
+  }
+  if (f.said) return put(since, line("question", f.ask), line("pick", f.said.words), f.said.saved === false ? line("facts", `Waiting to be saved. ${f.said.why || ""}`.trim()) : "", make("div", "buttons", button("button todo", "Take back", () => takeBack(f.said))));
+  if (f.other) return put(line("question", f.ask || [f.who, f.date && day(f.date)].filter(Boolean).join(", ")), f.ask ? line("pick", [f.who, f.date ? day(f.date) : ""].filter(Boolean).join(", ")) : "");
+  const lean = (/^(yes|no)\b/i.exec(f.pick) || [""])[0].toLowerCase(), more = [...(f.notes || []), f.facts, f.then].filter(Boolean).join("\n");
+  for (const word of f.choices || []) {
+    const p = button(`button${f.choices.length === 1 ? " todo" : ""}${lean === word.toLowerCase() ? " our-pick" : ""}`, word === "Go with your pick" ? "Go with it" : word, ev => {
+      if (moving() || busy.has(f.key)) return; hold(520); p.classList.add("is-said"); const byKey = ev.detail === 0; setTimeout(() => answer(c, b.f, word, byKey), less.matches ? 0 : 110);
+    });
+    p.dataset.word = word; b.row.append(p);
+  }
+  if (f.open) {
+    const only = !(f.choices || []).length && !f.options, t = make("textarea"), save = make("button", "button is-said", "Save");
+    const back = button("button", "Back", () => { drop(f.key); t.value = ""; box.classList.remove("saying"); c.arrange(); $(".words", b.row).focus({ preventScroll: true }); });
+    b.form = make("form", "say", t, make("div", "buttons", only ? "" : back, save)); b.only = only; t.rows = 1; t.maxLength = 2000; t.placeholder = "Your own words"; t.enterKeyHint = "done"; t.setAttribute("aria-label", `Your own words: ${label(f)} ${f.ask}`);
+    b.grow = () => { t.style.height = ""; t.style.height = `${t.scrollHeight}px`; };
+    t.oninput = () => { const g = b.f; keep(g.key, { words: t.value, go: false, say: "", id: g.id, files: g.files, ask: g.ask, sees: sees(g), at: Date.now() }); c.arrange(); };
+    t.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); b.form.requestSubmit(); } if (ev.key === "Escape" && !only) back.click(); };
+    b.form.onsubmit = ev => { ev.preventDefault(); const w = t.value.trim(), byKey = !finger.matches && document.activeElement === t; if (!w) return t.focus(); if (moving() || busy.has(f.key)) return; hold(520); t.blur(); answer(c, b.f, w, byKey); };
+    if (only) t.onfocus = t.onblur = () => c.arrange();
+    else b.row.append(button("button words", "Own words", () => { box.classList.add("saying"); c.arrange(); c.reveal(); t.focus({ preventScroll: true }); }));
+  } else if (f.link) b.row.append(link("button todo", f.link, "Open its chat"));
+  let facts = ""; if (more) { const long = more.length > 130; facts = long ? button("facts short", near(more), () => { facts.setAttribute("aria-expanded", !facts.classList.toggle("short")); c.arrange(); }) : make("p", "facts", near(more)); if (long) facts.setAttribute("aria-expanded", false); }
+  put(to, since, line(f.files.length ? "question" : "question big", f.ask), f.pick && !f.options ? line("pick", `Our pick: ${f.pick}`) : "", facts, f.of ? chips(c, b) : "", ...(f.options ? choice(c, b) : []), b.trouble, b.row, b.form);
+}
+function state(c, b) {
+  const f = b.f, k = kept[f.key] || {}, word = f.late && !f.of && f.files.length ? "Late" : "";
+  if (b.word.textContent !== word) b.word.textContent = word;
+  if (f.go) {
+    const all = answered(), w = all.filter(e => e.saved === false), g = w.length ? null : gone(), n = plural(all.length, "answer", "answers"), is = JSON.stringify([w.length, why(w), all.length, g, here()]);
+    if (b.said !== is) {
+      b.said = is; b.word_.replaceChildren(...(w.length ? ["Waiting to be saved."] : g ? [g.text] : here() ? [`${n} ready.`] : bold(texts().go))); b.go.hidden = !here() || w.length > 0 || !!g; b.chat.hidden = !g?.link; b.see.classList.toggle("words", !b.go.hidden || !b.chat.hidden); b.chat.replaceChildren(...(g?.link ? [link("button", g.link, "Open the CEO chat")] : []));
+      b.ready.textContent = w.length ? why(w) || plural(w.length, "answer", "answers") : g ? g.why || n : here() ? list.wait || "" : `${n} ready`; b.ready.hidden = !b.ready.textContent;
+    }
+  }
+  if (f.go || f.stray || f.said || f.other || f.more) return word;
+  const t = b.form && $("textarea", b.form), typed = !!b.form && !k.go && own(k.words || "") && !(f.options || []).some(o => o.name === k.words), on = b.inside.classList;
+  if (t && document.activeElement !== t && !k.go && t.value !== (typed ? k.words : "")) t.value = typed ? k.words : "";
+  if (b.only || typed) on.add("saying");
+  const say = k.go ? "" : k.say || ""; if (b.trouble.textContent !== say) b.trouble.textContent = say; b.trouble.hidden = !say;
+  for (const p of b.row.querySelectorAll("[data-word]")) if (!moving()) p.classList.toggle("is-said", !!k.go && !k.undone && p.dataset.word === k.words);
+  for (const p of b.inside.querySelectorAll(".chip[data-n]")) p.setAttribute("aria-pressed", f.files.includes(p.dataset.n));
+  const ways = $(".ways", b.inside), hit = k.go && !k.undone ? k.words : ""; if (ways && f.open) { ways.classList.toggle("decided", !!hit); for (const p of ways.children) { p.classList.toggle("is-said", p.dataset.word === hit); p.setAttribute("aria-pressed", p.dataset.word === hit); } }
+  if (b.grow && on.contains("saying")) b.grow(); b.idle = !!t && !t.value && document.activeElement !== t;
+  return word;
+}
+const why = w => off ? "" : w.find(e => e.why)?.why || "";
+function choice(c, b) {
+  const f = b.f, ways = make("div", "ways"); let timer = 0;
+  for (const o of f.options) {
+    const p = f.open ? button("way bubble") : f.link ? link("way bubble", f.link) : make("div", "way bubble"), bar = make("span", "bar"), sum = make("span", "amount"); p.dataset.word = o.name;
+    p.append(...[o.ours ? make("span", "label", "Our pick") : "", make("span", "name", make("span", "", o.name), o.figure ? make("span", "", o.figure) : ""), o.note ? make("span", "does", near(o.note)) : ""].filter(Boolean));
+    if (f.asked && o.carries) { const share = Math.min(1, o.carries / f.asked), full = make("span", "fill"); bar.style.setProperty("--share", `${(share * 100).toFixed(2)}%`); sum.append(make("small", "", "about "), dollars(o.carries)); full.append(sum); bar.prepend(full); p.append(bar); }
+    else if (f.asked) { bar.classList.add("dashed"); sum.textContent = o.needs ? `Needs about ${dollars(o.needs)}` : "No figure yet"; bar.append(sum); p.append(bar); }
+    if (f.open) p.onclick = () => {
+      if (busy.has(f.key)) return; clearTimeout(timer); const k = kept[f.key] || {}; if (k.go && k.words === o.name) { drop(f.key); return c.arrange(); }
+      keep(f.key, { words: o.name, go: true, hold: true, undone: false, tried: false, unsure: false, uid: uid(), tapped: time(), say: "", id: b.f.id, files: b.f.files, ask: f.ask, sees: sees(f), off: false }); c.arrange();
+      timer = setTimeout(() => { if (kept[f.key]?.hold) { hold(520); keep(f.key, { hold: false }); push(f.key, b); } }, Motion.ms("--hold"));
+    };
+    ways.append(p);
+  }
+  const lines = [...(f.lines || []), ...(f.open ? [] : ["You choose in its chat."])];
+  return [lines.length ? make("div", "terms", ...lines.map(x => make("p", "", near(x)))) : "", ways];
+}
+function amounts(b) {
+  for (const bar of b.inside.querySelectorAll(".bar:not(.dashed)")) {
+    const full = $(".fill", bar), sum = $(".amount", bar), small = $("small", sum), room = bar.clientWidth * parseFloat(bar.style.getPropertyValue("--share")) / 100 - 12;
+    full.append(sum); small.hidden = false; if (sum.offsetWidth > room) small.hidden = true; if (sum.offsetWidth > room) bar.append(sum);
+  }
+}
+function chips(c, b) {
+  const box = make("div", "chips"), all = b.f.of, cut = all.length > 12 && !b.all ? 11 : all.length;
+  for (const n of all.slice(0, cut)) {
+    const p = button("chip", n, () => { const left = apart[b.f.key] ??= new Set(); if (left.has(n)) left.delete(n); else if (b.f.files.length > 1) left.add(n); show(); }); p.dataset.n = n; box.append(p);
+  }
+  if (cut < all.length) box.append(button("chip", `${all.length - cut} more`, () => { b.all = true; b.is = ""; dress(c, b, b.f); c.arrange(); }));
+  return box;
+}
+let fresh = null, opened = false, quiet = 0, flying = 0, drawn = "";
+const black = $("#black"), now = $("#now"), answers = $("#answers");
+const barAt = () => { const w = Math.min(innerWidth - 2 * px("--edge"), innerWidth < 1000 ? 366 : 491), low = parseFloat(getComputedStyle(black).bottom) || 12; return { x: (innerWidth - w) / 2, y: innerHeight - low - px("--black-h"), w, h: px("--black-h") }; };
+function fly(b) {
+  const r = b.el.getBoundingClientRect(); if (less.matches || r.bottom < 0 || r.top > innerHeight) return;
+  const g = make("div", `bubble ghost ${b.f.late ? "is-late" : "is-open"}`), n = g.appendChild(b.num.cloneNode(true)), z = b.m.high ? px("--number-row") / b.m.F : 0, to = barAt(); page.append(g); flying++;
+  const fl = new Motion.Body(a => { g.style.translate = `${a.x}px ${a.y}px`; g.style.width = `${Math.max(0, a.w)}px`; g.style.height = `${Math.max(0, a.h)}px`; n.style.transform = `translate(${a.nx}px,${a.ny}px) scale(${a.z})`; });
+  fl.move({ x: r.left, y: r.top, w: r.width, h: r.height, nx: b.at.nx, ny: b.at.ny, z: b.at.z }, 1, true); fl.move({ ...to, nx: px("--black-in") - b.m.left * z, ny: (to.h - b.m.high * z) / 2 - b.m.top * z, z }, .95);
+  setTimeout(() => { g.remove(); flying--; show(); if (!black.hidden) black.animate([{ scale: 1.035 }, { scale: 1 }], { duration: less.matches ? 0 : Motion.ms("--settle"), easing: css.getPropertyValue("--spring") }); }, Motion.ms("--move"));
+}
+function bar() {
+  if (flying) return;
+  const all = answered(), w = all.filter(e => e.saved === false), n = all.length, r = n - w.length; if (!n) opened = false; const e = fresh?.uid && all.find(e => e.uid === fresh.uid); if (fresh?.uid && !e) fresh = null;
+  const run = w.length || !here() ? null : gone(), how = opened ? "list" : fresh ? (fresh.say ? "say" : "fresh") : "rest", word = e ? (e.saved !== false ? "saved" : e.sending ? "saving" : "waiting to be saved") : "", is = JSON.stringify([how, how === "say" ? fresh.say : how === "fresh" ? [e.uid, e.files, e.words, word] : how === "list" ? all.map(e => [e.id, e.files, e.words, e.saved, e.key]) : [r, w.length, why(w), texts().go, here(), run, list?.wait]]);
+  const g = files.front === "go" && files.bodies.get("go")?.el.getBoundingClientRect(), seen = !!g && g.bottom > 120 && g.top < innerHeight - 120;
+  black.hidden = !n && !fresh && !run || how === "rest" && seen; page.classList.toggle("has-answers", n > 0); black.classList.toggle("waits", w.length > 0 && !(how === "fresh" && word !== "waiting to be saved"));
+  if (is === drawn) return; const had = black.contains(document.activeElement), same_ = drawn && JSON.parse(drawn)[0] === "fresh" && how === "fresh" && fresh.uid === black.uid; drawn = is; black.uid = fresh?.uid; if (!same_) clearTimeout(quiet);
+  black.classList.toggle("wrap", how === "say" || how === "rest" && (w.length > 0 || !!run || !!list?.wait)); now.className = `now${how === "rest" ? " ready" : ""}`; answers.hidden = how !== "list"; black.style.height = "";
+  const close = text => button("take-back", text, () => { opened = false; fresh = null; bar(); }), open_ = () => { opened = answered().length > 0; bar(); }, sum = `${plural(r, "answer", "answers")} ready`;
+  const wait = `${r ? `${sum}, ${w.length}` : plural(w.length, "answer is", "answers are")} waiting to be saved`;
+  if (how === "say") now.replaceChildren(button("", fresh.say), close("OK"));
+  else if (how === "fresh") { now.replaceChildren(button("", "", open_), make("span", "how", word), button("take-back", "Take back", () => { const e = answered().find(e => e.uid === black.uid); if (e) takeBack(e); })); now.firstChild.append(make("b", "", e.files.length ? `${label(e)}: ` : `${e.ask} `), e.words); const l = now.firstChild; if (word === "saved" && l.scrollWidth > l.clientWidth) l.nextSibling.hidden = true; }
+  else if (run && how === "rest") { now.replaceChildren(button("", "", open_), run.link ? link("button go-pill", run.link, "Open the CEO chat") : ""); now.firstChild.append(make("b", "", run.text), run.why ? ` ${run.why}` : ""); }
+  else if (how === "rest") { now.replaceChildren(button("", "", open_), ...(here() && !w.length ? [button("button go-pill", texts().button, start)] : [])); now.firstChild.append(...(w.length ? [make("b", "", `${wait}.`), why(w) ? ` ${why(w)}` : ""] : [...(here() ? [make("b", "", `${sum}.`)] : [`${sum}. `, ...bold(texts().go)]), list?.wait ? ` ${list.wait}` : ""])); }
+  else {
+    now.replaceChildren(button("", make("b", "", w.length ? wait : sum), () => { opened = false; bar(); }), close("Close"));
+    answers.replaceChildren(...all.map(e => { const b = button("take-back", "Take back", () => takeBack(e)); b.setAttribute("aria-label", `Take back ${told(e)}`); return make("li", "", make("b", "", [label(e), e.words].filter(Boolean).join(": ")), b, e.ask ? make("span", "", near(e.ask)) : "", e.saved === false ? make("span", "still", "Waiting to be saved") : ""); }));
+    const H = px("--black-h"), h = Math.min(innerHeight * .7, H + answers.scrollHeight), grow = new Motion.Body(a => { if (opened) black.style.height = `${a.h}px`; }); answers.style.maxHeight = `${h - H}px`; grow.move({ h: H }, 1, true); grow.move({ h }, .9);
+  }
+  if ((how === "fresh" || how === "say") && !same_) quiet = setTimeout(() => { fresh = null; bar(); }, Math.max(Motion.ms("--take-back"), 60 * (fresh.say || "").length));
+  if (had) $("button", now)?.focus({ preventScroll: true });
+}
+const files = new Cluster($("#files")), company = new Cluster($("#company"));
+let later = false; const wide = new Set();
+function fitHeadline(h) { h.style.fontSize = ""; const s = getComputedStyle(h), W = h.clientWidth, room = (W > 900 ? (W - px("--gap")) * .5853 : W) - px("--in"), r = document.createRange(); r.selectNodeContents(h); const w = r.getBoundingClientRect().width; if (w > room && room > 0) h.style.fontSize = `${parseFloat(s.fontSize) * room / w}px`; }
+function stamp() {
+  const [made, clock] = (list?.made || "").split(" "), [hour, min] = (clock || "0:00").split(":").map(Number);
+  $("#when").textContent = page.classList.contains("asking") ? "One moment\u2026" : off ? "No connection" : made ? near(`${DAYS[at(made).getUTCDay()]} ${day(made)}, ${hour % 12 || 12}:${String(min).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`) : "";
+}
+function show() {
+  const x = list, ok = !!x && !x.problem, items = ok ? asking().filter(f => !given(f.key)) : [], need = items.filter(f => !f.stray), n = need.reduce((s, f) => s + f.files.length, 0), late = need.filter(f => f.late).reduce((s, f) => s + f.files.length, 0); stamp();
+  for (const id of ["#files", "#tell", "#company-part", "#others-part", "#money-part"]) $(id).hidden = !ok;
+  page.classList.toggle("on-file", !!view && ok); page.classList.toggle("none-left", !n); page.classList.toggle("no-list", !ok);
+  $("#out").hidden = !out; page.classList.toggle("signed-out", out); $("#sign-out").hidden = !ok || !source.signOut; $("#who").textContent = ok && source.who ? `Signed in as ${source.who}` : ""; $("#work-part").hidden = !ok || !x.work?.length;
+  if (!ok) {
+    if (!x && !off && !out && !heard) return; $("#headline").hidden = $("#lead").hidden = out; const new_ = x ? x.stamp === "none" : !off; $("#headline").textContent = new_ ? "You\u2019re in." : x ? "Not just now." : "No connection.";
+    $("#lead").textContent = x ? x.problem.replace(/^You.re in\. /, "") : off ? "Nothing stands here, because it could be old. Your answers are kept and go in as soon as it is back." : "Your PC sends the list as soon as it is on."; $("#circle").hidden = true; if (!out) fitHeadline($("#headline")); bar(); if (out) black.hidden = true; document.title = "Where we stand"; return page.classList.add("ready");
+  }
+  $("#brand").textContent = x.texts.brand.replace(" LP | ", "\u00a0LP\u00a0| "); page.classList.toggle("many-files", need.some(f => f.of) || need.length > 7);
+  const soon = x.company.filter(q => q.now), wait = x.company.filter(q => !q.now), firm = [...soon, ...wait.filter(q => later || kept[keyOf(q)])].map(q => ({ ...q, key: keyOf(q) })).filter(f => !given(f.key));
+  $("#company-part").hidden = !x.company.length; files.set(view ? [pageOf(view)] : items); if (!view) company.set(firm); $("#company").hidden = !firm.length;
+  const done = answered().length, blind = x.others.filter(o => o.turn === "not read just now").length, clear = !n && !done && !x.company.length && !x.told.length && !blind && !items.length && x.live.length > 0 && !(x.work || []).some(w => w.state === "next" || w.state === "asks") && !x.go?.state?.startsWith("sent");
+  const text = n ? `${plural(n, "file needs", "files need")} you.` : done ? (firm.length || x.company.length > waiting().filter(e => !e.files.length && e.ask).length ? "Files answered." : "All answered.") : blind ? "Not every file could be read." : x.live.length ? "No file needs you." : "No files yet.";
+  const h = $("#headline"); h.classList.toggle("many", n > 99); h.hidden = clear; if (h.textContent !== text) h.textContent = text; if (!view) fitHeadline(h); document.title = view || (clear ? "You\u2019re clear" : text.replace(/\.$/, ""));
+  $("#circle").hidden = !clear || !!view; $("#next").textContent = x.next ? `Next: ${x.next.file}, ${day(x.next.date)}` : "";
+  $("#lead").hidden = clear; $("#lead").replaceChildren(...(x.wait && !done ? [x.wait] : away(x.made.split(" ")[0]) < 0 && !done ? bold(x.texts.old) : n > need.length ? [`${plural(need.length, "answer clears", "answers clear")} them all.`] : n || x.company.length ? bold(x.texts.start) : [""]));
+  if (n) $("#left").replaceChildren(...(late ? [make("span", "late", `${late} late`)] : []), make("span", "", `${n} left`));
+  const c = $("#can-wait"); c.hidden = !wait.length; c.textContent = later ? "Show fewer" : `${wait.length} ${soon.length ? "more " : ""}can wait`; c.setAttribute("aria-expanded", later);
+  work(); others(); money(); notes(); ask.show(); one?.show(); bar(); page.classList.add("ready");
+}
+const same = (box, what, build) => { const is = JSON.stringify([what, list.today]); if (box.is !== is) { box.is = is; box.replaceChildren(...build()); } };
+function work() {
+  const by = new Map(); for (const w of list.work || []) { const key = JSON.stringify([w.what, w.said, w.state, w.state === "done" ? w.result : ""]); if (!by.has(key)) by.set(key, []); by.get(key).push(w); }
+  const all = [...by].sort(([, [a]], [, [b]]) => "asks now next done".indexOf(a.state) - "asks now next done".indexOf(b.state)), full = wide.has("work") || all.length <= 6; $("#work-head").textContent = all.some(([, [w]]) => w.state !== "done") ? "In work" : "Done";
+  const since = its => { const [d, t] = its.map(w => w.since || "").sort()[0].split(" "); return !d ? "" : /^\d+:\d+$/.test(d) ? ` since ${clock(new Date(`${list.today}T${d.padStart(5, "0")}`))}` : d === list.today && t ? ` since ${clock(new Date(`${d}T${t}`))}` : ` since ${day(d)}`; };
+  same($("#work"), [all, full, [...wide]], () => [...(full ? all : all.slice(0, 5)).flatMap(([key, its]) => {
+    const w = its[0], files = [...new Set(its.flatMap(w => w.files || []))], n = label({ files }), many = files.length > 1, on = wide.has(key), asks = w.state === "asks", cls = `rate bubble ${asks ? "is-open" : "is-other"}`;
+    const says = { next: "Waits for Go.", now: `In work${since(its)}.`, asks: many ? "Needs your yes in their chats." : `Needs your yes in its chat${w.link ? " \u203a" : "."}`, done: w.result || "Done." }[w.state] || "In work.";
+    const e = many ? button(cls, "", () => { on ? wide.delete(key) : wide.add(key); work(); [...document.querySelectorAll("#work button.rate")].find(x => x.dataset.key === key)?.focus({ preventScroll: true }); }) : asks && w.link ? link(cls, w.link) : make("div", cls); if (many) { e.dataset.key = key; e.setAttribute("aria-expanded", on); }
+    e.append(make("div", "", make("b", "", n ? n + (many ? " \u203a" : "") : near(w.what)), n ? make("span", "", near(w.what)) : "", make("span", "mark", near(says))), make("div", "", w.said ? make("b", "", w.said) : ""));
+    const chat = n => asks && its.find(w => w.files.includes(n))?.link; return [e, ...(on && many ? [make("div", "chips", ...files.map(n => link("chip", chat(n) || `#${n}`, n)))] : [])];
+  }), full ? "" : button("more", `${all.length - 5} more`, () => { wide.add("work"); work(); })].filter(Boolean));
+}
+function others() {
+  const all = list.others, box = $("#others"), by = new Map(), row = (cls, ...kids) => make("li", "", link(`row ${cls}`, ...kids)); $("#others-part").hidden = !all.length; $("#others-head").textContent = `${plural(all.length, "file doesn\u2019t", "files don\u2019t")} need you.`;
+  if (all.length <= 5) return same(box, all, () => all.map(o => row("", `#${o.file}`, make("b", "", o.file), make("span", "", up(o.turn)), make("span", "", o.date ? day(o.date) : ""))));
+  for (const o of all) by.set(o.turn, [...(by.get(o.turn) || []), o]);
+  const lines = [...by].sort((a, b) => b[1].length - a[1].length), full = wide.has("others") || lines.length <= 6;
+  same(box, [all, [...wide]], () => [...lines.slice(0, full ? lines.length : 5).map(([who, its]) => {
+    const on = wide.has(who), next = its.map(o => o.date).filter(d => d >= list.today).sort()[0], b = button("row holder", "", () => { on ? wide.delete(who) : wide.add(who); others(); [...box.querySelectorAll(".row")].find(r => r.firstChild.textContent === up(who))?.focus({ preventScroll: true }); });
+    b.append(make("b", "", up(who)), make("span", "", plural(its.length, "file", "files")), make("span", "", next ? day(next) : "")); b.setAttribute("aria-expanded", on);
+    return make("li", "", b, on ? make("div", "chips", ...its.map(o => link("chip", `#${o.file}`, o.file))) : "");
+  }), ...(full ? [] : [make("li", "", button("row all", `${lines.length - 5} more`, () => { wide.add("others"); others(); }))])]);
+}
+function money() {
+  const m = list.money || { months: [], missing: [] }, year = parts(list.today)[0], row = (what, sum, small) => make("li", "", make("div", "row sum", make("b", "", what), make("span", "", small), make("b", "", dollars(sum)))); $("#money-part").hidden = !m.months.length && !m.missing.length; $("#money").hidden = !m.months.length;
+  same($("#money"), m, () => [...m.months.map(x => row(`${MONTHS[parts(x.month)[1] - 1]}${parts(x.month)[0] !== year ? " " + parts(x.month)[0] : ""}`, x.yours, x.files.join(", "))), ...(m.months.length > 1 ? [row("Together", m.together, "")] : [])]);
+  $("#uncounted").textContent = [m.months.length ? "About what stays with you, by closing month." : "", m.missing.length ? `Not counted yet, this is still missing: ${m.missing.join(", ")}.` : ""].filter(Boolean).join(" ");
+}
+function notes() {
+  same($("#told"), list.told, () => list.told.map(e => { const b = button("dashed-row", make("b", "", quote([...e.files, e.words].join(": "))), () => takeBack({ ...e, ask: "" })); b.append(make("span", "", e.why)); return b; }));
+}
+const toField = words => { keep("tell", { words, say: "" }); ask.value = words; ask.show(); $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); ask.focus({ preventScroll: true }); };
+function field(form, key, n, found) {
+  const t = $("textarea", form), save = $("button", form), say = make("p", `trouble below${n ? "" : " home-only"}`), only = () => !/[a-z]/i.test(t.value); say.setAttribute("role", "status"); say.hidden = true; form.after(say); t.say = say; t.key = key;
+  t.grow = () => { t.style.height = ""; if (t.value) t.style.height = `${t.scrollHeight}px`; form.classList.toggle("ready", !!t.value.trim() && (!!n || !only())); if (found) finds(t, found); };
+  t.show = () => { const k = kept[key] || {}, s = k.say || ""; if (document.activeElement !== t && t.value !== (k.words || "")) t.value = k.words || ""; if (say.textContent !== s) say.textContent = s; say.hidden = !s; t.grow(); };
+  t.oninput = () => { t.value ? keep(key, { words: t.value, say: "" }) : drop(key); t.show(); };
+  t.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); form.requestSubmit(); } };
+  form.onsubmit = ev => {
+    ev.preventDefault(); const w = t.value.trim(), m = /^\W*(\d{5})\b[\s:,.-]*(.*)$/s.exec(w), id = uid(); if (!w || !n && only()) return t.focus();
+    kept[`note|${id}`] = { words: n ? w : m ? m[2] : w, send: n ? `${n}: ${w}` : w, id: "tell", files: n ? [n] : m ? [m[1]] : [], ask: "", go: true, uid: id, tapped: time() }; drop(key); t.value = ""; if (finger.matches) t.blur(); fresh = { uid: id }; opened = false; t.show(); push(`note|${id}`); show();
+  };
+  save.type = "submit"; t.value = (kept[key] || {}).words || ""; return t;
+}
+function finds(t, box) {
+  const v = t.value.trim(), all = list && !list.problem && /^\d{1,5}$/.test(v) ? list.live : [];
+  const is = n => list.answers.some(e => e.ask && e.files.includes(n)) ? "is-said" : (q => !q ? "is-other" : q.late ? "is-late" : "is-open")(list.questions.find(q => q.files.includes(n)));
+  const rank = n => ["is-late", "is-open", "is-said", "is-other"].indexOf(is(n)), hit = all.filter(n => n.includes(v)).sort((a, b) => !a.startsWith(v) - !b.startsWith(v) || rank(a) - rank(b)).slice(0, 6);
+  same(box, [v, hit, hit.map(is)], () => hit.length === 1 && hit[0] === v ? [link(`small bubble its-page ${is(v)}`, `#${v}`, `Open ${v} \u203a`)] : hit.length ? hit.map(n => button(`small bubble ${is(n)}`, n, () => { t.value = `${n} `; t.oninput(); t.focus(); })) : all.length && v.length > 2 ? [make("p", "none", "No live file with this number.")] : []);
+}
+let one = null; const ask = field($("#tell"), "tell", "", $("#found"));
+async function visit(again) {
+  const n = (/^#(\d{5})$/.exec(location.hash) || [])[1];
+  if (!n) { if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); files.front = ""; show(); scrollTo(0, from); } return; }
+  try {
+    const s = await source.file(n); reached(); if (!s) { history.replaceState(null, "", location.pathname); return visit(); }
+    if (location.hash !== `#${n}` || again && view === n && JSON.stringify(s) === JSON.stringify(sheet)) return;
+    const first = view !== n; if (!view) from = scrollY; view = n; sheet = s; aside(s, first); show(); if (first) scrollTo(0, 0);
+  } catch { lost(); }
+}
+function aside(s, first) {
+  const typed = one && document.activeElement === one, out = [], part = (cls, head, ...kids) => { const e = make("section", cls, make("h2", "", head), ...kids); out.push(e); return e; }, rows = s.rates.rows || [], main = rows.find(r => r.kind === "first");
+  const catch_ = r => r.words.length ? up(near(r.words.join(", "))) : "", some = (box, all, max, build) => { const cut = all.length > max + 1 ? max : all.length; box.append(...all.slice(0, cut).map(build)); if (cut < all.length) box.append(button("more", `${all.length - cut} more`, ev => { const e = ev.target, had = document.activeElement === e, new_ = all.slice(cut).map(build); e.before(...new_); e.remove(); if (had) box.tabIndex = -1, box.focus({ preventScroll: true }); })); };
+  if (s.income) part("income", "Income", make("div", "rate bubble is-said", make("div", "", make("b", "", s.income), make("span", "", "Your choice"))));
+  if (rows.length || s.rates.ask?.length) some(part("rates", "Rates", ...(s.rates.ask || []).map(x => make("p", "in", near(x)))), rows, 5, r => {
+    const y = r.next, like = main && r !== main && r.kind === "term" && r.lender === main.lender && r.date === main.date, side = [like ? "" : `${r.lender}, ${day(r.date)}`, r.picked ? `Your pick, ${near(r.picked)}` : "", catch_(r), y ? near([`${y.lender} ${y.rate}`, ...y.words].join(", ")) : ""].filter(Boolean);
+    return make("div", `rate bubble ${r.picked ? "is-said" : "is-other"}${side.length ? "" : " short"}`, make("div", "", make("b", "", r.of ? `${r.term}, ${r.of}` : r.term), ...side.map(x => make("span", "", x))), make("div", "", make("b", "percent", r.rate), r.month && !like ? make("span", "", r.month) : ""));
+  });
+  if (s.missing.length || s.inside?.length) {
+    const has = s.inside?.length || 0, all = has + s.missing.length, box = part("papers", s.missing.length ? `${plural(s.missing.length, "paper", "papers")} missing` : "All papers are in");
+    if (has) {
+      const share = has / all, b = button("bar", "", () => { list_.hidden = !list_.hidden; b.setAttribute("aria-expanded", !list_.hidden); }), full = make("span", "fill"), sum = make("span", "amount", `${has} of ${all} in`), list_ = make("p", "in", s.inside.join(", "));
+      list_.hidden = true; b.setAttribute("aria-expanded", false); b.style.setProperty("--share", `${(share * 100).toFixed(2)}%`); (share < .4 ? b : full).append(sum); b.classList.toggle("low", share < .4); b.prepend(full); box.append(b, list_);
+    }
+    some(box, s.missing, 7, m => make("div", "dashed-row", make("b", "", m.name), make("span", "", [m.who, m.expired ? "expired" : ""].filter(Boolean).join(", "))));
+  }
+  if (s.say) out.push(make("section", "", make("p", "in", s.say)));
+  const form = first || !one ? make("form", "field", make("textarea"), make("button", "button is-said", "Save")) : one.form, tell = make("section", "tell", form); out.push(tell);
+  if (first || !one) { const t = $("textarea", form); t.rows = 1; t.maxLength = 2000; t.placeholder = `Tell ${s.file} something`; t.setAttribute("aria-label", `Tell ${s.file} something`); t.enterKeyHint = "done"; one = field(form, `tell|${s.file}`, s.file); } else tell.append(one.say);
+  $("#file").replaceChildren(...out); if (first) Motion.arrive(out); if (typed) one.focus({ preventScroll: true });
+}
+$("#home").onclick = () => { if (!view) return scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" }); if (came) return history.back(); history.replaceState(null, "", location.pathname); visit(); };
+addEventListener("hashchange", () => { came = true; visit(); });
+addEventListener("click", ev => { if (moving() && ev.detail && ev.target.closest(".cluster")) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+$("#sign-in").onclick = async () => { const b = $("#sign-in"); b.textContent = "One moment\u2026"; $("#sign-say").textContent = "With your work email."; try { await source.signIn(); await look(); } catch (ev) { $("#sign-say").textContent = ev?.trouble || "That didn\u2019t work, please try again."; } b.textContent = "Sign in"; };
+$("#sign-out").onclick = async () => {
+  const b = $("#sign-out"), n = waiting().length; if (n && !b.sure) { b.sure = true; b.textContent = `${plural(n, "answer isn\u2019t", "answers aren\u2019t")} saved yet. Sign out all the same?`; return setTimeout(() => { b.sure = false; b.textContent = "Sign out"; }, 8000); }
+  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
+};
+$("#can-wait").onclick = () => { later = !later; show(); };
+new IntersectionObserver(([e]) => page.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-44px 0px 0px" }).observe($("#headline"));
+addEventListener("scroll", () => { if (files.front === "go") bar(); }, { passive: true });
+const refit = () => { for (const c of [files, company]) { for (const b of c.bodies.values()) { const h = b.el.hidden; b.el.hidden = false; measure(b); b.el.hidden = h; } c.arrange(true); } if (list && !list.problem) fitHeadline($("#headline")); };
+let was = innerWidth; addEventListener("resize", () => { if (innerWidth !== was) { was = innerWidth; refit(); requestAnimationFrame(() => requestAnimationFrame(refit)); } }); matchMedia("(min-width:1000px)").addEventListener("change", refit);
+for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, () => { used = true; }, { passive: true });
+addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - heard > 30000) { page.classList.add("asking"); stamp(); } look(); });
+addEventListener("online", look); setInterval(() => { if (!document.hidden && !off) look(); }, 10000); setInterval(() => { off ? look() : again(); if (list?.go) show(); }, 4000);
+for (const [key, k] of Object.entries(kept)) { k.hold = false; if (k.go) k.unsure = k.tried = true; if (k.undone) { k.go = k.undone = false; kept[`undo|${k.uid}`] = { undo: true, id: "", uid: k.uid, words: k.words, files: k.files, ask: k.ask, tapped: time() }; if (!own(k.words)) delete kept[key]; } }
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(() => { }); navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && performance.now() < 4000) location.reload(); });
+}
+look().then(() => {
+  const typing = Object.entries(kept).filter(([, k]) => k.at && !k.go && !k.off && own(k.words)).sort((a, b) => b[1].at - a[1].at)[0];
+  if (typing && list && !list.problem) for (const c of [files, company]) if (c.items.some(f => f.key === typing[0])) { c.front = typing[0]; c.arrange(true); }
+  again(); if (location.hash) visit(); if (list) Motion.arrive([...document.querySelectorAll("#files>.bubble:not([hidden]), #circle:not([hidden])")]);
+});
+</script>
+</body>
+</html>
