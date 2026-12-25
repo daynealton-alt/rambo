@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="en-CA" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-WjCTDVcqQQqclb1Ymv2Qj7kUAQpdL34qYHNm4JzzPmg=' 'sha256-+m4sb18mGytS/1V/N7Z38sJku+ucTsXpI8zt2OiOIUA=' 'sha256-yVXErbu4cbT+de3dGtVXPQWzwBA2+tpC3rxOLdBnvZ0=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-G6u0G0ksvxM01eKEqw1pp2TqDI9MFQsSYpMTbRjyWsA=' 'sha256-u9M6EOVYUmmNgMp6EIEQZkzW9ioRSQvMR1Km6NvxSbo=' 'sha256-q4HIE6hU8Pe//vAOy/bN+5h9e/6fkIUAJ1S+c9FkCSM=' 'sha256-El+5IBbOWu8Gn+6beHo7bIU1/HL4D1gAxRSJrnOM4yU='; style-src 'sha256-WwWObgqlByjWRj7f/c3sjgRTQbS6FxvDereyiRX7JFM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-8DxZtejqZDczsNjYXK2CfeLY8iMcq7v9Fap/+YtkMNI='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-WjCTDVcqQQqclb1Ymv2Qj7kUAQpdL34qYHNm4JzzPmg=' 'sha256-+m4sb18mGytS/1V/N7Z38sJku+ucTsXpI8zt2OiOIUA=' 'sha256-yVXErbu4cbT+de3dGtVXPQWzwBA2+tpC3rxOLdBnvZ0=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-G6u0G0ksvxM01eKEqw1pp2TqDI9MFQsSYpMTbRjyWsA=' 'sha256-u9M6EOVYUmmNgMp6EIEQZkzW9ioRSQvMR1Km6NvxSbo=' 'sha256-q4HIE6hU8Pe//vAOy/bN+5h9e/6fkIUAJ1S+c9FkCSM=' 'sha256-El+5IBbOWu8Gn+6beHo7bIU1/HL4D1gAxRSJrnOM4yU='; style-src 'sha256-JLggtBHAGdr97Kt2K2G1YSz34b+s2Y/JV9Vd1GcxXpU=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-8DxZtejqZDczsNjYXK2CfeLY8iMcq7v9Fap/+YtkMNI='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script src="onedrive.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="format-detection" content="telephone=no">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#93062C">
 <meta name="robots" content="noindex">
 <title>Where we stand</title>
@@ -20,7 +20,7 @@
 
 <style id="values">
 :root{
-  color-scheme:light dark;
+  color-scheme:only light;
   --page:              light-dark(#FFFFFF, #000000);
   --ink:               light-dark(#111114, #F6F6F9);
   --quiet:             light-dark(#5F6069, #A6A7B1);
@@ -121,7 +121,7 @@
   --take-back:6s;
   --breath:5s;                  
 }
-:root[data-theme=light]{color-scheme:light}
+:root[data-theme=light]{color-scheme:only light}
 :root[data-theme=dark]{color-scheme:dark;--ring:2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ring:2px}}
 @media (min-width:1000px){:root{
