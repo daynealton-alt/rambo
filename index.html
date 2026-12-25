@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-WjCTDVcqQQqclb1Ymv2Qj7kUAQpdL34qYHNm4JzzPmg=' 'sha256-+m4sb18mGytS/1V/N7Z38sJku+ucTsXpI8zt2OiOIUA=' 'sha256-yVXErbu4cbT+de3dGtVXPQWzwBA2+tpC3rxOLdBnvZ0=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-s9vBA/FGdoehhlwx1GZlLrmK5g3mr0PGF3PjZ0o07Ns=' 'sha256-aifwt2f3UqLkqVKH70GdbQ5cwOIMpspFTIF66VApmxg=' 'sha256-q4HIE6hU8Pe//vAOy/bN+5h9e/6fkIUAJ1S+c9FkCSM=' 'sha256-El+5IBbOWu8Gn+6beHo7bIU1/HL4D1gAxRSJrnOM4yU='; style-src 'sha256-WwWObgqlByjWRj7f/c3sjgRTQbS6FxvDereyiRX7JFM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-0D+af/ecApmaEPY6YVwr7BxpQCn8d19SYXgR6Cg/rS8='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-WjCTDVcqQQqclb1Ymv2Qj7kUAQpdL34qYHNm4JzzPmg=' 'sha256-+m4sb18mGytS/1V/N7Z38sJku+ucTsXpI8zt2OiOIUA=' 'sha256-yVXErbu4cbT+de3dGtVXPQWzwBA2+tpC3rxOLdBnvZ0=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-G6u0G0ksvxM01eKEqw1pp2TqDI9MFQsSYpMTbRjyWsA=' 'sha256-u9M6EOVYUmmNgMp6EIEQZkzW9ioRSQvMR1Km6NvxSbo=' 'sha256-q4HIE6hU8Pe//vAOy/bN+5h9e/6fkIUAJ1S+c9FkCSM=' 'sha256-El+5IBbOWu8Gn+6beHo7bIU1/HL4D1gAxRSJrnOM4yU='; style-src 'sha256-WwWObgqlByjWRj7f/c3sjgRTQbS6FxvDereyiRX7JFM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-8DxZtejqZDczsNjYXK2CfeLY8iMcq7v9Fap/+YtkMNI='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script src="onedrive.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="format-detection" content="telephone=no">
@@ -920,6 +920,10 @@ button.quiet-head{padding-top:4px;padding-bottom:4px}
 .talks{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column-reverse;padding-bottom:14px;outline:0}#says{display:flex;flex-direction:column-reverse;flex:none}#says>:last-child{margin-top:14px}
 .sheet .field{margin:0;flex:none}.sheet .hint{padding:0 var(--in) 10px;flex:none}.talks .help{padding:0 var(--in) 18px;flex:none}.talks .help-say b,.talks .help-steps small{color:var(--quiet)}
 @media (max-height:600px){body:has(#say textarea:focus) .sheet{padding-bottom:10px}body:has(#say textarea:focus)::after{display:none}}      
+.ones li:has(.his-way){padding-bottom:10px}.ones .his-way{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;padding-right:var(--in)}.ones .his-way .button{--button:var(--cream);--button-ink:var(--ink);flex:0 1 auto;min-height:48px;height:48px;border-radius:24px;padding:0 20px;font:var(--t-name) var(--text);display:grid;place-content:center}.ones .his-way .main{--button:var(--said);--button-ink:var(--said-ink)}
+.ones .his-way textarea{flex:1 0 100%;min-height:52px;border-radius:26px;padding:14px 20px;font:var(--t-field) var(--text);background:var(--page);box-shadow:inset 0 0 0 1px var(--field-line);resize:none;outline:0;overflow:hidden}.ones .his-way textarea:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+#ticks-all{padding:0 var(--in);margin:4px 0 -6px}#ticks-all::after{content:none}
+.ones .off .words b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -948,7 +952,7 @@ button.quiet-head{padding-top:4px;padding-bottom:4px}
     <form class="field home-only" id="tell" hidden><textarea rows="1" maxlength="2000" placeholder="Tell any file something" aria-label="Tell any file something: its number, then what you want done" enterkeyhint="done"></textarea><button class="button is-said">Save</button></form>
     <div class="found home-only" id="found"></div>
     <div class="home-only" id="told"></div>
-    <button class="quick-door bubble is-open home-only" id="quick-door" type="button" hidden><b></b><span>all ticked</span></button>
+    <button class="quick-door bubble is-open home-only" id="quick-door" type="button" hidden><b></b><span></span></button>
   </section>
 
   <section class="home-only" id="company-part" hidden>
@@ -1001,7 +1005,8 @@ button.quiet-head{padding-top:4px;padding-bottom:4px}
       <div class="switch" data-of="every"><button type="button" data-v="month">Monthly</button><button type="button" data-v="weeks">Every two weeks</button></div>
     </form></section>
 
-  <section class="tool" id="quick"><div class="tool-head"><h1 class="headline">Quick ones</h1></div><p class="lead">Our pick stands under each. Take the tick off what you want to look at by itself.</p>
+  <section class="tool" id="quick"><div class="tool-head"><h1 class="headline">Quick ones</h1></div><p class="lead">Our pick stands under each. Take a tick off to say No, or to use your own words.</p>
+    <button class="quiet-way" id="ticks-all" type="button"></button>
     <ul class="ones bubble is-other" id="ones"></ul><template id="tick-mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8.6 14.5l3.7 3.7 7.3-8"/></svg></template>
     <button class="button is-said go-all" id="go-all" type="button"></button><p class="more" id="go-all-say"></p></section>
 </main>
@@ -2289,21 +2294,29 @@ const Quick = (() => {
   const PICKED = "Go with your pick", read = n => { try { return JSON.parse(localStorage.getItem(n)) || []; } catch { return []; } }, write = (n, x) => { try { x.length ? localStorage.setItem(n, JSON.stringify(x)) : localStorage.removeItem(n); } catch { } };
   let off = read("unticked"), bags = read("quick"), going = false; const wide = new Set();
   const store = () => write("quick", bags), key = ask => keyOf({ files: [], ask }), of = (e, id) => (e.uid || "").startsWith(`${id}-q`), ours = () => bags.filter(b => !b.back && !b.undone);
-  const alone = q => { const k = kept[keyOf(q)]; return !!k && (!!k.say || !!k.go || own(k.words || "")); };
+  const alone = q => { const k = kept[keyOf(q)]; return !!k && (!!k.say || !!k.go || own(k.words || "") && !k.here); };
   const all = () => !list || list.problem ? [] : list.company.filter(q => q.quick && !given(keyOf(q)) && !alone(q)).sort((a, b) => a.quick.n - b.quick.n), ticked = q => !off.includes(q.quick.id);
+  const writes = new Set();
   function line(q) {
-    const id = q.quick.id, is = ticked(q), open = wide.has(id), know = [q.facts, q.then].filter(Boolean).join("\n");
-    const tick = button("tick", "", () => { off = is ? [...off, id].slice(-200) : off.filter(x => x !== id); write("unticked", off); buzz(); show(); }), words = button("words", "", () => { open ? wide.delete(id) : wide.add(id); show(); });
+    const id = q.quick.id, is = ticked(q), k_ = keyOf(q), open = wide.has(id) || !is && (writes.has(id) || !!kept[k_]?.here), know = [q.facts, q.then].filter(Boolean).join("\n");
+    const tick = button("tick", "", () => { off = is ? [...off, id].slice(-200) : off.filter(x => x !== id); if (!is) { writes.delete(id); if (kept[k_]?.here) drop(k_); } write("unticked", off); buzz(); show(); }), words = button("words", "", () => { open ? wide.delete(id) : wide.add(id); show(); });
     tick.append($("#tick-mark").content.cloneNode(true)); tick.setAttribute("role", "checkbox"); tick.setAttribute("aria-checked", is); tick.setAttribute("aria-label", q.ask); words.setAttribute("aria-expanded", open); tick.dataset.id = words.dataset.id = id;
-    words.append(make("b", "", near(q.ask)), make("span", know ? "opens" : "", near(up(q.pick))), open && know ? make("span", "know", near(know)) : ""); return make("li", is ? "" : "off", tick, words);
+    words.append(make("b", "", near(q.ask)), is || open ? make("span", know && is ? "opens" : "", near(is ? up(q.pick) : `Our pick: ${q.pick}`)) : make("span", "opens", "Say No, or your own words"), open && know ? make("span", "know", near(know)) : ""); if (is || !open) return make("li", is ? "" : "off", tick, words);
+    const say = w => { if (moving() || !w.trim()) return; hold(300); buzz(); writes.delete(id); answer(company, { ...q, key: k_, files: [] }, w.trim()); show(); }, way = make("div", "his-way");
+    if (writes.has(id) || kept[k_]?.here) {
+      const t = make("textarea"), grow = () => { t.style.height = ""; if (t.scrollHeight) t.style.height = `${t.scrollHeight}px`; }; t.rows = 1; t.maxLength = 2000; t.placeholder = "Your own words"; t.setAttribute("aria-label", `Your own words: ${q.ask}`); t.enterKeyHint = "done"; t.value = kept[k_]?.words || ""; t.dataset.id = id; t.className = "his-words"; setTimeout(grow);
+      t.oninput = () => { t.value ? keep(k_, { words: t.value, say: "", here: true, id: q.id, files: [], ask: q.ask, sees: sees(q) }) : drop(k_); grow(); }; t.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); say(t.value); } };
+      way.append(t, button("button", "Back", () => { writes.delete(id); wide.add(id); drop(k_); show(); }), button("button main", "Save", () => t.value.trim() ? say(t.value) : t.focus()));
+    } else way.append(...(q.options ? q.options.map(o => o.name) : (q.choices || []).filter(w => w !== "Yes")).map(w => button("button", w, () => say(w))), button("button", "Own words", () => { writes.add(id); show(); [...document.querySelectorAll("#ones textarea")].find(t => t.dataset.id === id)?.focus({ preventScroll: true }); }));
+    return make("li", "off", tick, words, way);
   }
   function show_() {
     const its = all(), n = its.filter(ticked).length, at = document.activeElement?.closest("#ones") ? document.activeElement : null, b = $("#go-all"), text = n > 1 ? `Save these ${n}` : n ? "Save this one" : its.length ? "None has a tick" : "Nothing left here";
-    same($("#ones"), [its.map(q => [q.quick, q.ask, q.pick]), off, [...wide]], () => its.map(line)); $("#ones").hidden = !its.length;
-    if (at && !at.isConnected) [...document.querySelectorAll("#ones button")].find(b => b.className === at.className && b.dataset.id === at.dataset.id)?.focus({ preventScroll: true });
-    if (b.textContent !== text) b.textContent = text; b.disabled = !n; $("#go-all-say").textContent = n ? "That saves your answers. Nothing starts before your Go." : its.length ? "They stand on the first page, one by one." : "";
+    same($("#ones"), [its.map(q => [q.quick, q.ask, q.pick]), off, [...wide], [...writes]], () => its.map(line)); const all_ = $("#ticks-all"); all_.hidden = its.length < 3; all_.textContent = n ? "Take all ticks out" : "Tick all of them"; $("#ones").hidden = !its.length;
+    if (at && !at.isConnected) { const e = [...document.querySelectorAll("#ones button, #ones textarea")].find(b => b.className === at.className && b.dataset.id === at.dataset.id); e?.focus({ preventScroll: true }); if (e?.matches("textarea")) e.setSelectionRange(e.value.length, e.value.length); }
+    if (b.textContent !== text) b.textContent = text; b.disabled = !n; $("#go-all-say").textContent = n ? "That saves your answers. Nothing starts before your Go." : its.length ? "They stay here until you answer them." : "";
   }
-  function door_() { const n = all().filter(ticked).length, b = $("#quick-door"); b.hidden = !n; b.firstChild.textContent = plural(n, "quick one", "quick ones"); }
+  function door_() { const its = all(), n = its.filter(ticked).length, b = $("#quick-door"); b.hidden = !its.length; b.firstChild.textContent = plural(its.length, "quick one", "quick ones"); b.lastChild.textContent = n === its.length ? "all ticked" : n ? `${n} ticked` : "no tick"; }
   function go() {
     const its = all().filter(ticked), id = uid(); if (!its.length || moving()) return; hold(520); buzz();
     bags.push({ uid: id, at: time(), items: its.map((q, k) => ({ uid: `${id}-q${k + 1}`, id: q.id, mark: q.quick.id, ask: q.ask })) }); store(); fresh = { uid: id }; opened = false; $("#home").click(); show(); push_();
@@ -2332,12 +2345,12 @@ const Quick = (() => {
     if (b && !fresh?.say) { fresh = null; aloud("Taken back."); } opened = opened && answered().length > 0; store(); show(); push_(); return true;
   }
   const bunch = id => { const its = answered().filter(e => of(e, id)); return its.length ? { bunch: true, its, uid: id, id: "", files: [], ask: `${plural(its.length, "quick one", "quick ones")}:`, words: "our pick", saved: its.every(e => e.saved !== false), sending: its.some(e => e.sending) } : null; };
-  $("#quick-door").onclick = () => { Tabs.to("quick"); }; $("#go-all").onclick = go;
+  $("#quick-door").onclick = () => { Tabs.to("quick"); }; $("#go-all").onclick = go; $("#ticks-all").onclick = () => { const ids = all().map(q => q.quick.id), any = all().some(ticked); off = any ? [...new Set([...off, ...ids])].slice(-200) : off.filter(x => !ids.includes(x)); write("unticked", off); buzz(); show(); };
   return {
-    show: show_, door: door_, push: push_, back, bunch, on: q => !!q.quick && ticked(q) && !alone(q), given: k => ours().some(b => b.items.some(i => key(i.ask) === k)),
+    show: show_, door: door_, push: push_, back, bunch, on: q => !!q.quick && !alone(q), given: k => ours().some(b => b.items.some(i => key(i.ask) === k)),
     waiting: () => ours().flatMap(b => b.items.map(i => ({ key: "", id: "", uid: i.uid, files: [], ask: i.ask, words: PICKED, saved: false, why: b.say || "", sending: !b.tried }))),
     bunches: () => [...new Set(answered().map(e => /^(.+)-q\d+$/.exec(e.uid || "")?.[1]).filter(Boolean))].map(bunch).filter(b => b.its.length > 1).map(b => ({ ...b, words: `${b.ask} ${b.words}`, ask: "All of them together. One by one below." })),
-    forget() { off = []; bags = []; wide.clear(); write("unticked", off); store(); },
+    forget() { off = []; bags = []; wide.clear(); writes.clear(); write("unticked", off); store(); },
   };
 })();
 TOOLS.quick = Quick;
@@ -2388,7 +2401,7 @@ const Cover = (() => {
   }
   function ask() { if (!source.day || out || Date.now() - asked < 3e5) return; asked = Date.now(); source.day(tag).then(r => { if (r) { tag = r.tag; plan = r.day; show(); } }).catch(() => { }); }
   const none = () => off ? "No connection." : "Your PC sends the list as soon as it is on.";
-  const TEXT = { files: () => ["Files", !list || list.problem ? none() : (n => `${plural(list.live.length, "is", "are")} live. ${n ? `${plural(n, "needs", "need")} you.` : "None needs you."}`)(Deals.asks().size)], timeline: () => ["Timeline", !list || list.problem ? none() : Timeline.any ? "" : "Nothing on it yet."], bdm: () => ["BDM", ""], quick: () => ["Quick ones", "Our pick stands under each. Take the tick off what you want to look at by itself."], payment: () => ["Payment", ""] };
+  const TEXT = { files: () => ["Files", !list || list.problem ? none() : (n => `${plural(list.live.length, "is", "are")} live. ${n ? `${plural(n, "needs", "need")} you.` : "None needs you."}`)(Deals.asks().size)], timeline: () => ["Timeline", !list || list.problem ? none() : Timeline.any ? "" : "Nothing on it yet."], bdm: () => ["BDM", ""], quick: () => ["Quick ones", "Our pick stands under each. Take a tick off to say No, or to use your own words."], payment: () => ["Payment", ""] };
   function show() {
     const [a, b] = out ? ["Where we stand", ""] : tool ? TEXT[tool]() : view ? [view, Deals.whole(view)] : [`${hello()}${name() ? `, ${name()}` : ""}.`, ""], put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
     put($("#hello"), a); put($("#about"), near(b)); const day_ = out ? "" : near(next()); put($("#day"), day_ && Days.any ? day_.replace(/\.$/, "") : day_); $("#day").classList.toggle("opens", !!day_ && Days.any); $("#day-open").hidden = !day_ || !Days.any; ask();
