@@ -75,7 +75,7 @@ globalThis.SOURCE = (() => {
   addEventListener("storage", ev => { if (ev.key === "taps") taps = read("taps") || []; if (ev.key === "says") says = read("says") || []; });
   function add(what, q) {
     const p = me(); p.n += 1; write("phone", p);
-    taps.push({ tap: { v: 1, knows: 23, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
+    taps.push({ tap: { v: 1, knows: 25, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
   }
   const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined });
   const box = async name => globalThis.caches ? caches.open(name) : { m: new Map(), async put(k, r) { this.m.set(k, r); }, async match(k) { return this.m.get(k); }, async delete(k) { this.m.delete(k); } };
@@ -163,11 +163,11 @@ globalThis.SOURCE = (() => {
   })().finally(() => { going = null; });
   let has = null;
   async function goGot() {
-    const mine = taps.filter(t => t.tap.do === "go").at(-1), g = mine ? mine.sent && mine.tap.tap : now?.list.go?.state === "sent" && now.list.go.tap; if (!g || has?.tap === g) return;
+    const mine = taps.filter(t => t.tap.do === "go").at(-1), g = mine ? mine.sent && mine.tap.tap : ["sent", "gathers"].includes(now?.list.go?.state) && now.list.go.tap; if (!g || has?.tap === g) return;
     const r = await graph(`:/go/${g}.json`); if (r.ok) has = { tap: g, at: (await r.json()).createdDateTime || new Date().toISOString() };
   }
   let nos = [];
-  function settle() { for (const { tap: t, sent } of taps) { const a = sent && t.do === "later" && now.taken?.[t.tap]; if (a && !a.ok && a.say) nos = [...nos.slice(-5), { uid: t.tap, files: [], ask: "", words: "", say: a.say, undo: true, phone: t.phone }]; } const left = taps.filter(t => !t.sent || !now.taken?.[t.tap.tap]); if (left.length !== taps.length) { taps = left; store(); } for (const s of now.list.says || []) if (["here", "you", "heard"].includes(s.state)) delete small[s.id]; for (const p of now.list.photos || []) if (p.state !== "waits") delete small[p.id]; }
+  function settle() { for (const { tap: t, sent } of taps) { const a = sent && now.taken?.[t.tap]; if (a?.say && (t.do === "later" ? !a.ok : t.do === "go" && a.ok)) nos = [...nos.slice(-5), { uid: t.tap, files: [], ask: "", words: "", say: a.say, undo: true, phone: t.phone }]; } const left = taps.filter(t => !t.sent || !now.taken?.[t.tap.tap]); if (left.length !== taps.length) { taps = left; store(); } for (const s of now.list.says || []) if (["here", "you", "heard"].includes(s.state)) delete small[s.id]; for (const p of now.list.photos || []) if (p.state !== "waits") delete small[p.id]; }
   const singly = ({ tap: t, q }) => t.items ? t.items.map((i, k) => ({ tap: { ...t, ...i, do: t.do === "quick" ? "answer" : "undo" }, q: q?.[k] })) : [{ tap: t, q }];
   function laid() {
     const texts = now?.list.texts || { start: "", go: "", word: "Go", button: "Go", brand: "", old: "", lost: "No connection." };
@@ -191,12 +191,12 @@ globalThis.SOURCE = (() => {
       if (t.do === "later" && x.later) {
         const is = r => String(r.rows) === String(t.rows), old = x.later.find(is), had = [...x.questions, ...x.company].find(is) || (q ? structuredClone(q) : null); x.later = x.later.filter(r => !is(r));
         if (t.day === "now") { if (had && ![...x.questions, ...x.company].some(is)) (had.files.length ? x.questions : x.company).unshift(had); }
-        else { x.questions = x.questions.filter(r => !is(r)); x.company = x.company.filter(r => !is(r)); x.later = [...x.later, { rows: t.rows, d: t.day, text: old?.text || had?.ask || "", files: old?.files || had?.files || [] }].sort((a, b) => a.d.localeCompare(b.d)); }
+        else { x.questions = x.questions.filter(r => !is(r)); x.company = x.company.filter(r => !is(r)); x.later = [...x.later, { rows: t.rows, d: t.day, text: old?.text || had?.what || had?.ask || "", files: old?.files || had?.files || [] }].sort((a, b) => a.d.localeCompare(b.d)); }
       }
       if (t.do === "set" && x.settings) x.settings = { ...x.settings, [t.what]: t.to };
       if (t.do === "bdm") for (const q of x.bdm || []) if (q.id === t.uid) q.mark = t.mark === "open" ? "" : t.mark;
     }
-    if (x.go?.state === "sent" && has?.tap === x.go.tap) x.go = { state: "here", ...has };
+    if (["sent", "gathers"].includes(x.go?.state) && has?.tap === x.go.tap) x.go = { state: "here", ...has };
     if (now.list.photos) x.photos = photos_();
     if (now.wait) x.wait = now.wait;
     for (const [n, d] of Object.entries(x.deals || {})) for (const [name, first] of now.files?.[n]?.deal || []) if ((name === "Lender" || name === "Purpose") && first && first !== "See its chat.") d[name === "Lender" ? "lender" : "kind"] ??= first.split(/[,(]/)[0].trim().slice(0, 28);
