@@ -12,7 +12,7 @@ globalThis.SOURCE = (() => {
   async function signIn(quiet = false) {
     const state = random(), p = { verifier: random(), nonce: random(), hash: location.hash, quiet, t: Date.now() }, was = read("ms");
     write("pkce", { ...begun(), [state]: p }); if (quiet) write("asleep", Date.now(), sessionStorage);
-    location.assign(`${OAUTH}/authorize?` + new URLSearchParams({ client_id: CLIENT, response_type: "code", response_mode: "query", redirect_uri: HERE, scope: SCOPE, state, nonce: p.nonce, code_challenge: code64(await sha(p.verifier)), code_challenge_method: "S256", ...(was?.who ? { login_hint: was.who } : {}), ...(quiet ? { prompt: "none" } : {}) }));
+    location.assign(`${OAUTH}/authorize?` + new URLSearchParams({ client_id: CLIENT, response_type: "code", response_mode: "query", redirect_uri: HERE, scope: SCOPE, state, nonce: p.nonce, code_challenge: code64(await sha(p.verifier)), code_challenge_method: "S256", ...(was?.who ? { login_hint: was.who } : {}), ...(quiet ? { prompt: "none" } : read("phone")?.out ? { prompt: "login" } : {}) }));
     return new Promise(() => { });
   }
   async function tokens(form) {
@@ -22,7 +22,7 @@ globalThis.SOURCE = (() => {
   }
   function keep(x, born) {
     const id = x.id_token ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))) : null, was = read("ms");
-    write("ms", { access: x.access_token, until: Date.now() + x.expires_in * 1000, refresh: x.refresh_token || was?.refresh, born, who: id?.preferred_username || was?.who || "" });
+    write("ms", { access: x.access_token, until: Date.now() + x.expires_in * 1000, refresh: x.refresh_token || was?.refresh, born, who: id?.preferred_username || was?.who || "" }); const p = read("phone"); if (p?.out) { delete p.out; write("phone", p); }
     return id;
   }
   async function back() {
@@ -108,6 +108,17 @@ globalThis.SOURCE = (() => {
       const a = await got(`${s.id}-a`), g = a || s.state === "reading" && s.q ? null : await got(s.id); if (a) small[s.id] = a; else if (g) small[s.id] = g.state ? g : { state: "reading", q: g.q || "" };
     }
   }
+  let asked_ = null, sign = "";
+  const newer = at => { if (at && at > sign) sign = at; }, nap = ms => new Promise(r => setTimeout(r, ms));
+  async function askPc(tell) {
+    if ((now?.list.knows || 0) < 21 || asked_ && Date.now() - asked_.t < 6e4 || says.length || taps.some(t => !t.sent)) return;
+    const at = new Date().toISOString(), p = me().id, mine = life, a = asked_ = { t: Date.now() }, name = nameOf(at, p); tell?.();
+    const got = async f => { const r = await graph(`:/${f}.json`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? d.json() : null; };
+    const r = await graph(`:/ask/${name}.json:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ v: 1, at, phone: p }) }); if (!r.ok) throw r.status;
+    for (let k = 0; k < 10 && mine === life && asked_ === a; k++) { await nap(k < 5 ? 2000 : 4000); const x = mine === life && await got(`go/there-${name}`); if (x) { Object.assign(a, { got: x.got || at, mic: x.mic !== false, wait: x.wait || "" }); newer(a.got); break; } if (Date.now() - a.t > 2e4) tell?.(); }
+    if (mine !== life || asked_ !== a) return; if (!a.got) newer((await got("alive"))?.at); a.over = true; tell?.();
+  }
+  function pc_() { if (!asked_) return null; newer(now?.made); return { state: asked_.got ? "there" : asked_.over || Date.now() - asked_.t > 2e4 ? "silent" : "looking", mic: asked_.mic, wait: asked_.wait, seen: sign }; }
   let shots = read("shots") || [], showing = null; const keepShots = () => write("shots", shots), ofPage = (s, k) => `${nameOf(s.at, s.uid)}-p${k + 1}.jpg`;
   shots = shots.filter(s => !(s.gone && Date.now() - new Date(s.at) > 1728e5)); for (const s of shots) delete s.no;
   const shotsOut = () => showing ??= (async () => {
@@ -200,8 +211,9 @@ globalThis.SOURCE = (() => {
       if (mine !== life) { for (let k = 0; k < s.pages.length; k++) { loose.delete(ofPage(s, k)); b.delete(ofPage(s, k)); } return { ok: true, list: null }; }
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
+    ask: tell => askPc(tell).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); },
     signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { return said_(); }, cards: lying("cards"), rates: lying("rates"), day: lying("day"),
-    signOut() { life += 1; for (const n of ["ms", "taps", "pkce", "refused", "says", "near", "shots"]) write(n, null); shots = []; for (const n of ["cards", "talk", "photos"]) globalThis.caches?.delete(n); for (const k in small) delete small[k]; taps = []; says = []; now = has = null; mark = ""; none = false; trouble = ""; },
+    signOut() { life += 1; write("phone", { ...me(), out: 1 }); for (const n of ["ms", "taps", "pkce", "refused", "says", "near", "shots"]) write(n, null); shots = []; for (const n of ["cards", "talk", "photos"]) globalThis.caches?.delete(n); for (const k in small) delete small[k]; taps = []; says = []; asked_ = null; sign = ""; now = has = null; mark = ""; none = false; trouble = ""; },
     async list(tag) {
       await ready; if (says.some(s => !s.no) && !saying) saysOut().then(flush).catch(() => { });
       if (shots.some(s => !s.no) && !showing) shotsOut().then(flush).catch(() => { });
