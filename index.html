@@ -2,13 +2,12 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-q4+I15Uo+j2hRkGM9UwJjA5AHGUbM7bRsNeSTDxFV2k=' 'sha256-Q+j8Z2ZR4TlVrj1YCYTjgbHylCrDPWtx48VhEFXWO5I=' 'sha256-3hP5GJ8RVdoqqz/AJ1hnZgwjEBqZkyRBX9qtaVomkBM=' 'sha256-jl5MWGzO2gl1r7goqbF7LEoxtEMrtkQP/lf4yzkba+o=' 'sha256-ggiB0Mv9ZhcDNNXZTQbl5WAaqLurfEHUEK64rNs4854=' 'sha256-yY7uXIHriurwO6KlUQroxQZYnXKb3z3uZHx9e5gG5iQ=' 'sha256-QiuQZmjM6hCvNVJ56yFzVgqvAeAenpFt9xsTbmkV7BY='; style-src 'sha256-WwWObgqlByjWRj7f/c3sjgRTQbS6FxvDereyiRX7JFM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-JAMCl6KderXJc2RBe9Guh9oeVtLpsICqGaaVVaZoD6s=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-Q+j8Z2ZR4TlVrj1YCYTjgbHylCrDPWtx48VhEFXWO5I=' 'sha256-vDZiDBxu7RFAJVAcmod7HYltC/Fbfy+rLt+tXjXQYMU=' 'sha256-y3LyJQasWD1mXN/Dofv//43TR3ibDRXH6++wxCVNheM=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-s9vBA/FGdoehhlwx1GZlLrmK5g3mr0PGF3PjZ0o07Ns=' 'sha256-HNXZdzib5zrDBTvti+UF3q/FgSzRdpmEKk3OmkgXhR8=' 'sha256-hiD0GYn1RJwvDFF2wV7Uylhi5Q1fo8a2EOk1fi5xtec=' 'sha256-PkEMFOPVXkMe6ZdEK2ldMoq8SXzb+pFn0wwLbhEiOAg='; style-src 'sha256-WwWObgqlByjWRj7f/c3sjgRTQbS6FxvDereyiRX7JFM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-HBaaldo7bvxjYMIlWRC0P/qgD2xTTcy7Hn1Mt49sc3U='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script src="onedrive.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#93062C">
 <meta name="robots" content="noindex">
 <title>Where we stand</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -529,6 +528,11 @@ button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{conten
 .dates li{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:8px var(--in);align-items:baseline}
 .dates b{font:var(--t-name) var(--text)}
 .dates .soon b{color:var(--open-ink)}.dates .late b{color:var(--late-ink)}
+.deal{--r:var(--r-small);padding:10px 0}
+.deal li{display:grid;grid-template-columns:104px 1fr;gap:8px;padding:8px var(--in);align-items:baseline}
+.deal li>span{color:var(--quiet)}
+.deal b{display:block;font:var(--t-name) var(--text);overflow-wrap:anywhere}
+.deal b+b{margin-top:7px}
 .said-one{--r:28px;padding:14px var(--in) 15px;display:grid;grid-template-columns:1fr auto;gap:0 12px;overflow-wrap:anywhere}
 .said-one+.said-one{margin-top:var(--gap)}
 .said-one b{font:var(--t-name) var(--text);white-space:pre-line}
@@ -621,13 +625,236 @@ button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{conten
 .has-dock .black{z-index:31}      
 @media (min-width:1000px){.quick-door{width:var(--left)}}
 </style>
+<style id="look">
+:root{
+  --page:              light-dark(#FFFFFF, #141619);
+  --ink:               light-dark(#22262B, #F7F2E8);
+  --quiet:             light-dark(#66645F, #B3AEA4);
+  --card:              light-dark(#FFFFFF, #1F2226);
+  --cream:             light-dark(#F7F2E8, #2B2F34);
+  --hair:              light-dark(rgb(70 45 10/.08), rgb(255 255 255/.07));
+  --accent-ink:        #FFFFFF;
+  --late-top:var(--cream); --late-bottom:var(--cream); --late-ink:light-dark(#900028, #F6B3BE); --late-word:light-dark(#900028, #F6B3BE); --late-tag:light-dark(#F7E6E8, #45202A); --late-under:transparent; --late-glow:transparent;
+  --late-button:       light-dark(#FFFFFF, #3A3F45); --late-button-ink:var(--ink);
+  --soon-word:         light-dark(#66480F, #EBCF9A); --soon-tag:light-dark(#F3E8D2, #3D3523);
+  --open-top:var(--cream); --open-bottom:var(--cream); --open-ink:light-dark(#900028, #F7F2E8); --open-under:transparent; --open-glow:transparent;
+  --open-button:       light-dark(#FFFFFF, #3A3F45); --open-button-ink:var(--ink);
+  --way:               light-dark(#FFFFFF, #24282D); --way-under:transparent; --way-note:light-dark(#55534F, #CFC9BD);
+  --bar:               light-dark(#F1EADD, #2B2F34); --bar-fill:light-dark(#E2D3B8, #5A5243); --bar-ink:light-dark(#3A2F1B, #F7F2E8);
+  --bar-off:           light-dark(#F5F3EF, #24282D); --bar-off-fill:light-dark(#DDD8CF, #444A51); --bar-off-ink:light-dark(#55534F, #CFC9BD);
+  --label:             light-dark(#900028, #F7F2E8); --label-ink:light-dark(#FFFFFF, #22262B); --chip:light-dark(#FFFFFF, #3A3F45); --chip-ink:light-dark(#900028, #F7F2E8);
+  --said:              light-dark(#22262B, #F7F2E8); --said-ink:light-dark(#FFFFFF, #22262B); --said-quiet:light-dark(#C4C2BE, #5E5C57); --said-under:transparent; --said-bar:light-dark(#3A3F45, #E4DDCF); --said-bar-fill:light-dark(#FFFFFF, #22262B); --said-bar-ink:light-dark(#22262B, #FFFFFF);
+  --other:             light-dark(#F8F5EF, #1F2226); --other-under:transparent;
+  --clear-top:var(--card); --clear-bottom:var(--card); --clear-ink:var(--ink); --clear-under:transparent; --clear-glow:transparent;
+  --field-line:        light-dark(#8D8A83, #7E7B75); --dash:light-dark(#77746D, #A7A298);
+  --rim:transparent; --lit:transparent; --bounce:transparent; --said-rim:transparent; --said-lit:transparent; --said-bounce:transparent; --bar-rim:transparent; --button-shadow:transparent;
+  --black-shadow:      0 10px 28px light-dark(rgb(20 15 10/.28), rgb(0 0 0/.6));
+  --lift:              0 0 0 1px var(--hair), 0 1px 2px light-dark(rgb(50 30 10/.05), rgb(0 0 0/.3)), 0 12px 32px light-dark(rgb(60 35 10/.09), rgb(0 0 0/.35));
+  --ask-top:           light-dark(#33383F, #FFFDF8); --ask-bottom:light-dark(#1B1E22, #EDE4D3); --ask-ink:light-dark(#FFFFFF, #22262B); --ask-glow:light-dark(rgb(20 15 10/.26), rgb(0 0 0/.5));
+  --number-front:22px; --number-small:22px; --number-choice:22px; --front-min:0px;
+  --r-front:34px; --r-button:27px; --button-h:54px; --row-h:62px; --gap:12px; --section:34px; --top-bar:48px;
+  --t-headline:600 32px/40px; --t-lead:600 28px/34px;
+  --black-h:58px; --r-black:29px; --r-tail:29px; --r-tail-front:34px;
+  --bar-at:104px;                
+}
+@media (max-width:999px){:root{--section:34px}}
+@media (min-width:1000px){:root{--number-front:26px;--number-small:26px;--number-choice:26px;--front-min:0px;--t-headline:600 44px/54px;--t-lead:600 34px/42px;--small-h:62px;--button-h:58px;--row-h:66px;--section:44px;--top-bar:48px;--r-front:40px;--gap:16px}}
+:root,:root[data-theme=dark]{--ring:0px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ring:0px}}
+.top{height:calc(var(--top-bar) + env(safe-area-inset-top,0px));width:100%;max-width:none;margin:0;padding:env(safe-area-inset-top,0px) max(24px,calc(50vw - 264px)) 0;background:none;color:#FFFFFF;transition:background var(--swap)}
+.scrolled .top{background:#7A0023}
+.top::after,.top::before{display:none}
+.top .home{min-height:var(--top-bar)}
+body:not(.on-file,.on-tool) .top .home,.on-tab .top .home{display:none}
+.top .when,.top .left .late{color:rgb(255 255 255/.88)}
+.top .left{right:max(24px,calc(50vw - 264px))}
+.banner{position:relative;margin-top:calc(-1*(var(--top-bar) + env(safe-area-inset-top,0px)));padding:calc(var(--top-bar) + env(safe-area-inset-top,0px)) max(24px,calc(50vw - 264px)) 22px;color:#FFFFFF;border-radius:0 0 36px 36px;
+  background:radial-gradient(120% 90% at 88% -12%,rgb(255 214 200/.20),transparent 60%),radial-gradient(90% 70% at 10% 110%,rgb(40 0 12/.40),transparent 70%),linear-gradient(168deg,#9C0830 0%,#850026 46%,#5F001B 100%)}
+.banner h1{font:var(--t-headline) var(--big);letter-spacing:-.012em;padding:0;text-wrap:balance}
+.banner p{font:400 15px/21px var(--text);color:rgb(255 255 255/.92);margin-top:3px;text-wrap:pretty}
+.banner p:empty{display:none}
+.has-rings .banner{padding-bottom:66px}
+.signed-out .banner{margin-top:0;padding-top:calc(30px + env(safe-area-inset-top,0px));padding-bottom:28px}.signed-out #out .go-line{display:none}.signed-out #out .buttons{padding-top:4px}      
+.on-file .banner h1{font-size:34px;letter-spacing:-.02em}
+.rings{display:flex;margin-top:-46px;padding:0 max(14px,calc(50vw - 274px)) 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:relative;z-index:1}
+.rings::-webkit-scrollbar{display:none}
+.ring{flex:none;width:106px;display:grid;justify-items:center;align-content:start;text-align:center;color:var(--ink);text-decoration:none;transition:scale var(--settle) var(--spring);border-radius:30px}
+.ring:active{scale:.95;transition-duration:var(--press)}
+.ring i{position:relative;display:block;width:92px;height:92px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgb(50 20 10/.12),0 8px 22px light-dark(rgb(60 20 20/.14),rgb(0 0 0/.5))}
+.circle{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none}
+.circle circle{stroke-width:6;stroke:light-dark(#ECE5D9,#363B41)}
+.circle .on{stroke:light-dark(#4B4F55,#CFC9BD)}
+.you .circle .on{stroke:light-dark(#900028,#E0567A)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;font:700 18px/20px var(--big);letter-spacing:-.01em}
+.ring span{font:400 13px/16px var(--text);color:var(--quiet);margin-top:7px;min-height:32px}
+.ring strong{display:block;font-weight:600;color:var(--ink)}
+.ring.you b,.ring.you strong{color:var(--late-ink)}
+.ring em{position:absolute;right:0;bottom:3px;width:26px;height:26px;border-radius:50%;background:var(--said);box-shadow:0 0 0 2.5px var(--card);display:grid;place-content:center}
+.ring em svg,.black .check{width:20px;height:20px;fill:none;stroke:var(--said-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.filling .circle .on{animation:fill-ring 260ms ease-out both}
+@keyframes fill-ring{from{opacity:0}}
+section.first{margin-top:14px}#company-part{margin-top:var(--gap)}#others-part{display:none!important}#can-wait{margin-bottom:0}      
+.glow{display:none!important}
+.cluster>.front:not(.is-said){--button:var(--cream);--button-ink:var(--ink);background:var(--card)}
+.cluster>.front{box-shadow:var(--lift)}
+.front .number{color:var(--open-ink)}
+.on-file #files .number{visibility:hidden}
+.inside>.since{--tag:var(--soon-tag);position:absolute;right:20px;top:8px;margin:0;min-height:48px;padding:0 12px;font:var(--t-small-bold) var(--text);color:var(--soon-word);display:flex;align-items:center;z-index:1}
+.inside>.since::before{content:"";position:absolute;inset:9px 0;border-radius:15px;background:var(--tag);z-index:-1}      
+.is-late>.inside>.since{--tag:var(--late-tag);color:var(--late-word)}
+.front>.inside>.open-file{min-height:48px;width:48%}
+.inside>.since.late{--tag:var(--late-tag);color:var(--late-word)}
+.inside>.since.calm,.is-said>.inside>.since{--tag:transparent;color:var(--quiet);padding:0 4px}
+.inside>.co{font:var(--t-name) var(--text);min-height:30px;line-height:30px;margin-bottom:6px;padding-right:160px}
+.inside>.what{color:var(--quiet);margin:-3px 0 9px}
+.inside>.question,.inside>.question.big{font:var(--t-lead) var(--big);letter-spacing:-.012em;text-wrap:balance}
+.inside>.pick{color:light-dark(#55534F,#CFC9BD)}.is-said>.inside>.pick,.is-said>.inside>.co{color:var(--said-ink)}
+.sheet-open .banner,.sheet-open .rings,.sheet-open main,.sheet-open footer{visibility:hidden}      
+.button.our-pick,.button.sign-in{background:linear-gradient(light-dark(#A00A34,#A6163F),light-dark(#880026,#8C0C31));color:var(--accent-ink);outline:0;box-shadow:0 4px 12px light-dark(rgb(144 0 40/.22),transparent)}
+.button.our-pick.is-said{background:var(--said);color:var(--said-ink);box-shadow:none}
+.small .number,.group .number{color:var(--open-ink)}.is-other .number{color:var(--ink)}
+.quick-door span{color:var(--quiet)}
+.button.asks,.file-side .wide.asks{--button:var(--said);--button-ink:var(--said-ink)}
+.dates .soon b{color:var(--soon-word)}
+.hang.is-late b,.hang.is-open b{color:var(--late-ink)}
+.clear{box-shadow:var(--lift)}
+.bubble.black,.has-dock .bubble.black{bottom:calc(var(--bar-at) + env(safe-area-inset-bottom,0px));width:min(100vw - 24px,440px);margin-left:calc(min(100vw - 24px,440px)/-2);z-index:31;box-shadow:var(--black-shadow)}
+.black .now{gap:4px;padding:0 6px 0 18px}
+.black .now>button:first-child,.black .now.ready>button:first-child{display:flex;align-items:center;gap:9px;font:var(--t-name) var(--text);min-width:0;white-space:nowrap}
+.black.wrap .now>button:first-child{white-space:normal;font:var(--t-small) var(--text)}
+.black .now>button:first-child>span{overflow:hidden;text-overflow:ellipsis}
+.black .now.ready b{font:var(--t-name) var(--text)}
+.black .check{flex:none;width:22px;height:22px;stroke:currentColor;stroke-width:2.6}
+.black .go-pill{flex:none;height:48px;min-width:80px;padding:0 18px;border-radius:23px;background:var(--said-ink);color:var(--said);font:600 19px/24px var(--big);box-shadow:none;display:grid;place-content:center}
+.black .reply-pill{flex:none;height:48px;padding:0 13px;border-radius:24px;font:var(--t-small-bold) var(--text);color:var(--said-ink);white-space:nowrap}
+.black .take-back{padding:0 10px}
+@media (max-height:600px){body:has(:is(textarea,input):focus) :is(.tabs,.fade,.bubble.black){display:none}}
+.fade{position:fixed;z-index:26;inset:auto 0 0;height:calc(92px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--page) 55%);pointer-events:none}
+.tabs{position:fixed;z-index:32;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(100vw - 24px,440px);height:68px;border-radius:34px;display:grid;grid-template-columns:1fr 1fr 86px 1fr 1fr;align-items:stretch;background:light-dark(#FFFFFF,#24282D);box-shadow:0 10px 30px light-dark(rgb(60 35 10/.16),rgb(0 0 0/.55)),0 0 0 1px var(--hair)}
+.tab{position:relative;display:grid;place-content:center;justify-items:center;gap:3px;font:600 13px/16px var(--text);color:var(--quiet);border-radius:26px}
+.tab i{display:grid;place-content:center;width:54px;height:30px;border-radius:15px;transition:background var(--swap)}
+.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab .dotted{fill:currentColor;stroke:none}
+.tab:active i{background:var(--cream)}
+.tab[aria-current=page]{color:var(--label);font-weight:700}.tab[aria-current=page] i{background:light-dark(#F8E9EA,#3A3F45)}.tab[aria-current=page] svg{stroke-width:2.3}
+.badge{position:absolute;left:calc(50% + 8px);top:4px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;font:700 12px/20px var(--text);text-align:center;background:var(--said);color:var(--said-ink)}
+.badge:empty{display:none}
+.tabs .dock{position:static;display:block;padding:0;background:none;justify-self:center;pointer-events:auto}
+.tabs .dock[hidden]{display:block!important;visibility:hidden}
+.tabs .talk{margin-top:-15px;font:600 14px/17px var(--text)}
+.talk .badge{left:auto;right:-3px;top:-1px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 2px var(--said)}
+.ear .head{display:block}.ear #ear-about{display:block;color:var(--said-quiet);font:var(--t-small) var(--text)}
+.ear #type,.ear #replies{background:none;box-shadow:none;color:var(--said-quiet);padding:0 12px;text-align:center}.ear #replies.new{color:var(--said-ink)}.ear-open #new-replies{display:none}
+.ear .away.high{bottom:auto;top:12px;left:auto;right:14px}
+.ear-open .tabs{background:none;box-shadow:none;pointer-events:none}.ear-open .talk{pointer-events:auto}.ear-open .tab{visibility:hidden}
+.has-tabs footer.more,.has-tabs.has-dock footer.more{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.has-tabs.has-bar footer.more{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+.has-tabs.on-tool main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.has-tabs.has-bar.on-tool main{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+[data-tool=files] #files-tab,[data-tool=bdm] #bdm-tab{display:block;margin:0}
+.on-tool .tool{margin-top:14px}
+.on-tool .tool-head .headline,.on-tool .tool>.lead{display:none}
+.tool-head{justify-content:flex-end;padding:0 12px;min-height:0}
+.step{font:var(--t-name) var(--text);letter-spacing:0;padding:20px var(--in) 10px;margin:0}
+.step small{float:right;font:var(--t-small) var(--text);color:var(--quiet)}
+.step:first-child{padding-top:2px}
+.file-list{border-radius:32px;background:var(--other);padding:6px 0}
+.file-list.mine{background:none;padding:0;display:grid;gap:var(--gap)}
+.file-row{display:grid;grid-template-columns:44px 1fr auto;align-content:center;align-items:center;gap:0 12px;min-height:64px;padding:8px 14px 8px 16px;color:var(--ink);text-decoration:none;border-radius:32px;transition:scale var(--settle) var(--spring)}
+.file-row:active{scale:.98;transition-duration:var(--press)}
+.mine .file-row{background:var(--card);box-shadow:var(--lift);padding:15px 16px 16px;align-items:start}
+.file-row>span:not(.his-ask){display:contents}      
+.file-row b{grid-area:1/2}.file-row .tag{grid-area:1/3}.file-row small{grid-area:2/2/3/-1}
+.file-row i{grid-area:1/1/3/2;position:relative;display:block;width:44px;height:44px}.mine .file-row i{align-self:start}.file-row .circle circle{stroke-width:9}
+.file-row b{display:block;font:700 19px/24px var(--big);letter-spacing:-.01em}.mine .file-row b{color:var(--open-ink)}
+.file-row small{display:block;font:var(--t-small) var(--text);color:var(--quiet)}
+.file-row .his-ask{display:block;grid-column:2/-1;font:var(--t-name) var(--text);margin-top:5px}
+@media (max-width:300px){.file-row:not(.you) .tag{grid-area:3/2;justify-self:start;margin-top:4px}}      
+.tag{font:var(--t-small-bold) var(--text);font-style:normal;line-height:30px;padding:0 12px;border-radius:15px;white-space:nowrap;color:var(--quiet)}
+.tag.late{background:var(--late-tag);color:var(--late-word)}.tag.soon{background:var(--soon-tag);color:var(--soon-word)}
+@media (prefers-reduced-motion:reduce){.filling .circle .on{animation:none}}
+.parts{display:flex;height:56px;border-radius:28px;padding:4px;background:var(--cream);margin-bottom:12px}
+.parts button{flex:1;height:48px;border-radius:24px;text-align:center;font:var(--t-name) var(--text);color:var(--quiet)}
+.parts [aria-pressed=true]{background:light-dark(#FFFFFF,#3A3F45);color:var(--ink);box-shadow:0 2px 7px light-dark(rgb(60 40 10/.10),transparent)}
+.parts i{font-style:normal;font-weight:700;padding-left:2px;color:var(--label)}
+#bdm-ask .field{margin:0 0 12px;background:var(--card)}#bdm-ask .field.ready textarea{padding-right:96px}
+#bdm .none{--r:32px;padding:18px var(--in);font:400 17px/24px var(--text);color:var(--quiet)}
+.lender-list{border-radius:32px;background:var(--other);padding:6px 0}
+.lender-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 var(--in);color:var(--quiet)}
+.lender-row b{font:var(--t-name) var(--text);color:var(--ink)}
+.lender-row:not(.more-row)::after{content:"\203a";font-size:20px}.lender-row:not(.more-row) span{margin-left:auto}
+.more-row{font:var(--t-small-bold) var(--text)}
+.all-lenders{min-height:48px;padding:0 var(--in);font:var(--t-small-bold) var(--text);color:var(--quiet)}
+.lender-name{padding:0 var(--in);margin:0;font:var(--t-lead) var(--big)}
+.checked{padding:2px var(--in) 12px;color:var(--quiet)}
+.sections{display:grid;gap:8px}.sections section{margin:0;border-radius:28px;background:var(--other)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 var(--in);color:var(--quiet)}.section-head b{font:var(--t-name) var(--text);color:var(--ink)}
+.rules{padding:0 var(--in) 8px}.by-lender{margin:0 0 var(--gap);border-radius:28px;background:var(--other);padding-top:16px}.by-lender h3{font:var(--t-name) var(--text);margin-bottom:4px}
+.rule{padding:10px 0 2px}.rule+.rule{border-top:1px solid var(--hair)}
+.rule .x,.bdm-card .x{display:block;font:400 17px/25px var(--text);overflow-wrap:anywhere;text-align:left;width:100%;white-space:pre-line}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--quiet)}.foot b{color:var(--ink)}
+.into{min-height:48px;font:var(--t-small-bold) var(--text);color:var(--ink);white-space:nowrap;text-align:right}
+.look-head{padding:2px var(--in) 12px;color:var(--quiet)}.look-head b{color:var(--ink)}
+.get{margin:0;border-radius:34px;background:var(--cream);padding:15px 0 14px;overflow:hidden}
+.get h2{font:var(--t-name) var(--text);letter-spacing:0;padding:0 var(--in);margin:0 0 9px}
+.pills{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 var(--in)}.pills::-webkit-scrollbar{display:none}.pills+.pills{margin-top:8px}
+.pills button,.his-mark{flex:none;display:flex;align-items:center;gap:6px;height:48px;border-radius:24px;padding:0 17px;font:var(--t-small-bold) var(--text);background:light-dark(#FFFFFF,#3A3F45);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair)}
+.pills [aria-pressed=true],.his-mark[aria-pressed=true]{background:var(--late-tag);color:var(--late-word);box-shadow:inset 0 0 0 1.5px var(--late-word);padding-left:13px}
+.pills svg,.his-mark svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.get .go{display:block;width:calc(100% - 2*var(--in));margin:13px var(--in) 0;height:52px;border-radius:26px;font:var(--t-name) var(--text)}
+.held{border-radius:32px;background:var(--other);padding:7px 0}
+.held li{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:8px var(--in) 6px;align-items:start}
+.held b{font:var(--t-name) var(--text);line-height:26px}.held strong{font:700 24px/26px var(--big);letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums}.held .by-prime{font-size:18px}
+.held span{color:var(--quiet);line-height:20px}.held em{font-style:normal;font-weight:600}
+.held .into{position:relative;min-height:0;line-height:22px}.held .into::before{content:"";position:absolute;inset:-13px -12px -13px -20px}
+.held .old b,.held .old strong,.held .old .into{color:var(--quiet);font-weight:600}
+.held-more{display:block;width:100%;min-height:48px;padding:0 var(--in);font:var(--t-small-bold) var(--text);color:var(--quiet)}
+.bdm-card{border-radius:32px;background:var(--card);box-shadow:var(--lift);padding:16px var(--in) 16px}.bdm-card+.bdm-card{margin-top:var(--gap)}
+.bdm-card .head{display:flex;justify-content:space-between;color:var(--quiet);margin-bottom:6px}.bdm-card .head b{font:var(--t-name) var(--text);color:var(--ink)}
+.bdm-card .button{--button:var(--cream);--button-ink:var(--ink);height:48px;border-radius:24px;font:var(--t-name) var(--text)}.bdm-card .buttons{padding-top:14px}
+.marks{display:flex;gap:8px;margin-top:10px}.his-mark{background:none}
+.into-open{overflow:hidden}
+.veil{position:fixed;inset:0;z-index:40;background:rgb(24 18 14/.42)}
+.numbers{position:fixed;z-index:41;left:50%;translate:-50% 0;width:min(100vw - 24px,440px);bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 80px);overflow-y:auto;border-radius:44px;background:var(--page);padding:26px 14px 14px;margin:0;box-shadow:0 -6px 40px rgb(40 25 5/.24)}
+.numbers h2{font:var(--t-question) var(--big);letter-spacing:-.01em;padding:0 12px;margin:0}
+.numbers p{color:var(--quiet);padding:3px 12px 16px}
+#into-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#into-files button{--r:26px;min-height:64px;padding:9px 14px;text-align:left;color:var(--mark);overflow:hidden}
+#into-files b{display:block;font:700 20px/26px var(--big);letter-spacing:-.01em}#into-files small{display:block;font:400 14px/18px var(--text);color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#into-files small:empty{display:none}
+#into-not{display:block;width:100%;min-height:52px;margin-top:8px;text-align:center;font:var(--t-name) var(--text);color:var(--quiet)}
+@media (min-width:1000px){      
+.top,.banner{padding-left:max(76px,calc(50vw - 564px));padding-right:max(76px,calc(50vw - 564px))}.top .left{right:max(76px,calc(50vw - 564px))}
+.rings{padding-left:max(66px,calc(50vw - 574px));padding-right:max(66px,calc(50vw - 574px))}
+.on-tool .top,.on-tool .banner{padding-left:calc(50vw - 264px);padding-right:calc(50vw - 264px)}
+}
+.camera{display:flex;align-items:center;justify-content:center;gap:10px}.photos .camera{margin-top:var(--gap)}
+.camera-mark{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.photo-row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px var(--in);align-items:baseline}
+.photo-row b{font:var(--t-name) var(--text)}.photo-row small{font:var(--t-small) var(--text);color:var(--quiet)}.photo-row span{grid-column:1/-1;color:var(--quiet)}
+.photo-row.again span{color:var(--late-word);font-weight:600}.photo-row .into{grid-column:1/-1;text-align:left}
+.photo{outline:0}
+.photo p{padding:2px 12px 10px}
+.wraps{flex-wrap:wrap;overflow:visible;padding:0 6px 12px}.photo .pills button{background:var(--cream)}
+.photo-other{display:flex;gap:8px;padding:0 6px 4px}.photo-other input{flex:1;height:52px;border:0;border-radius:26px;padding:0 20px;font:var(--t-field) var(--text);color:var(--ink);background:none;box-shadow:inset 0 0 0 1px var(--field-line)}.photo-other input::placeholder{color:var(--quiet);opacity:1}
+.photo-other .button{flex:none;height:52px;border-radius:26px;padding:0 22px;font:var(--t-name) var(--text)}
+.pages{display:grid;gap:12px;padding:0 6px}.pages:empty{display:none}
+.pages figure{margin:0;border-radius:24px;overflow:hidden;background:var(--cream)}.pages canvas{display:block;width:100%;max-height:46vh;object-fit:contain;background:light-dark(#EFE9DC,#191B1E)}
+.pages figcaption{display:flex;align-items:center;gap:4px;padding:2px 8px 2px 18px}.pages figcaption b{margin-right:auto;font:var(--t-name) var(--text)}.pages figcaption button{min-height:48px;padding:0 10px;font:var(--t-small-bold) var(--text)}
+.photo-more,.photo-not{display:block;width:100%;min-height:52px;margin-top:8px;text-align:center;font:var(--t-name) var(--text);color:var(--ink);border-radius:26px}.photo-more{background:var(--cream)}.photo-more.is-said{background:var(--said);color:var(--said-ink)}.photo-not{color:var(--quiet)}
+.photo .go{display:block;width:100%;height:56px;border-radius:28px;margin-top:10px;font:var(--t-name) var(--text)}
+.photo .photo-bad{color:var(--late-word);font-weight:600;padding-top:10px}
+</style>
 </head>
 <body>
 <header class="top">
-  <button class="home" id="home" type="button"><i aria-hidden="true">‹</i><span>Where we stand</span></button>
+  <button class="home" id="home" type="button"><i aria-hidden="true">‹</i><span>Back</span></button>
   <span class="when" id="when"></span>
   <span class="left" id="left" aria-hidden="true"></span>
 </header>
+<div class="banner"><h1 id="hello">Where we stand</h1><p id="about"></p><p class="home-only"><span id="day"></span> <span id="headline" aria-live="polite">One moment.</span></p><p class="home-only" id="lead"></p></div>
+<nav class="rings" id="rings" aria-label="Your files, how far each one is" hidden></nav>
+<template id="ring-mark"><svg class="circle" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="16.6 83.4" stroke-dashoffset="-1.7"/><circle cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="16.6 83.4" stroke-dashoffset="-21.7"/><circle cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="16.6 83.4" stroke-dashoffset="-41.7"/><circle cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="16.6 83.4" stroke-dashoffset="-61.7"/><circle cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="16.6 83.4" stroke-dashoffset="-81.7"/></svg></template>
+<template id="tick-in"><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.500l4.200 4.200L18.500 8"/></svg></template>
 <p class="notice bubble is-other" id="notice" role="alert" hidden></p>
 
 <main>
@@ -638,15 +865,17 @@ button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{conten
   </section>
 
   <section class="first">
-    <h1 class="headline home-only" id="headline" aria-live="polite">One moment.</h1>
-    <p class="lead home-only" id="lead"></p>
     <div class="clear bubble is-clear home-only" id="circle" hidden><h1 class="go-line">You’re clear.</h1><p id="next"></p></div>
     <div class="cluster" id="files"></div>
     <form class="field home-only" id="tell" hidden><textarea rows="1" maxlength="2000" placeholder="Tell any file something" aria-label="Tell any file something: its number, then what you want done" enterkeyhint="done"></textarea><button class="button is-said">Save</button></form>
     <div class="found home-only" id="found"></div>
     <div class="home-only" id="told"></div>
     <button class="quick-door bubble is-open home-only" id="quick-door" type="button" hidden><b></b><span>with our pick</span></button>
-    <nav class="doors home-only" id="tools" aria-label="More" hidden><button class="door bubble is-other" data-to="timeline" type="button">Timeline</button><button class="door bubble is-other" data-to="payment" type="button">Payment</button></nav>
+  </section>
+
+  <section class="home-only" id="company-part" hidden>
+    <div class="cluster" id="company"></div>
+    <button class="more" id="can-wait" type="button" hidden></button>
   </section>
 
   <section class="home-only" id="work-part" hidden>
@@ -654,10 +883,11 @@ button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{conten
     <div id="work"></div>
   </section>
 
-  <section class="home-only" id="company-part" hidden>
-    <h2>The company</h2>
-    <div class="cluster" id="company"></div>
-    <button class="more" id="can-wait" type="button" hidden></button>
+  <button class="more home-only" id="said-door" type="button" hidden>What you said</button>
+
+  <section class="home-only" id="photo-part" hidden>
+    <h2>Photos</h2>
+    <div class="file-list" id="photo-notes"></div>
   </section>
 
   <section class="home-only" id="others-part" hidden>
@@ -672,6 +902,10 @@ button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{conten
   </section>
 
   <div class="file-side file-only" id="file"></div>
+
+  <section class="tool" id="files-tab"><div id="all-files"></div></section>
+
+  <section class="tool" id="bdm-tab"><div class="parts" id="bdm-parts"></div><div id="bdm-ask"></div><div id="bdm"></div></section>
 
   <section class="tool" id="timeline"><div class="tool-head"><h1 class="headline">Timeline</h1><button class="near bubble is-other" id="to-today" type="button" hidden>Today</button></div><p class="lead">Your files and you on top, the rest below the line.</p><div class="track" id="track"></div></section>
 
@@ -711,12 +945,25 @@ button.head-line{width:100%;min-height:var(--tap)}button.head-line::after{conten
   <p class="tip" id="tip" role="status" hidden></p>
   <div class="level" id="level" aria-hidden="true"></div>
   <button class="away" id="throw" type="button">Throw away</button>
+  <button class="away right" id="type" type="button">Type</button>
+  <button class="away high" id="replies" type="button" hidden>Replies</button>
 </section>
-<nav class="dock" id="dock" aria-label="Talk to your assistant" hidden>
-  <button class="near" id="type" type="button">Or type</button>
-  <button class="talk" id="talk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="mic"><rect class="full" x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></g><rect class="stop full" x="6" y="6" width="12" height="12" rx="3" hidden/></svg><span>Talk</span></button>
-  <button class="near bubble is-other" id="replies" type="button" hidden>Replies</button>
+<div class="fade" id="fade" aria-hidden="true" hidden></div>
+<nav class="tabs" id="tabs" aria-label="Pages" hidden>
+  <button class="tab" data-tab="" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/><circle class="dotted" cx="12" cy="15.2" r="1.7"/></svg></i>Today<b class="badge" id="open-now"></b></button>
+  <button class="tab" data-tab="files" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.2a2.7 2.7 0 0 1 2.7-2.7h3.2l2.3 2.6h6.1a2.7 2.7 0 0 1 2.7 2.7v6.5a2.7 2.7 0 0 1-2.7 2.7H6.2a2.7 2.7 0 0 1-2.7-2.7z"/></svg></i>Files</button>
+  <div class="dock" id="dock" hidden>
+  <button class="talk" id="talk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="mic"><rect class="full" x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2"/></g><rect class="stop full" x="6" y="6" width="12" height="12" rx="3" hidden/></svg><span>Talk</span><b class="badge" id="new-replies"></b></button>
+  </div>
+  <button class="tab" data-tab="timeline" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h19M7 12V7M16.5 12v5"/><circle class="dotted" cx="7" cy="5.5" r="2.4"/><circle class="dotted" cx="16.5" cy="18.5" r="2.4"/></svg></i>Timeline</button>
+  <button class="tab" data-tab="bdm" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.9"/><path d="M4.5 20.2c.5-4 3.4-6.3 7.500-6.300s7 2.300 7.500 6.300"/></svg></i>BDM</button>
 </nav>
+<div class="veil" id="photo-veil" hidden></div>
+<section class="numbers photo" id="photo" role="dialog" aria-modal="true" aria-label="A photo into this file" tabindex="-1" hidden></section>
+<input type="file" id="photo-snap" accept="image/*" capture="environment" hidden aria-label="Take a photo"><input type="file" id="photo-pick" accept="image/*" multiple hidden aria-label="Pick from your photos">
+<template id="camera-mark"><svg class="camera-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.700l1.300-1.900h5L15.800 6h1.700A2.500 2.500 0 0 1 20 8.500v8a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 16.500z"/><circle cx="12" cy="12.300" r="3.600"/></svg></template>
+<div class="veil" id="veil" hidden></div>
+<section class="numbers" id="into" role="dialog" aria-modal="true" aria-labelledby="into-head" hidden><h2 id="into-head">Which file gets it?</h2><p id="into-what"></p><div id="into-files"></div><button id="into-not" type="button">Not now</button></section>
 <p class="sr" id="aloud" role="status"></p>
 
 <script id="motion">
@@ -978,7 +1225,7 @@ const Cards = (() => {
     return best + (x.slice(best).match(/^\s*/)[0].length);
   }
   const rate = x => /(?:\bprime|\bP) ?[-+\u2013] ?\d|\b\d\.\d\d ?%/.test(x) && !/qualif|stress|benchmark|premium|closing cost|contract \+/i.test(x);
-  return { load, learn, find, split, rate, word, get size() { return rows.length; }, get pay() { return pay; } };
+  return { load, learn, find, split, rate, word, get size() { return rows.length; }, get pay() { return pay; }, get lenders() { return lenders; } };
 })();
 </script>
 <script id="ear-script">
@@ -1033,7 +1280,7 @@ const near = s => s.replace(/(\d) (?=(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sep|
 const MONTHS = "January February March April May June July August September October November December".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
 const parts = d => d.split("-").map(Number), day = d => { const [y, m, n] = parts(d); return `${n}\u00a0${MONTHS[m - 1].slice(0, 3)}${y - parts(list.today)[0] > 1 ? " " + y : ""}`; };
 const at = d => { const [y, m, n] = parts(d); return new Date(Date.UTC(y, m - 1, n)); }, away = d => Math.round((at(d) - at(list.today)) / 864e5);
-const due = q => !q.date ? "" : q.late ? `Late since ${day(q.date)}` : away(q.date) === 0 ? "Today" : away(q.date) === 1 ? "By tomorrow" : `By ${day(q.date)}`;
+const due = q => !q.date ? "" : q.late ? `Late since ${day(q.date)}` : away(q.date) === 0 ? "Due today" : away(q.date) === 1 ? "Due tomorrow" : `Due ${day(q.date)}`;
 const clock = d => near(`${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${d.getHours() < 12 ? "AM" : "PM"}`);
 const dollars = x => (x < 0 ? "-$" : "$") + Math.abs(x).toLocaleString("en-CA");
 const texts = () => list?.texts || { start: "", go: "", word: "go", brand: "", old: "", lost: "No connection." };
@@ -1087,9 +1334,10 @@ function look() {
   if (looking && Date.now() - since_ < 12e3) { more_ = true; return looking; }
   const it = looking = (async () => { do { more_ = false; since_ = Date.now(); await lookOnce(); } while (more_ && looking === it); })().finally(() => { if (looking === it) looking = null; }); return it;
 }
+function onward() { list.today && list.today < iso(new Date()) ? show() : (stamp(), Cover.show()); }
 async function lookOnce() {
   const was = used, mine = ++turn; used = false;
-  try { const r = await source.list(tag, was); reached(); if (mine !== turn && list) return; if (r) { tag = r.tag; take(r.list); if (view) visit(true); Talk.knows(true); } else if (list) stamp(); else show(); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
+  try { const r = await source.list(tag, was); reached(); if (mine !== turn && list) return; if (r) { tag = r.tag; take(r.list); if (view) visit(true); Talk.knows(true); } else if (list) onward(); else show(); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
 }
 function signedOut(ev) { if (ev?.trouble) $("#sign-say").textContent = ev.trouble; out = true; off = false; list = null; tag = ""; view = tool = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; $("#notice").hidden = true; page.classList.remove("asking", "offline"); show(); }
 function answer(c, f, words, byKey) {
@@ -1154,7 +1402,7 @@ async function start() {
 function gone() {
   const g = list?.go, went = read("went"), since = g && new Date(g.at), min = g && (Date.now() - since) / 6e4; if (!g || (went.at === g.at || g.tap && went.tap === g.tap) && answered().some(e => !went.ids.includes(e.uid || e.id)) || g.state === "here" && min > 15) return null;
   if (g.state === "here") return { text: `Your PC has it, ${clock(since)}.`, quiet: min > 1 };
-  return min < 3 ? { text: "Go is waiting for your PC.", why: list.wait } : { text: "Your PC doesn\u2019t answer. Is it on, with Claude open?", why: list.wait, link: g.link || list.home };
+  return min < 3 ? { text: "Sent. Waiting for your PC.", why: list.wait } : { text: "Your PC doesn\u2019t answer. Is it on, with Claude open?", why: list.wait, link: g.link || list.home };
 }
 function refused(k, say) {
   const t = view && one && k.files?.[0] === view ? one : ask, words = t === one ? k.words : k.send || [k.files?.[0], k.words].filter(Boolean).join(": ");
@@ -1213,7 +1461,6 @@ class Cluster {
     this.floor = new Motion.Body(a => { box.style.height = `${Math.max(0, a.h)}px`; if (this.broad) box.parentNode.style.setProperty("--field-top", `${this.top + (a.f || 0)}px`); });
   }
   set(items) {
-    if (this === files && !view && !items.length && answered().length && !flying && !waiting().some(e => e.sending)) items = [{ key: "go", go: true, files: [], ask: "" }];
     const keys = new Set(items.map(f => f.key)), was = this.front; this.items = items;
     if (!keys.has(this.front)) this.front = items[0]?.key || "";
     if (this.front === "go" && was !== "go") { this.grow = black.hidden ? null : barAt(); if (this.grow) scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" }); }
@@ -1253,7 +1500,7 @@ class Cluster {
     const front = this.items.find(f => f.key === this.front);
     if (front) {
       const f = front, b = this.body(f); b.el.hidden = false; b.inside.style.width = `${FW}px`; state(this, b);
-      const low = f.options || b.inside.classList.contains("saying") && !(b.only && b.idle), z = !b.m.high ? 0 : f.of ? 1 : low ? px("--number-choice") / b.m.F : Math.min(1, (FW - 2 * IN) / b.m.wide) * (view && !wide ? .6 : 1), high = b.m.high * z;
+      const low = f.options || b.inside.classList.contains("saying") && !(b.only && b.idle), z = !b.m.high || view ? 0 : f.of ? 1 : low ? px("--number-choice") / b.m.F : Math.min(1, (FW - 2 * IN) / b.m.wide) * (view && !wide ? .6 : 1), high = b.m.high * z;
       b.inside.style.height = ""; b.inside.style.paddingTop = `${IN + (high ? high + 14 : 0) - (high ? 0 : 6)}px`;
       const h = Math.max(!view && this === files && !f.other && !f.said && !f.options && !f.stray ? px("--front-min") : 0, b.inside.offsetHeight), tap = $(".open-file", b.inside); b.inside.style.height = `${h}px`;
       if (tap) tap.style.height = `${IN + high + 8}px`;
@@ -1293,7 +1540,7 @@ class Cluster {
   }
 }
 function dress(c, b, f) {
-  const is = JSON.stringify([f.ask, f.pick, f.facts, f.then, f.date, f.notes, f.there, f.open, f.link, f.choices, f.options, f.lines, f.of || f.files, f.said, f.who, f.stray, f.late, f.stands, f.after, f.then_, f.next, !!view]);
+  const is = JSON.stringify([f.ask, f.pick, f.facts, f.then, f.date, f.notes, f.there, f.open, f.link, f.choices, f.options, f.lines, f.of || f.files, f.said, f.who, f.stray, f.late, f.stands, f.after, f.then_, f.next, !!view, due(f), f.files?.[0] ? [Deals.what(f.files[0]), Deals.till(f.files[0])] : ""]);
   b.f = f; if (b.is === is) return void count(b);
   const had = b.inside?.contains(document.activeElement) && document.activeElement; b.is = is;
   if (!b.inside) { Object.assign(b, { word: make("p", "late-word"), brief: make("p", "brief"), line: make("p", "line", make("span")), inside: make("div", "inside"), trouble: make("p", "trouble") }); b.el.append(b.word, b.brief, b.line, b.inside); }
@@ -1307,14 +1554,15 @@ function fill(c, b) {
   const f = b.f, box = b.inside, line = (cls, text) => text ? make("p", cls, near(text)) : "", put = (...all) => box.replaceChildren(...all.filter(Boolean));
   if (f.go) { b.ready = make("p", "ready"); b.word_ = make("p", "go-line"); b.go = button("button", texts().button, start); b.chat = make("span", "chat"); return put(b.word_, b.ready, make("div", "buttons", b.see = button("button", "Look at them", () => { opened = true; bar(); }), b.chat, b.go)); }
   const to = f.files.length === 1 && !f.of && !view ? link("open-file", `#${f.files[0]}`) : ""; if (to) to.setAttribute("aria-label", `Open the page of ${f.files[0]}`);
-  const when = f.said ? "Your answer" : f.of ? (due(f) ? `${due(f)}, same question` : "Same question") : f.stray ? "" : f.other ? (f.who ? turnOf(f.who, f.date) : f.date ? day(f.date) : "") : view && f.files.length ? ["Your turn", due(f) && due(f)[0].toLowerCase() + due(f).slice(1)].filter(Boolean).join(", ") : due(f), since = when && (to ? link("since", `#${f.files[0]}`, when, make("i", "", "\u203a")) : make("p", "since", when));
+  const off_ = f.other && Deals.till(f.files[0]), when = f.said ? "" : f.of ? (due(f) ? `${due(f)}, same question` : "Same question") : f.stray ? "" : f.other ? (off_ ? `You take it up ${day(off_)}` : !f.date ? "" : f.date < list.today ? `Late since ${day(f.date)}` : away(f.date) <= 7 ? `Due ${day(f.date)}` : day(f.date)) : due(f), whose = f.stray ? "" : !f.files.length ? "The company" : f.said ? "Your answer" : f.other ? f.who && turnOf(f.who, "") : view ? "Your turn" : "", what = view || f.of || f.stray || !f.files.length ? "" : Deals.what(f.files[0]), since = when && (to ? link("since", `#${f.files[0]}`, when, make("i", "", "\u203a")) : make("p", "since", when));
+  if (since && f.other) since.classList.add(off_ || away(f.date) > 7 ? "calm" : f.date < list.today ? "late" : "soon");
   b.row = make("div", `buttons${f.options ? " words-line" : ""}`); b.form = b.grow = null; box.classList.remove("saying");
   if (f.stray) {
     const k = f.stray, n = k.files?.length === 1 ? k.files[0] : "", mine = own(k.words) && (n || !k.ask);
     return put(line("question", f.ask), line("pick", k.ask && k.words && quote(k.words)), line("trouble", k.say), make("div", "buttons", mine ? button("button words", k.ask ? `Tell ${n}` : "Use it", () => { drop(f.was); show(); toField(k.ask ? `${n}: ${k.words}` : k.words); }) : "", button("button words", "Let it go", () => { drop(f.was); show(); })));
   }
-  if (f.said) return put(since, line("question", f.ask), line("pick", f.said.words), f.said.saved === false ? line("facts", `Waiting to be saved. ${f.said.why || ""}`.trim()) : "", make("div", "buttons", f.next ? button("button words", `Next: ${f.next} \u203a`, () => { history.replaceState(history.state, "", `#${f.next}`); visit(); }) : "", button("button words", "Take back", () => takeBack(f.said))));
-  if (f.other) return put(since, line("question", f.ask), line("facts", f.after && `Next: ${f.after}`));
+  if (f.said) return put(line("co", whose), line("question", f.ask), line("pick", f.said.words), f.said.saved === false ? line("facts", `Waiting to be saved. ${f.said.why || ""}`.trim()) : "", make("div", "buttons", f.next ? button("button words", `Next: ${f.next} \u203a`, () => { history.replaceState(history.state, "", `#${f.next}`); visit(); }) : "", button("button words", "Take back", () => takeBack(f.said))));
+  if (f.other) return put(line("co", whose || " "), since, line("question", f.ask), line("facts", f.after && `Next: ${f.after}`));
   const lean = (/^(yes|no)\b/i.exec(f.pick) || [""])[0].toLowerCase(), more = [...(f.notes || []), f.facts, f.then].filter(Boolean).join("\n");
   for (const word of f.choices || []) {
     const p = button(`button${f.choices.length === 1 ? " todo" : ""}${lean === word.toLowerCase() ? " our-pick" : ""}`, word === "Go with your pick" ? "Go with it" : word, ev => {
@@ -1334,7 +1582,7 @@ function fill(c, b) {
     else b.row.append(button("button words", "Own words", () => { box.classList.add("saying"); c.arrange(); c.reveal(); t.focus({ preventScroll: true }); }));
   } else if (f.link) b.row.append(link("button todo", f.link, "Open its chat"));
   let facts = ""; if (more) { const long = more.length > 130; facts = long ? button("facts short", near(more), () => { facts.setAttribute("aria-expanded", !facts.classList.toggle("short")); c.arrange(); }) : make("p", "facts", near(more)); if (long) facts.setAttribute("aria-expanded", false); }
-  put(to, since, line("stands", f.stands), line(f.files.length ? "question" : "question big", f.ask), f.pick && !f.options ? line("pick", `Our pick: ${f.pick}`) : "", facts, f.of ? chips(c, b) : "", ...(f.options ? choice(c, b) : []), b.trouble, b.row, b.form, line("facts", f.then_ && `${plural(f.then_, "more question", "more questions")} after this one`));
+  put(to, line("co", whose), line("what", what), since, line("stands", f.stands), line(f.files.length ? "question" : "question big", f.ask), f.pick && !f.options ? line("pick", `Our pick: ${f.pick}`) : "", facts, f.of ? chips(c, b) : "", ...(f.options ? choice(c, b) : []), b.trouble, b.row, b.form, line("facts", f.then_ && `${plural(f.then_, "more question", "more questions")} after this one`));
 }
 function state(c, b) {
   const f = b.f, k = kept[f.key] || {}, word = f.late && !f.of && f.files.length ? "Late" : "";
@@ -1391,7 +1639,7 @@ function chips(c, b) {
 }
 let fresh = null, opened = false, quiet = 0, flying = 0, drawn = "";
 const black = $("#black"), now = $("#now"), answers = $("#answers");
-const barAt = () => { const w = Math.min(innerWidth - 2 * px("--edge"), innerWidth < 1000 ? 366 : 491), low = parseFloat(getComputedStyle(black).bottom) || 12; return { x: (innerWidth - w) / 2, y: innerHeight - low - px("--black-h"), w, h: px("--black-h") }; };
+const barAt = () => { const w = Math.min(innerWidth - 24, 440), low = parseFloat(getComputedStyle(black).bottom) || 12; return { x: (innerWidth - w) / 2, y: innerHeight - low - px("--black-h"), w, h: px("--black-h") }; };
 function fly(b) {
   const r = b.el.getBoundingClientRect(); if (less.matches || r.bottom < 0 || r.top > innerHeight) return;
   const g = make("div", `bubble ghost ${b.f.late ? "is-late" : "is-open"}`), n = g.appendChild(b.num.cloneNode(true)), z = b.m.high ? px("--number-row") / b.m.F : 0, to = barAt(); page.append(g); flying++;
@@ -1402,17 +1650,18 @@ function fly(b) {
 function bar() {
   if (flying) return;
   const all = answered(), w = all.filter(e => e.saved === false), n = all.length, r = n - w.length; if (!n) opened = false; const e = fresh?.uid && (Quick.bunch(fresh.uid) || all.find(e => e.uid === fresh.uid)); if (fresh?.uid && !e) fresh = null;
-  const run = w.length || !here() ? null : gone(), how = opened ? "list" : fresh ? (fresh.say ? "say" : "fresh") : "rest", word = e ? (e.saved !== false ? "saved" : e.sending ? "saving" : "waiting to be saved") : "", is = JSON.stringify([how, how === "say" ? fresh.say : how === "fresh" ? [e.uid, e.files, e.words, word] : how === "list" ? all.map(e => [e.id, e.files, e.words, e.saved, e.key]) : [r, w.length, why(w), texts().go, here(), run, list?.wait]]);
-  const g = files.front === "go" && files.bodies.get("go")?.el.getBoundingClientRect(), seen = !!g && g.bottom > 120 && g.top < innerHeight - 120;
-  black.hidden = !n && !fresh && (!run || run.quiet) || how === "rest" && seen || !!(view || tool) && how !== "say"; page.classList.toggle("has-answers", n > 0); black.classList.toggle("waits", w.length > 0 && !(how === "fresh" && word !== "waiting to be saved"));
+  const back_ = !opened && !fresh?.say ? Talk.news : 0, run = w.length || !here() ? null : gone(), how = opened ? "list" : fresh?.say ? "say" : fresh && !view ? "fresh" : "rest", word = e ? (e.saved !== false ? "saved" : e.sending ? "saving" : "waiting to be saved") : "", is = JSON.stringify([how, how === "say" ? fresh.say : how === "fresh" ? [e.uid, e.files, e.words, word] : how === "list" ? all.map(e => [e.id, e.files, e.words, e.saved, e.key]) : [r, w.length, why(w), texts().go, here(), run, list?.wait], back_]);
+  const only = how === "rest" && !n && (!run || run.quiet), open_say = () => button("reply-pill", only ? "Open" : plural(back_, "reply", "replies"), Talk.read), go_ = () => { const b = button("button go-pill", texts().button, start); return b; };
+  black.hidden = !n && !fresh && (!run || run.quiet) && !back_; page.classList.toggle("has-bar", !black.hidden); page.classList.toggle("has-answers", n > 0); black.classList.toggle("waits", w.length > 0 && !(how === "fresh" && word !== "waiting to be saved"));
   if (is === drawn) return; const had = black.contains(document.activeElement), same_ = drawn && JSON.parse(drawn)[0] === "fresh" && how === "fresh" && fresh.uid === black.uid; drawn = is; black.uid = fresh?.uid; if (!same_) clearTimeout(quiet);
   black.classList.toggle("wrap", how === "say" || how === "rest" && (w.length > 0 || !!run || !!list?.wait)); now.className = `now${how === "rest" ? " ready" : ""}`; answers.hidden = how !== "list"; black.style.height = "";
   const close = text => button("take-back", text, () => { opened = false; fresh = null; bar(); }), open_ = () => { opened = answered().length > 0; bar(); }, sum = `${plural(r, "answer", "answers")} ready`;
   const wait = `${r ? `${sum}, ${w.length}` : plural(w.length, "answer is", "answers are")} waiting to be saved`;
-  if (how === "say") now.replaceChildren(button("", fresh.say), close("OK"));
-  else if (how === "fresh") { now.replaceChildren(button("", "", open_), make("span", "how", word), button("take-back", "Take back", () => { const e = Quick.bunch(black.uid) || answered().find(e => e.uid === black.uid); if (e) takeBack(e); })); now.firstChild.append(make("b", "", e.files.length ? `${label(e)}: ` : `${e.ask} `), e.words); const l = now.firstChild; if (word === "saved" && l.scrollWidth > l.clientWidth) l.nextSibling.hidden = true; }
-  else if (run && how === "rest") { now.replaceChildren(button("", "", open_), run.link ? link("button go-pill", run.link, "Open the CEO chat") : ""); now.firstChild.append(make("b", "", run.text), run.why ? ` ${run.why}` : ""); }
-  else if (how === "rest") { now.replaceChildren(button("", "", open_), ...(here() && !w.length ? [button("button go-pill", texts().button, start)] : [])); now.firstChild.append(...(w.length ? [make("b", "", `${wait}.`), why(w) ? ` ${why(w)}` : ""] : [...(here() ? [make("b", "", `${sum}.`)] : [`${sum}. `, ...bold(texts().go)]), list?.wait ? ` ${list.wait}` : ""])); }
+  if (only) { now.replaceChildren(button("", make("span", "", plural(back_, "new reply", "new replies")), Talk.read), open_say()); }
+  else if (how === "say") now.replaceChildren(button("", fresh.say), close("OK"));
+  else if (how === "fresh") { now.replaceChildren(button("", "", open_), make("span", "how", word), button("take-back", "Take back", () => { const e = Quick.bunch(black.uid) || answered().find(e => e.uid === black.uid); if (e) takeBack(e); })); now.firstChild.append(make("b", "", e.files.length ? `${label(e)}: ` : `${e.ask} `), e.words); const l = now.firstChild; l.replaceChildren(...(word === "saved" ? [$("#tick-in").content.cloneNode(true)] : []), make("span", "", ...l.childNodes)); if (word === "saved") $(".how", now).hidden = true; if (here() && !w.length && !run) now.append(go_()); }
+  else if (run && how === "rest") { now.replaceChildren(button("", "", open_), run.link ? link("button go-pill", run.link, "Open the CEO chat") : "", back_ ? open_say() : ""); now.firstChild.append(make("b", "", run.text), run.why ? ` ${run.why}` : ""); }
+  else if (how === "rest") { now.replaceChildren(button("", "", open_), back_ ? open_say() : "", ...(here() && !w.length ? [go_()] : [])); now.firstChild.append(...(w.length ? [make("span", "", make("b", "", `${wait}.`), why(w) ? ` ${why(w)}` : "")] : [$("#tick-in").content.cloneNode(true), make("span", "", ...(here() ? [list?.wait ? sum : `${sum} ›`] : [`${sum}. `, ...bold(texts().go)]), list?.wait ? `. ${list.wait}` : "")])); }
   else {
     now.replaceChildren(button("", make("b", "", w.length ? wait : sum), () => { opened = false; bar(); }), close("Close"));
     answers.replaceChildren(...[...Quick.bunches(), ...all].map(e => { const b = button("take-back", "Take back", () => takeBack(e)); b.setAttribute("aria-label", `Take back ${told(e)}`); return make("li", "", make("b", "", [label(e), e.words].filter(Boolean).join(": ")), b, e.ask ? make("span", "", near(e.ask)) : "", e.saved === false ? make("span", "still", "Waiting to be saved") : ""); }));
@@ -1426,30 +1675,31 @@ let later = false; const wide = new Set();
 function fitHeadline(h) { h.style.fontSize = ""; const s = getComputedStyle(h), W = h.clientWidth, room = (W > 900 ? (W - px("--gap")) * .5853 : W) - px("--in"), r = document.createRange(); r.selectNodeContents(h); const w = r.getBoundingClientRect().width; if (w > room && room > 0) h.style.fontSize = `${parseFloat(s.fontSize) * room / w}px`; }
 function stamp() {
   const [made, clock] = (list?.made || "").split(" "), [hour, min] = (clock || "0:00").split(":").map(Number);
-  $("#when").textContent = page.classList.contains("asking") ? "One moment\u2026" : off ? "No connection" : made ? near(`${DAYS[at(made).getUTCDay()]} ${day(made)}, ${hour % 12 || 12}:${String(min).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`) : "";
+  $("#when").textContent = page.classList.contains("asking") ? "One moment\u2026" : off ? "No connection" : made ? near(`Updated ${made === iso(new Date()) ? "" : `${DAYS[at(made).getUTCDay()]} `}${hour % 12 || 12}:${String(min).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`) : "";
 }
 function show() {
+  if (list?.today && !list.problem) { const d = iso(new Date()); if (d > list.today) { list.today = d; for (const q of [...list.questions, ...list.company]) q.late ||= !!q.date && q.date < d; } }
   const x = list, ok = !!x && !x.problem, items = ok ? asking().filter(f => !given(f.key)) : [], need = items.filter(f => !f.stray), n = need.reduce((s, f) => s + f.files.length, 0), late = need.filter(f => f.late).reduce((s, f) => s + f.files.length, 0); stamp();
-  for (const id of ["#files", "#quick-door", "#company-part", "#others-part", "#money-part"]) $(id).hidden = !ok; $("#tell").hidden = !ok || !!source.says && !ask.value.trim();
-  $("#home span").textContent = view && ok || tool ? "Back" : "Where we stand"; page.classList.toggle("on-file", !!view && ok); page.classList.toggle("on-tool", !!tool); page.dataset.tool = tool; $("#tools").hidden = out || !ok && !off; $("#tools [data-to=timeline]").hidden = !Timeline.any; page.classList.toggle("none-left", !n); page.classList.toggle("no-list", !ok);
+  for (const id of ["#files", "#quick-door", "#company-part", "#others-part", "#money-part", "#photo-part"]) $(id).hidden = !ok; $("#tell").hidden = !ok || !!source.says && !ask.value.trim();
+  page.classList.toggle("on-file", !!view && ok); page.classList.toggle("on-tool", !!tool); page.dataset.tool = tool; page.classList.toggle("none-left", !n); page.classList.toggle("no-list", !ok);
   $("#out").hidden = !out; page.classList.toggle("signed-out", out); $("#sign-out").hidden = !ok || !source.signOut; $("#who").textContent = ok && source.who ? `Signed in as ${source.who}` : ""; $("#work-part").hidden = !ok || !x.work?.length;
   if (!ok) {
     if (!x && !off && !out && !heard) return; $("#headline").hidden = $("#lead").hidden = out; const new_ = x ? x.stamp === "none" : !off; $("#headline").textContent = new_ ? "You\u2019re in." : x ? "Not just now." : "No connection.";
-    $("#lead").textContent = x ? x.problem.replace(/^You.re in\. /, "") : off ? "Nothing stands here, because it could be old. Your answers are kept and go in as soon as it is back." : "Your PC sends the list as soon as it is on."; $("#circle").hidden = true; if (!out) fitHeadline($("#headline")); bar(); if (out) black.hidden = true; document.title = "Where we stand"; page.classList.add("ready"); if (tool) TOOLS[tool].show(); return Talk.show();
+    $("#lead").textContent = x ? x.problem.replace(/^You.re in\. /, "") : off ? "Nothing stands here, because it could be old. Your answers are kept and go in as soon as it is back." : "Your PC sends the list as soon as it is on."; $("#circle").hidden = true; if (!out) fitHeadline($("#headline")); bar(); if (out) black.hidden = true; document.title = "Where we stand"; page.classList.add("ready"); if (tool) TOOLS[tool].show(); Deals.rings(); Cover.show(); Tabs.show(); return Talk.show();
   }
   $("#brand").textContent = x.texts.brand.replace(" LP | ", "\u00a0LP\u00a0| "); page.classList.toggle("many-files", need.some(f => f.of) || need.length > 7);
   const co = x.company.filter(q => !Quick.on(q)), soon = co.filter(q => q.now || q.quick), wait = co.filter(q => !q.now && !q.quick), firm = [...soon, ...wait.filter(q => later || kept[keyOf(q)])].map(q => ({ ...q, key: keyOf(q) })).filter(f => !given(f.key));
   $("#company-part").hidden = !co.length; Quick.door(); if (!tool) files.set(view ? [pageOf(view)] : items); if (tool) TOOLS[tool].show(); else if (view) aside(); else company.set(firm); $("#company").hidden = !firm.length;
   const done = answered().length, blind = x.others.filter(o => o.turn === "not read just now").length, clear = !n && !done && !x.company.length && !x.told.length && !blind && !items.length && x.live.length > 0 && !(x.work || []).some(w => w.state === "next" || w.state === "asks") && !x.go?.state?.startsWith("sent");
-  const text = n ? `${plural(n, "file needs", "files need")} you.` : done ? (firm.length || x.company.length > waiting().filter(e => !e.files.length && e.ask).length ? "Files answered." : "All answered.") : blind ? "Not every file could be read." : x.live.length ? "No file needs you." : "No files yet.";
+  const open_ = Tabs.open(), k = open_.length, slow = open_.filter(q => q.late).length, text = k ? `${k === 1 ? "1 needs" : `${k} need`} you${!slow ? "" : k === 1 ? ", it is late" : `, ${slow} ${slow === 1 ? "is" : "are"} late`}.` : blind ? "Not every file could be read." : x.live.length ? "No file needs you." : "No files yet.";
   const h = $("#headline"); h.classList.toggle("many", n > 99); h.hidden = clear; if (h.textContent !== text) h.textContent = text; if (!view) fitHeadline(h); document.title = view || (clear ? "You\u2019re clear" : text.replace(/\.$/, ""));
   $("#circle").hidden = !clear || !!view; $("#next").textContent = x.next ? `Next: ${x.next.file}, ${day(x.next.date)}` : "";
-  $("#lead").hidden = clear; $("#lead").replaceChildren(...(x.wait && !done ? [x.wait] : away(x.made.split(" ")[0]) < 0 && !done ? bold(x.texts.old) : n > need.length ? [`${plural(need.length, "answer clears", "answers clear")} them all.`] : n ? bold(x.texts.start) : firm.length ? [`${plural(firm.length, "question", "questions")} for the company.`] : [""]));
-  if (n) $("#left").replaceChildren(...(late ? [make("span", "late", `${late} late`)] : []), make("span", "", `${n} left`));
-  const c = $("#can-wait"); c.hidden = !wait.length; c.textContent = later ? "Show fewer" : `${wait.length} ${soon.length ? "more " : ""}can wait`; c.setAttribute("aria-expanded", later);
-  work(); others(); money(); notes(); ask.show(); one?.show(); bar(); page.classList.add("ready"); Talk.show();
+  $("#lead").hidden = false; $("#lead").replaceChildren(...(x.wait && !done ? [x.wait] : away(x.made.split(" ")[0]) < 0 && !done ? bold(x.texts.old) : [""]));
+  if (k) $("#left").replaceChildren(...(slow ? [make("span", "late", `${slow} late`)] : []), make("span", "", `${k} left`)); $("#said-door").hidden = !source.says;
+  const c = $("#can-wait"); c.hidden = !wait.length; c.textContent = later ? "Show fewer" : `${wait.length} ${soon.length ? "more " : wait.length === 1 ? "question for the company " : "questions for the company "}can wait`; c.setAttribute("aria-expanded", later);
+  work(); others(); money(); Photos.notes(); notes(); ask.show(); one?.show(); bar(); page.classList.add("ready"); Deals.rings(); Cover.show(); Tabs.show(); Talk.show();
 }
-const same = (box, what, build) => { const is = JSON.stringify([what, list.today]); if (box.is !== is) { box.is = is; box.replaceChildren(...build()); } };
+const same = (box, what, build) => { const is = JSON.stringify([what, list?.today]); if (box.is !== is) { box.is = is; box.replaceChildren(...build()); } };
 function stage(w) {
   if (w.state !== "next" || !list.go) return w.state;
   const went = read("went"), at = new Date(went.tap && went.tap === list.go.tap ? went.at : list.go.at); return minute(w.at) <= at ? (list.go.state === "here" ? "has" : "sent") : "next";
@@ -1516,13 +1766,13 @@ function finds(t, box) {
 let one = null; const ask = field($("#tell"), "tell", "", $("#found"));
 async function visit(again) {
   const n = (/^#(\d{5})$/.exec(location.hash) || [])[1], to = Object.hasOwn(TOOLS, location.hash.slice(1)) && !out ? location.hash.slice(1) : "";
-  if (to) { const first = tool !== to; if (!view && !tool) from = scrollY; if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; } tool = to; show(); if (first) { scrollTo(0, 0); TOOLS[to].show(true, door); } door = false; return; }
+  if (to) { const first = tool !== to; if (!view && !tool) from = scrollY; else if (tool) Tabs.left(tool); if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; } tool = to; show(); if (first) { TOOLS[to].show(true, door); scrollTo(0, Tabs.spot(to)); } door = false; return; }
   if (!n && tool) { tool = ""; show(); return scrollTo(0, from); }
   if (!n) { if (view) { view = ""; sheet = one = null; $("#file").replaceChildren(); $("#file").is = ""; files.front = ""; show(); scrollTo(0, from); } return; }
   try {
     const s = await source.file(n); if (!s) { history.replaceState(null, "", location.pathname); return visit(); }
     if (location.hash !== `#${n}`) return;
-    const first = view !== n; if (!view && !tool) from = scrollY; tool = ""; view = n; sheet = s; show(); if (first) { scrollTo(0, 0); files.focus(true); Motion.arrive([...$("#file").children]); }
+    const first = view !== n; if (!view && !tool) from = scrollY; else if (tool) Tabs.left(tool); tool = ""; view = n; sheet = s; show(); if (first) { scrollTo(0, 0); files.focus(true); Motion.arrive([...$("#file").children]); }
   } catch { lost(); }
 }
 function aside() {
@@ -1531,9 +1781,10 @@ function aside() {
     ...(list.work || []).filter(w => (w.files || []).includes(n)).map(w => ({ at: +minute(w.at), words: w.said, what: near(w.what), became: near(became(w, 1)), link: stage(w) === "asks" ? w.link : "" })),
     ...Talk.about(n).map(e => ({ at: +Talk.when(e.at), words: Talk.text(e), what: "", became: e.state === "you" ? `Needs your look. ${e.a}` : e.a || Talk.stateOf(e), link: e.state === "you" ? e.link : "" })),
   ].sort((a, b) => b.at - a.at), dates = s.dates || (list.line || []).filter(x => x.file === n && x.d >= list.today).map(x => ({ d: x.d, x: x.x })), chat = s.chat || list.questions.find(q => q.files.includes(n) && q.link)?.link || "";
-  same($("#file"), [n, s, said, dates, chat, [...wide]], () => {
+  same($("#file"), [n, s, said, dates, chat, [...wide], list.photos], () => {
     const out = [], part = (cls, head, ...kids) => { const e = make("section", cls, make("h2", "", head), ...kids); out.push(e); return e; }, rows = s.rates?.rows || [], main = rows.find(r => r.kind === "first"), catch_ = r => r.words.length ? up(near(r.words.join(", "))) : "";
     const some = (box, key, all, max, build) => { const cut = all.length > max + 1 && !wide.has(key) ? max : all.length; box.append(...all.slice(0, cut).map(build)); if (cut < all.length) box.append(button("more", `${all.length - cut} more`, () => { wide.add(key); show(); })); };
+    const deal = Deals.rest(s.deal); if (deal.length) { const ul = make("ul", "deal bubble is-other"); part("", "The deal", ul); some(ul, `deal|${n}`, deal, 5, ([name, ...lines]) => make("li", "", make("span", "", name), make("div", "", ...lines.map(x => make("b", "", near(x)))))); }
     if (said.length) some(part("said", "What you said"), `said|${n}`, said, 3, e => {
       const t = Number.isFinite(e.at) ? new Date(e.at) : null, b = e.link ? link("said-one bubble is-open", e.link) : make("div", "said-one bubble is-other");
       b.append(make("b", "", e.words || "\u2026"), make("span", "", t ? (iso(t) === list.today ? clock(t) : day(iso(t))) : ""), e.what ? make("span", "what", e.what) : "", make("span", "became", e.became + (e.link ? " \u203a" : ""))); return b;
@@ -1548,6 +1799,7 @@ function aside() {
       }
       if (s.missing.length) some(box.appendChild(make("div", "dashed")), `missing|${n}`, s.missing, 9, m => make("span", "", m.name, make("i", "", [/^clients?$/i.test(m.who) ? "" : m.who, m.expired ? "expired" : m.ask ? "to check" : ""].filter(Boolean).map(x => `, ${x}`).join(""))));
     }
+    out.push(...Photos.part(n));
     if (rows.length || s.rates?.ask?.length || s.income) {
       const box = part("rates", rows.length || s.rates?.ask?.length ? s.income ? "Rate and income" : "Rate" : "Income", ...(s.rates?.ask || []).map(x => make("p", "in", near(x))));
       some(box, `rates|${n}`, [...rows].sort((a, b) => !!b.picked - !!a.picked), 1, r => {
@@ -1567,7 +1819,6 @@ function tellIt(n) {
   return [one.form, one.say];
 }
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, minute = at => new Date((at || "").replace(" ", "T"));
-for (const b of document.querySelectorAll("#tools .door")) b.onclick = () => { if (!moving()) { door = true; location.hash = `#${b.dataset.to}`; } };
 $("#home").onclick = () => { if (!view && !tool) return scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" }); if (came) return history.back(); history.replaceState(null, "", location.pathname); visit(); };
 addEventListener("hashchange", () => { came = true; visit(); });
 </script>
@@ -1577,22 +1828,27 @@ addEventListener("hashchange", () => { came = true; visit(); });
 const Talk = (() => {
   const can = () => !!source.says, read = n => { try { return JSON.parse(localStorage.getItem(n)); } catch { return null; } }, write = (n, x) => { try { x == null ? localStorage.removeItem(n) : localStorage.setItem(n, JSON.stringify(x)); } catch { } };
   const ear = $("#ear"), sheet = $("#sheet"), says_ = $("#says"), button_ = $("#talk"), typed = $("textarea", $("#say")), bars = [];
-  let open = false, rec = "", about = "", held = null, began = 0, mine = [], seen = read("seen"), wide = new Set(), note = "", clock_ = 0, cards = null, asked = 0;
+  let open = false, rec = "", about = "", held = null, began = 0, mine = [], seen = read("seen"), wide = new Set(), note = "", clock_ = 0, cards = null, asked = 0, news = 0;
   const when = at => new Date(at.replace(" ", "T")), mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const all = () => { const known = can() ? source.says : [], ids = new Set(known.map(s => s.id)); return [...mine.filter(m => !ids.has(m.id)), ...known]; };
   const back = s => s.state === "here" || s.state === "you", runs = s => !back(s) && !s.no;
+  let left_ = -1e4; addEventListener("focusout", ev => { if (ev.target.matches?.("#files>.front textarea")) left_ = performance.now(); });
+  const own_ = () => {
+    const f = files.items.find(f => f.key === files.front), t = $("#files>.front textarea"), touched = !files.bodies.get(files.front)?.only || !!t?.value.trim() || document.activeElement === t || performance.now() - left_ < 1000;
+    return !open && f?.files?.length === 1 && !f.of && t?.checkVisibility() && touched ? f.files[0] : "";
+  };
   async function tap() {
     if (rec === "asks" || rec === "ends") return;
     if (rec === "on") return buzz(), done();
     if (rec === "held") return leave(held);
     if (!Ear.can()) { note = "This browser can\u2019t record. Type it instead."; show_(true); return typed.focus(); }
-    rec = "asks"; about = view; note = ""; draw(); grow();
+    rec = "asks"; about = view || own_(); note = ""; draw(); grow();
     try { if (!await Ear.start(stopped)) return; } catch (ev) { rec = ""; note = ev?.name === "NotAllowedError" ? "The microphone is shut for this app. Open it in your phone\u2019s settings, or type." : ev?.name === "NotFoundError" ? "There is no microphone here. Type it instead." : "The microphone didn\u2019t start. Try it once more, or type."; draw(); return show_(true); }
     if (document.hidden) return Ear.drop(), rec = "", draw();
     rec = "on"; began = performance.now(); buzz(18); draw(); tick(); aloud("Recording. Tap Stop when you\u2019re done.");
   }
   async function done() {
-    rec = "ends"; const r = await Ear.stop(), first = !read("told"); rec = ""; if (first) write("told", true);
+    rec = "ends"; const r = await Ear.stop(); rec = "";
     if (!r || r.secs < .8) { note = "That was too short. Tap, talk, tap."; return draw(), flash(); }
     if (r.still) { note = "Not a sound came in. Is another app using the microphone?"; return draw(), flash(); }
     leave({ ...r, file: about });
@@ -1609,9 +1865,13 @@ const Talk = (() => {
   function away() { Ear.drop(); rec = ""; held = null; forget(); draw(); aloud("Thrown away."); }
   const forget = () => { write("held", null); globalThis.caches?.open("talk").then(c => c.delete("held.wav")).catch(() => { }); };
   function leave(r) { rec = ""; held = null; send({ words: "", file: r.file || "", wav: r.wav, secs: r.secs, after: forget }); }
+  async function aside(then) {
+    if (rec === "ends") return; if (rec === "asks") { Ear.drop(); rec = ""; held = null; } else if (rec === "on") { if (performance.now() - began > 2500) await stopped("aside"); else { Ear.drop(); rec = ""; held = null; forget(); } } show_(true); then?.();
+  }
+  const inWords = (u, n) => near(`Into ${n}: ${[u.lender, u.term, u.rate, u.kind === "rate" ? `rate of ${dated(u.day)}` : quote(u.x)].filter(Boolean).join(", ")}${u.kind === "rate" ? "." : ""}`);
   async function send(w) {
-    const s = { id: uid(), at: time(), file: w.file, q: w.words, secs: w.secs || 0, state: "waits", a: "", bdm: "", link: "" }; mine.unshift(s); note = ""; show_(true); sheet.scrollTo({ top: 0 }); if (w.words) knows(true);
-    try { turn++; const r = await source.send("say", { uid: s.id, at: s.at, words: w.words, file: w.file, wav: w.wav, secs: s.secs, kept: () => { mine = mine.filter(m => m !== s); w.after?.(); } }); reached(); turn++; if (r.list) take(r.list); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
+    const s = { id: uid(), at: time(), file: w.file || "", q: w.words || (w.use ? inWords(w.use, w.file) : ""), secs: w.secs || 0, state: "waits", a: "", bdm: "", link: "" }; mine.unshift(s); note = ""; if (!w.quiet) { show_(true); sheet.scrollTo({ top: 0 }); } if (w.words) knows(true);
+    try { turn++; const r = await source.send("say", { uid: s.id, at: s.at, words: w.words, file: w.file || "", use: w.use, said: s.q, wav: w.wav, secs: s.secs, kept: () => { mine = mine.filter(m => m !== s); w.after?.(); } }); reached(); turn++; if (r.list) take(r.list); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); }
     draw(); show();
   }
   function grow() { if (!less.matches) ear.animate([{ scale: .3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: Motion.ms("--move") * 1.6, easing: css.getPropertyValue("--spring") }); }
@@ -1677,11 +1937,11 @@ const Talk = (() => {
     const on = can() && !out && page.classList.contains("ready"), its = on ? all() : [], fresh_ = its.filter(s => back(s) && !(seen || []).includes(s.id)), busy_ = its.some(runs), black_ = !!rec || !!note && !open;
     if (!on && rec === "on") return stopped("left"); if (!on && rec === "asks") return away();
     if (seen === null && on && list) { seen = its.filter(back).map(s => s.id); write("seen", seen); }
-    $("#dock").hidden = !on; page.classList.toggle("has-dock", on); $("#dock").classList.toggle("busy", open || black_); page.classList.toggle("talking", open || black_);
+    $("#dock").hidden = !on; page.classList.toggle("has-dock", on); $("#dock").classList.toggle("busy", open || black_); page.classList.toggle("talking", open || black_); page.classList.toggle("ear-open", black_);
     button_.classList.toggle("on", rec === "on" || rec === "ends"); $("span", button_).textContent = rec === "on" || rec === "ends" ? "Stop" : rec === "held" ? "Say it" : "Talk"; button_.setAttribute("aria-label", rec === "on" ? "Stop recording" : rec === "held" ? "Say it to your PC" : view ? `Talk about ${view}` : "Talk"); $(".stop", button_).toggleAttribute("hidden", rec !== "on" && rec !== "ends"); $(".mic", button_).toggleAttribute("hidden", rec === "on" || rec === "ends");
-    const r = $("#replies"); r.hidden = !its.length; r.classList.toggle("new", fresh_.length > 0); r.textContent = fresh_.length ? plural(fresh_.length, "reply", "replies") : busy_ ? "On it\u2026" : "Replies"; $("#type").setAttribute("aria-label", view ? `Type something about ${view}` : "Or type");
+    const r = $("#replies"); r.hidden = !its.length; r.classList.toggle("new", fresh_.length > 0); r.textContent = fresh_.length ? plural(fresh_.length, "reply", "replies") : busy_ ? "On it\u2026" : "Replies"; $("#type").setAttribute("aria-label", view ? `Type something about ${view}` : "Type it instead"); $("#new-replies").textContent = !open && fresh_.length || ""; const n_ = open ? 0 : fresh_.length; if (news !== n_) { if (n_ > news && fresh?.way) fresh = null; news = n_; bar(); }
     ear.hidden = !on || !black_; $("#ear-about").textContent = about && (rec || held) ? `About ${about}` : ""; $("#secs").hidden = !rec; if (rec === "asks") $("#secs").textContent = "One moment\u2026"; $("#level").hidden = rec !== "on" && rec !== "ends"; $("#throw").hidden = !rec || rec === "ends";
-    if (rec === "held") $("#secs").textContent = mmss(held.secs); const tip = note || (rec === "held" ? { full: "Ten minutes are full.", still: "It was quiet for a while, so it stopped.", left: "It stopped when you left the app." }[held.why] + " Say it, or throw it away?" : rec === "on" && !read("told") ? "Leave out SIN, bank and ID numbers. You type those in yourself." : ""); $("#tip").textContent = tip; $("#tip").hidden = !tip;
+    if (rec === "held") $("#secs").textContent = mmss(held.secs); const tip = note || (rec === "held" ? { full: "Ten minutes are full.", still: "It was quiet for a while, so it stopped.", left: "It stopped when you left the app.", aside: "What you said is kept." }[held.why] + " Say it, or throw it away?" : ""); $("#tip").textContent = tip; $("#tip").hidden = !tip;
     sheet.hidden = !on || !open; if (sheet.hidden) return;
     if (fresh_.length) { seen = [...(seen || []), ...fresh_.map(s => s.id)].slice(-200); write("seen", seen); }
     $("#sheet-about").textContent = view ? `About ${view}` : stampText(); typed.placeholder = view ? `Type it here, about ${view}` : "Type it here"; const h = $("#hint"); h.textContent = note || (its.length ? "" : "Say it or type it, just as you would at the PC: a question about a lender, a word to a file, a new file, your day."); h.hidden = !h.textContent;
@@ -1695,7 +1955,7 @@ const Talk = (() => {
   const stampText = () => off ? "No connection" : "";
   function grown() { typed.style.height = ""; if (typed.value) typed.style.height = `${typed.scrollHeight}px`; $("#say").classList.toggle("ready", !!typed.value.trim()); }
   for (let i = 0; i < 34; i++) { const b = make("i"); $("#level").append(b); bars.push(b); }
-  button_.onclick = tap; $("#throw").onclick = away; $("#type").onclick = () => { show_(true); typed.focus({ preventScroll: true }); }; $("#replies").onclick = () => show_(true); $("#sheet-back").onclick = () => history.back();
+  button_.onclick = tap; $("#throw").onclick = away; $("#type").onclick = () => aside(() => typed.focus({ preventScroll: true })); $("#replies").onclick = () => aside(); $("#sheet-back").onclick = () => history.back();
   typed.value = read("saying") || ""; typed.oninput = () => { write("saying", typed.value || null); grown(); }; typed.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $("#say").requestSubmit(); } };
   $("#say").onsubmit = ev => { ev.preventDefault(); const w = typed.value.trim(); if (!w) return typed.focus(); typed.value = ""; write("saying", null); grown(); if (finger.matches) typed.blur(); send({ words: w, file: view }); };
   $("#clear-says").onclick = async () => {
@@ -1705,7 +1965,7 @@ const Talk = (() => {
   addEventListener("visibilitychange", () => { if (document.hidden && (rec === "on" || rec === "asks")) { if (rec === "on") stopped("left"); else away(); } }); addEventListener("pagehide", () => { if (rec === "on") stopped("left"); });
   addEventListener("hashchange", () => { if (open && !history.state?.sheet) { open = false; root.classList.remove("sheet-open"); } draw(); });
   setTimeout(() => { grown(); found(); }, 0);
-  return { show: draw, knows, get open() { return open; }, get recording() { return !!rec && rec !== "held"; }, get busy() { return can() && all().some(s => runs(s) && age(s) < 9e5); }, about: n => can() ? all().filter(s => s.file === n || new RegExp(`(?<!\\d)${n}(?!\\d)`).test(s.q || "")) : [], stateOf, when, text,
+  return { show: draw, knows, send, read: () => show_(true), get news() { return news; }, get open() { return open; }, get recording() { return !!rec && rec !== "held"; }, get busy() { return can() && all().some(s => runs(s) && age(s) < 9e5); }, about: n => can() ? all().filter(s => s.file === n || new RegExp(`(?<!\\d)${n}(?!\\d)`).test(s.q || "")) : [], stateOf, when, text,
     forget() { mine = []; seen = null; note = ""; cards = null; asked = 0; typed.value = ""; wide.clear(); made.clear(); for (const n of ["seen", "saying", "told", "held", "long", "pay"]) write(n, null); long = {}; globalThis.caches?.delete("talk"); if (rec) { Ear.drop(); rec = ""; held = null; } } };
 })();
 </script>
@@ -1720,6 +1980,7 @@ const Timeline = (() => {
     its.append(make("b", "", x.who), x.k === "late" ? make("i", "", x.d < list.today ? `Since ${day(x.d)}` : "Late") : "", make("span", "", near(x.x))); return its;
   }
   function show(first, door) {
+    if (!list || list.problem) { box.replaceChildren(); box.is = ""; return; }
     const all = items(), high = innerHeight - 330, rows = Math.max(2, Math.floor(high / 126)), top = Math.max(1, Math.ceil(rows * .6)), low = Math.max(1, rows - top);
     const drawn = box.is; same(box, [all, rows, list?.today, list?.live], () => {
       const days = [...new Set([list.today, ...all.map(x => x.on)])].sort(), out = []; let last = null;
@@ -1830,7 +2091,7 @@ const Quick = (() => {
     words.append(make("b", "", near(q.ask)), make("span", know ? "opens" : "", near(up(q.pick))), open && know ? make("span", "know", near(know)) : ""); return make("li", is ? "" : "off", tick, words);
   }
   function show_() {
-    const its = all(), n = its.filter(ticked).length, at = document.activeElement?.closest("#ones") ? document.activeElement : null, b = $("#go-all"), text = n > 1 ? `Go with these ${n}` : n ? "Go with this one" : its.length ? "None has a tick" : "Nothing left here";
+    const its = all(), n = its.filter(ticked).length, at = document.activeElement?.closest("#ones") ? document.activeElement : null, b = $("#go-all"), text = n > 1 ? `Save these ${n}` : n ? "Save this one" : its.length ? "None has a tick" : "Nothing left here";
     same($("#ones"), [its.map(q => [q.quick, q.ask, q.pick]), off, [...wide]], () => its.map(line)); $("#ones").hidden = !its.length;
     if (at && !at.isConnected) [...document.querySelectorAll("#ones button")].find(b => b.className === at.className && b.dataset.id === at.dataset.id)?.focus({ preventScroll: true });
     if (b.textContent !== text) b.textContent = text; b.disabled = !n; $("#go-all-say").textContent = n ? "That saves your answers. Nothing starts before your Go." : its.length ? "They stand on the first page, one by one." : "";
@@ -1864,7 +2125,7 @@ const Quick = (() => {
     if (b && !fresh?.say) { fresh = null; aloud("Taken back."); } opened = opened && answered().length > 0; store(); show(); push_(); return true;
   }
   const bunch = id => { const its = answered().filter(e => of(e, id)); return its.length ? { bunch: true, its, uid: id, id: "", files: [], ask: `${plural(its.length, "quick one", "quick ones")}:`, words: "our pick", saved: its.every(e => e.saved !== false), sending: its.some(e => e.sending) } : null; };
-  $("#quick-door").onclick = () => { if (!moving()) { door = true; location.hash = "#quick"; } }; $("#go-all").onclick = go;
+  $("#quick-door").onclick = () => { Tabs.to("quick"); }; $("#go-all").onclick = go;
   return {
     show: show_, door: door_, push: push_, back, bunch, on: q => !!q.quick && ticked(q) && !alone(q), given: k => ours().some(b => b.items.some(i => key(i.ask) === k)),
     waiting: () => ours().flatMap(b => b.items.map(i => ({ key: "", id: "", uid: i.uid, files: [], ask: i.ask, words: PICKED, saved: false, why: b.say || "", sending: !b.tried }))),
@@ -1875,22 +2136,223 @@ const Quick = (() => {
 TOOLS.quick = Quick;
 </script>
 
+<script id="tabs-script">
+"use strict";
+const Deals = (() => {
+  const of = n => list?.deals?.[n] || {}, closes = n => /^\d{4}-\d\d-\d\d$/.test(of(n).closes || "") ? of(n).closes : "";
+  const step = n => closes(n) && closes(n) <= list.today ? 5 : Math.max(0, Math.min(5, of(n).step | 0));
+  const what = n => up(near([of(n).kind, of(n).lender, closes(n) && `${closes(n) < list.today ? "closed" : "closes"} ${day(closes(n))}`].filter(Boolean).join(", ")));
+  const till = n => (list?.line || []).filter(x => x.file === n && x.till > list.today).map(x => x.till).sort().at(-1) || "";
+  const kind = n => [of(n).kind, of(n).lender].filter(Boolean).join(", ") || of(n).stage || "";
+  const lines = (all, name) => (all || []).find(([x]) => x === name)?.slice(1).filter(x => x !== "See its chat.") || [];
+  const whole = n => { const d = sheet?.file === n ? sheet.deal : null, c = closes(n), stage = lines(d, "Stage")[0] || of(n).stage; return near([lines(d, "Purpose")[0] || of(n).kind, [lines(d, "Lender")[0] || of(n).lender, c && `${c < list.today ? "closed" : "closes"} ${day(c)}`].filter(Boolean).join(", "), stage].filter(Boolean).map(up).join(". ")); };
+  const rest = all => (all || []).filter(x => !["Stage", "Lender", "Purpose"].includes(x[0]) || x.length > 2 || x[1] === "See its chat.");
+  const asks = () => { const m = new Map(); for (const f of asking()) if (!f.stray && !given(f.key)) for (const n of f.files) if (!m.has(n)) m.set(n, f); return m; };
+  const said = () => new Set(answered().filter(e => e.ask).flatMap(e => e.files));
+  const circle = n => { const c = $("#ring-mark").content.cloneNode(true); [...c.querySelectorAll("circle")].forEach((e, i) => { if (i < step(n)) { e.classList.add("on"); e.style.animationDelay = `${i * 45}ms`; } }); return c; };
+  function under(n, need, done) {
+    const c = closes(n), d = c && away(c); if (need) return [make("strong", "", "Needs you"), c ? near(`${d < 0 ? "closed" : "closes"} ${day(c)}`) : of(n).stage || ""]; if (done) return ["Answered"];
+    return !c ? [make("strong", "", of(n).stage || "No stage yet")] : d < 0 ? ["Closed", make("strong", "", day(c))] : ["Closes", d > 1 ? " in" : "", make("strong", "", d === 0 ? "today" : d === 1 ? "tomorrow" : `${d} days`)];
+  }
+  let drawn = false;
+  function rings() {
+    const box = $("#rings"), ok = !!list && !list.problem && !!list.deals && list.live.length > 0, on = ok && !view && !tool; page.classList.toggle("has-rings", on); box.hidden = !on; if (!on) return;
+    const need = asks(), done = said(), rank = n => need.has(n) ? 0 : done.has(n) ? 1 : 2, order = [...need.keys()], soon_ = n => !closes(n) ? "9998" : closes(n) < list.today ? "9999" : closes(n);
+    const its = [...list.live].sort((a, b) => rank(a) - rank(b) || (rank(a) ? 0 : order.indexOf(a) - order.indexOf(b)) || soon_(a).localeCompare(soon_(b)) || step(b) - step(a) || a.localeCompare(b)).map(n => ({ n, need: need.has(n), done: !need.has(n) && done.has(n), of: of(n) }));
+    same(box, its, () => its.map(x => link(`ring${x.need ? " you" : ""}`, `#${x.n}`, make("i", "", circle(x.n), make("b", "", x.n), x.done ? make("em", "", $("#tick-in").content.cloneNode(true)) : ""), make("span", "", ...under(x.n, x.need, x.done)))));
+    if (!drawn) { drawn = true; box.classList.add("filling"); setTimeout(() => box.classList.remove("filling"), 700); }
+  }
+  return { of, closes, till, step, kind, what, whole, rest, asks, said, circle, rings };
+})();
+const Cover = (() => {
+  let plan = null, tag = "", asked = 0;
+  const name = () => { const w = (source.who || "").split("@")[0].split(/[._-]/)[0]; return /^[a-z]{2,15}$/i.test(w) ? up(w.toLowerCase()) : ""; };
+  const hello = () => { const h = new Date().getHours(); return h >= 4 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : "Good evening"; };
+  const spoken = t => { const [h, m] = t.split(":").map(Number); return near(`${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`); };
+  const local = ms => new Date(ms - 6 * 36e5).toISOString();
+  function next() {
+    if (plan?.v !== 1 || !(Date.parse(plan.until) > Date.now())) return ""; const now = local(Date.now()), t = now.slice(11, 16), its = plan.days?.find(x => x.d === now.slice(0, 10))?.items; if (!Array.isArray(its)) return "";
+    const i = its.filter(i => !i.quiet && !i.all && (i.from ? !i.to || i.to > t : i.to > t)).sort((a, b) => (a.from || "").localeCompare(b.from || ""))[0], made = local(Date.parse(plan.made)), old = Date.now() - Date.parse(plan.made) > 108e5;
+    const gap = (plan.missing || []).map(x => `${up(x)} wasn\u2019t read.`).join(" "), as = old ? ` (as of ${made.slice(0, 10) === now.slice(0, 10) ? "" : `${DAYS[at(made.slice(0, 10)).getUTCDay()]} `}${spoken(made.slice(11, 16))})` : "";
+    return [!i ? `Nothing more today${as}.` : i.from > t ? `Next: ${spoken(i.from)}, ${i.t}${as}.` : `Now: ${i.t}${i.to ? `, until ${spoken(i.to)}` : ""}${as}.`, gap].filter(Boolean).join(" ");
+  }
+  function ask() { if (!source.day || out || Date.now() - asked < 3e5) return; asked = Date.now(); source.day(tag).then(r => { if (r) { tag = r.tag; plan = r.day; show(); } }).catch(() => { }); }
+  const none = () => off ? "No connection." : "Your PC sends the list as soon as it is on.";
+  const TEXT = { files: () => ["Files", !list || list.problem ? none() : (n => `${plural(list.live.length, "is", "are")} live. ${n ? `${plural(n, "needs", "need")} you.` : "None needs you."}`)(Deals.asks().size)], timeline: () => ["Timeline", !list || list.problem ? none() : Timeline.any ? "Your files and you on top, the rest below the line." : "Nothing on it yet."], bdm: () => ["BDM", "Your lenders: rules, rates, and what to ask them."], quick: () => ["Quick ones", "Our pick stands under each. Take the tick off what you want to look at by itself."], payment: () => ["Payment", ""] };
+  function show() {
+    const [a, b] = out ? ["Where we stand", ""] : tool ? TEXT[tool]() : view ? [view, Deals.whole(view)] : [`${hello()}${name() ? `, ${name()}` : ""}.`, ""], put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+    put($("#hello"), a); put($("#about"), near(b)); put($("#day"), out ? "" : near(next())); ask();
+  }
+  return { show, forget() { plan = null; tag = ""; asked = 0; } };
+})();
+const Tabs = (() => {
+  const spots = {}; let back = false; const nav = $("#tabs"), here = () => tool === "quick" || tool === "payment" ? "" : tool || (view ? "files" : "");
+  function to(id) {
+    if (moving()) return; if (Talk.open) { addEventListener("popstate", () => setTimeout(() => to(id), 0), { once: true }); return history.back(); }
+    if (id === here() && !view && tool !== "quick") return scrollTo({ top: 0, behavior: less.matches ? "auto" : "smooth" });
+    door = true; back = false; const hash = id ? `#${id}` : location.pathname;
+    if (!location.hash) { history.pushState({ tab: true }, "", hash); came = true; } else if (!id && history.state?.tab) return history.back(); else history.replaceState(id ? { tab: true } : null, "", hash);
+    visit();
+  }
+  addEventListener("popstate", () => { back = true; if (!Talk.open) visit(); setTimeout(() => { back = false; }, 900); });
+  function show() {
+    const on = page.classList.contains("ready") && !out; nav.hidden = $("#fade").hidden = !on; page.classList.toggle("has-tabs", on); page.classList.toggle("on-tab", ["files", "timeline", "bdm"].includes(tool)); if (!on) return;
+    for (const b of nav.querySelectorAll(".tab")) b.dataset.tab === here() ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+    $("#open-now").textContent = open().length || "";
+  }
+  const open = () => !list || list.problem ? [] : [...asking().filter(f => !f.stray && !given(f.key)), ...list.company.filter(q => !Quick.on(q) && (q.now || q.quick) && !given(keyOf(q)))];
+  for (const b of nav.querySelectorAll(".tab")) b.onclick = () => to(b.dataset.tab);
+  return { show, to, open, left(id) { spots[id] = scrollY; }, spot: id => back ? spots[id] || 0 : 0 };
+})();
+const FilesTab = (() => {
+  const closing = c => [`soon`, away(c) === 0 ? "Closes today" : away(c) === 1 ? "Closes tomorrow" : `Closes ${day(c)}`], word = d => !d ? ["", "No date"] : d < list.today ? ["late", `Late since ${day(d)}`] : away(d) === 0 ? ["soon", "Due today"] : away(d) === 1 ? ["soon", "Due tomorrow"] : away(d) <= 7 ? ["soon", `Due ${day(d)}`] : ["", day(d)];
+  function row(x) {
+    const [cls, text] = x.near ? closing(x.d) : x.till ? ["", `You take it up ${day(x.till)}`] : word(x.d), e = link(`file-row${x.f ? " you" : ""}`, `#${x.n}`, list.deals ? make("i", "", Deals.circle(x.n)) : make("i"), make("span", "", make("b", "", x.n), x.sub ? make("small", "", near(x.sub)) : ""), x.f && !x.d ? make("span") : make("em", `tag ${cls}`, text)); if (x.f) e.append(make("span", "his-ask", near(x.f.ask))); return e;
+  }
+  function show() {
+    const box = $("#all-files"); if (!list || list.problem) return box.replaceChildren(), void (box.is = ""); const need = Deals.asks(), done = Deals.said();
+    const mine = [...need].map(([n, f]) => ({ n, f, d: f.date || "", sub: Deals.what(n) })), rest = list.live.filter(n => !need.has(n)).map(n => { const o = list.others.find(o => o.file === n), c = Deals.closes(n), t = Deals.till(n), d = t ? "" : o?.date || "", near = !!c && c >= list.today && away(c) <= 7 && (!d || c <= d), soon = d && away(d) <= 7;
+      return { n, near, till: t, d: near ? c : t || d, sub: [done.has(n) ? "Answered" : o ? up(o.turn) : "In work", near ? t ? `you take it up ${day(t)}` : soon && `due ${day(d)}` : c && `${c < list.today ? "closed" : "closes"} ${day(c)}`].filter(Boolean).join(", ") }; }).sort((a, b) => (a.d || "9999").localeCompare(b.d || "9999") || a.n.localeCompare(b.n));
+    const soon = rest.filter(x => x.near || x.d && !x.till && away(x.d) <= 7), calm = rest.filter(x => !soon.includes(x)), group = (head, its, cls = "") => its.length ? [head ? make("h2", "step", head) : "", make("div", `file-list ${cls}`, ...its.map(row))].filter(Boolean) : [];
+    same(box, [mine.map(x => [x.n, x.d, x.sub, x.f.ask]), rest, list.deals], () => [...group("", mine, "mine"), ...group("Late or due this week", soon), ...group(mine.length || soon.length ? "No hurry" : "", calm)]);
+  }
+  return { show, name: "Files" };
+})();
+const Bdm = (() => {
+  const box = $("#bdm"), keep_ = x => { try { localStorage.setItem("bdm", JSON.stringify(x)); } catch { } }, TERMS = ["5-year variable", "5-year fixed", "3-year fixed", "4-year fixed", "2-year fixed", "1-year fixed"];
+  let at_ = { part: "Policies", lender: "", term: TERMS[0], ...(() => { try { return JSON.parse(localStorage.getItem("bdm")); } catch { return {}; } })() }, rates = null, tag = "", asked = 0, open = "", words = at_.words || "";
+  const wide = new Set(), full = () => Cards.lenders.filter(c => c.kind === "lender").sort((a, b) => a.name.localeCompare(b.name)), can = () => Array.isArray(list?.bdm), whose = c => Cards.lenders.find(x => x.id === c);
+  const dated = d => { const m = /^(\d\d)\/(\d{4})$/.exec(d || ""), i = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ""); return m ? `${MONTHS[m[1] - 1].slice(0, 3)} ${m[2]}` : i ? near(`${+i[3]} ${MONTHS[i[2] - 1].slice(0, 3)}${i[1] === (list?.today || "").slice(0, 4) ? "" : ` ${i[1]}`}`) : d || "no date"; };
+  const turn_ = (key, on = !wide.has(key)) => { on ? wide.add(key) : wide.delete(key); show(); }, chosen = (b, on) => { b.setAttribute("aria-pressed", on); if (on) b.prepend($("#tick-in").content.cloneNode(true)); return b; }, short = (t, n) => t.length > n + 10 ? `${t.slice(0, n).replace(/\s\S*$/, "")} \u2026` : t;
+  function rule(c, r, title) {
+    const key = `${c.id}|${title}|${r.x}`, long = r.x.length > 220, on = wide.has(key), gone = r.end && list?.today && r.end < list.today, x = long && !on ? button("x", short(r.x, 200), () => turn_(key)) : make("p", "x", r.x), sure = { likely: "Likely.", unknown: "Not confirmed." }[r.c];
+    return make("article", "rule", x, make("div", "foot", make("span", "", sure ? make("b", "", `${sure} `) : "", dated(r.d), gone ? ", over by now" : r.end ? `, until ${dated(r.end)}` : ""), can() ? button("into", "Put into a file", () => into({ kind: "rule", lender: c.name, term: "", rate: "", day: r.d || "", x: r.x.slice(0, 600) }, `${c.name}: ${short(r.x, 80)}`)) : ""));
+  }
+  function policies() {
+    if (!Cards.size) return [make("p", "none bubble is-other", "Your lender cards aren\u2019t on this phone yet. They come by themselves as soon as there is a connection.")];
+    const c = open && whose(open);
+    if (c) return [button("all-lenders", "\u2039 All lenders", () => history.state?.lender ? history.back() : (open = "", show())), make("h2", "lender-name", c.name), c.checked ? make("p", "checked", `Card checked ${dated(c.checked)}`) : "", make("div", "sections", ...c.sections.filter(s => s.rows.length).map(s => {
+      const key = `${c.id}#${s.t}`, on = wide.has(key), b = button("section-head", "", () => turn_(key)); b.append(make("b", "", s.t), make("span", "", String(s.rows.length))); b.setAttribute("aria-expanded", on); return make("section", "", b, on ? make("div", "rules", ...s.rows.map(r => rule(c, r, s.t))) : "");
+    }))];
+    const w = words.trim().toLowerCase(), hit = w ? Cards.lenders.filter(c => c.names.some(n => n.replace("~", "").toLowerCase().startsWith(w))) : [], found = w.length > 3 && !hit.length ? Cards.find(words, list?.today || "") : null, row = c => { const b = button("lender-row", "", () => { history.pushState({ lender: c.id }, ""); open = c.id; words = t.value = ""; show(); scrollTo(0, 0); }); b.append(make("b", "", c.name), make("span", "", c.kind === "lender" || c.kind === "insurer" ? "" : "Penalties")); return b; };
+    if (found) return [make("p", "look-head", make("b", "", found.n ? "First look in your cards." : "Nothing in your cards fits."), source.says ? (found.n ? " Tap Ask, and your PC checks it." : " Tap Ask, and your PC looks it up.") : ""), ...found.groups.map(g => { const c = Cards.lenders.find(x => x.name === g.lender) || { id: g.lender, name: g.lender }; return make("section", "rules by-lender", make("h3", "", g.lender), ...(g.lines.length ? g.lines.map(l => rule(c, { x: l.x, d: l.d, c: l.c }, l.t)) : [make("p", "x", "Nothing found on its card.")])); })];
+    const main = full(), more = Cards.lenders.filter(c => c.kind !== "lender").sort((a, b) => (b.kind === "insurer") - (a.kind === "insurer") || a.name.localeCompare(b.name)), on = wide.has("more lenders");
+    return [make("div", "lender-list", ...(hit.length ? hit : [...main, ...(on ? more : [])]).map(row), hit.length || !more.length ? "" : button("lender-row more-row", on ? "Show fewer" : `${more.length} more`, () => turn_("more lenders")))];
+  }
+  function old(r) { const t = list?.today || new Date().toISOString().slice(0, 10); return !!r.end && r.end < t || !!r.was || !(r.end >= t) && !!rates.prime?.d && (r.d || "") < rates.prime.d; }
+  function rateRow(r) {
+    const o = old(r), big = r.rate || r.p, side = [r.lender, r.ins, r.for, r.rate && r.p, r.was_rate && `was ${r.was_rate}`, r.end && !o ? `until ${dated(r.end)}` : "", `${dated(r.d)}${o ? ", old" : ""}`].filter(Boolean).join(", ");
+    return make("li", o ? "old" : "", make("b", "", r.term), make("strong", r.rate ? "" : "by-prime", big), make("span", "", near(side), r.ask ? ". " : "", r.ask ? make("em", "", `To confirm: ${r.ask}`) : ""), can() ? button("into", "Put into a file", () => into({ kind: "rate", lender: r.lender, term: r.term, rate: big, day: r.d || "", x: (r.x || "").slice(0, 600) }, `${r.term} ${big}, ${r.lender}, ${dated(r.d)}`)) : "");
+  }
+  function ratesPart() {
+    const names = full().map(c => c.name); if (names.length && !names.includes(at_.lender)) at_.lender = names[0]; const pills = (all, key) => make("div", "pills", ...all.map(x => chosen(button("", x, () => { at_[key] = x; keep_(at_); show(); }), at_[key] === x)));
+    const its = rates?.rows || [], good = its.filter(r => !old(r)), all = [...good, ...its.filter(old)], on = wide.has("more rates"), cut = on ? all : all.slice(0, 5), left = all.length - cut.length;
+    return [source.says && names.length ? make("section", "get", make("h2", "", "Get today\u2019s rate"), pills(names, "lender"), pills(TERMS, "term"), button("button is-said go", `Get today\u2019s ${at_.term}`, () => { if (moving()) return; hold(520); buzz(); Talk.send({ words: `Today\u2019s ${at_.term} at ${at_.lender}, please.` }); })) : "", make("h2", "step", "Rates we hold", /^\d{4}-\d\d-\d\d$/.test(rates?.scan || "") ? make("small", "", `Scanned ${DAYS[at(rates.scan).getUTCDay()]} ${dated(rates.scan)}`) : ""),
+      all.length ? make("ul", "held", ...cut.map(rateRow)) : make("p", "none bubble is-other", "None yet. What you get here stays, each rate with its day."), left || on && all.length > 5 ? button("held-more", on ? "Show fewer" : `${left} more${all.slice(cut.length).every(old) ? ", all old" : ""} \u203a`, () => turn_("more rates")) : ""];
+  }
+  function question(q) {
+    const p = make("p", "x", q.q), copy = button("button", "Copy", async () => { try { await navigator.clipboard.writeText(q.q); copy.textContent = "Copied"; } catch { getSelection().selectAllChildren(p); copy.textContent = "Marked, now copy"; } setTimeout(() => { copy.textContent = "Copy"; }, 2500); });
+    const mark = (name, value) => chosen(button("his-mark", name, () => { if (moving()) return; hold(300); buzz(); const m = q.mark === value ? "open" : value; q.mark = m === "open" ? "" : m; show(); source.send("bdm", { uid: uid(), id: q.id, mark: m, at: time() }).then(r => { reached(); if (r?.list) take(r.list); }).catch(ev => ev?.signIn ? signedOut(ev) : lost()); }), q.mark === value);
+    return make("article", "bdm-card", make("div", "head", make("b", "", q.lender || "A lender"), make("span", "", dated(q.d))), p, make("div", "buttons", copy, navigator.share ? button("button", "Share", () => navigator.share({ text: q.q }).catch(() => { })) : ""), make("div", "marks", mark("Asked", "asked"), mark("Answered", "answered")));
+  }
+  let use = null, back_ = null;
+  function into(what, line) {
+    back_ = document.activeElement; use = what; $("#into-what").textContent = near(line); const need = Deals.asks(), order = [...need.keys(), ...list.live.filter(n => !need.has(n))];
+    $("#into-files").replaceChildren(...order.map(n => { const b = button(`bubble ${need.has(n) ? "is-open" : "is-other"}`, "", () => { if (!use) return; const w = use; buzz(); shut(); Talk.send({ words: "", file: n, use: w, quiet: true }); fresh = { say: `On its way to ${n}\u2019s chat.`, way: true }; opened = false; bar(); }); b.append(make("b", "", n), make("small", "", near(Deals.kind(n)))); return b; }));
+    $("#into").hidden = $("#veil").hidden = false; root.classList.add("into-open"); history.pushState({ into: true, lender: open }, ""); $("#into-files button")?.focus({ preventScroll: true });
+  }
+  const hide = () => { use = null; $("#into").hidden = $("#veil").hidden = true; root.classList.remove("into-open"); if (back_?.isConnected) back_.focus({ preventScroll: true }); }, shut = () => { hide(); if (history.state?.into) history.back(); };
+  $("#veil").onclick = $("#into-not").onclick = shut; $("#into").onkeydown = ev => { if (ev.key === "Escape") shut(); };
+  addEventListener("popstate", ev => { if (use && !ev.state?.into) hide(); const l = ev.state?.lender || ""; if (l !== open) { open = l; if (tool === "bdm") show(); } });
+  const ask = make("form", "field"), t = make("textarea"), go = make("button", "button asks", "Ask"); t.rows = 1; t.maxLength = 2000; t.placeholder = "Ask or pick a lender"; t.setAttribute("aria-label", t.placeholder); t.enterKeyHint = "send"; ask.append(t, go); $("#bdm-ask").append(ask);
+  const typed = () => { words = at_.words = t.value; keep_(at_); t.style.height = ""; if (t.value) t.style.height = `${t.scrollHeight}px`; ask.classList.toggle("ready", !!t.value.trim() && !!source.says); show(); };
+  t.value = words; if (words) typed(); t.oninput = typed; t.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); ask.requestSubmit(); } }; ask.onsubmit = ev => { ev.preventDefault(); const w = t.value.trim(); if (!w || !source.says) return t.focus(); t.value = ""; typed(); t.blur(); Talk.send({ words: w }); };
+  function news() { if (!source.rates || out || Date.now() - asked < 6e5) return; asked = Date.now(); source.rates(tag).then(r => { if (r) { tag = r.tag; rates = r.rates; if (tool === "bdm") show(); } }).catch(() => { }); }
+  function show(first) {
+    if (first) { Talk.knows(true); news(); } if (tool !== "bdm") return; const qs = can() ? list.bdm : [], parts_ = ["Policies", "Rates", ...(qs.length ? ["Questions"] : [])]; if (!parts_.includes(at_.part)) at_.part = parts_[0];
+    const n = qs.filter(q => !q.mark).length; same($("#bdm-parts"), [parts_, at_.part, n], () => parts_.map(p => { const b = button("", p, () => { at_.part = p; keep_(at_); show(); }); if (p === "Questions" && n) b.append(" ", make("i", "", String(n))); b.setAttribute("aria-pressed", at_.part === p); return b; }));
+    $("#bdm-ask").hidden = at_.part !== "Policies" || !!open || !Cards.size;
+    const left = [...box.querySelectorAll(".pills")].map(p => p.scrollLeft); same(box, [at_, open, words, rates, qs, can(), [...wide], Cards.size, list?.live, !!source.says], () => (at_.part === "Rates" ? ratesPart() : at_.part === "Questions" ? qs.map(question) : policies()).filter(Boolean)); box.querySelectorAll(".pills").forEach((p, i) => { p.scrollLeft = left[i] || 0; });
+  }
+  return { show, name: "BDM", forget() { rates = null; tag = ""; asked = 0; open = words = at_.words = t.value = ""; wide.clear(); try { localStorage.removeItem("bdm"); } catch { } } };
+})();
+TOOLS.files = FilesTab; TOOLS.bdm = Bdm;
+</script>
+
+<script id="photos-script">
+"use strict";
+const Photos = (() => {
+  const SHORT = ["ID, front and back", "Pay stub", "Letter of employment", "T4", "NOA", "Bank statement", "Void cheque"], MOST = 20, LONG = 2200, SEEN = 1100;
+  const box = $("#photo"), snap = $("#photo-snap"), pick = $("#photo-pick"), can = () => Array.isArray(list?.photos) && !!source.photo;
+  let now_ = null, again_ = -1, busy_ = false;
+  const still = () => can() ? list.photos.filter((p, i, all) => p.state !== "again" || !all.slice(0, i).some(q => q.file === p.file && q.what === p.what && q.who === p.who)) : [];
+  const mine = n => still().filter(p => p.file === n), papersOf = p => [p.what || "A paper", p.who].filter(Boolean).join(", ");
+  function row(p, name) {
+    const when = p.at.split(" ")[0], text = p.a || (p.up != null && p.up < p.pages ? `${p.up} of ${plural(p.pages, "page is", "pages are")} up.` : "On its way to your PC."), e = make("div", `photo-row${p.state === "again" ? " again" : ""}`, make("b", "", name), make("small", "", near([p.pages && plural(p.pages, "page", "pages"), when === list.today ? clock(new Date(p.at.replace(" ", "T"))) : day(when)].filter(Boolean).join(", "))), make("span", "", text));
+    if (p.state === "again" && p.file) e.append(button("into", "Add it again", () => open(p.file, p.what, p.who))); return e;
+  }
+  function notes() {
+    const its = still().filter(p => p.state === "again" || !list.live.includes(p.file)); $("#photo-part").hidden = !its.length;
+    same($("#photo-notes"), its, () => its.map(p => row(p, p.file ? `${p.file}: ${papersOf(p)}` : "A photo")));
+  }
+  function part(n) {
+    if (!can()) return []; const its = mine(n), out = make("section", "photos");
+    if (its.length) out.append(make("h2", "", "Photos"), make("div", "file-list", ...its.map(p => row(p, papersOf(p)))));
+    out.append(button("button wide camera", "", () => open(n))); out.lastChild.append($("#camera-mark").content.cloneNode(true), "Add a photo"); return [out];
+  }
+  function open(n, what = "", who = "") { now_ = { file: n, what, who, pages: [] }; again_ = -1; root.classList.add("into-open"); box.hidden = $("#photo-veil").hidden = false; history.pushState({ photo: true }, ""); draw(!what); box.focus({ preventScroll: true }); }
+  function shut() { now_ = null; box.hidden = $("#photo-veil").hidden = true; root.classList.remove("into-open"); }
+  const leave = () => { shut(); if (history.state?.photo) history.back(); };
+  addEventListener("popstate", ev => { if (now_ && !ev.state?.photo) shut(); });
+  function draw(asks) {
+    const w = now_, papers = (sheet?.file === w.file && sheet.missing || []).map(m => [m.name, /^clients?$/i.test(m.who || "") || (m.who || "").length > 20 ? "" : m.who || ""]), set = (what, who = "") => { w.what = what; w.who = who; draw(); box.scrollTop = 0; };
+    if (asks) {
+      const names = new Set(papers.map(([a]) => a.toLowerCase())), t = make("input"), form = make("form", "photo-other", t, make("button", "button is-said", "Next")); t.maxLength = 60; t.placeholder = "Something else"; t.setAttribute("aria-label", "Something else: what is it?"); form.onsubmit = ev => { ev.preventDefault(); if (t.value.trim()) set(t.value.trim()); };
+      return box.replaceChildren(make("h2", "", "What is it?"), papers.length ? make("p", "", "Still missing") : "", make("div", "pills wraps", ...papers.map(([a, b]) => button("", [a, b].filter(Boolean).join(", "), () => set(a, b)))), make("p", "", papers.length ? "Or" : `For ${w.file}`), make("div", "pills wraps", ...SHORT.filter(x => !names.has(x.toLowerCase())).map(x => button("", x, () => set(x)))), form, button("photo-not", "Not now", leave));
+    }
+    const n = w.pages.length, id = /^ID\b/.test(w.what);
+    box.replaceChildren(make("h2", "", [w.what, w.who].filter(Boolean).join(", ")), make("p", "", id && n < 2 ? `For ${w.file}. Front and back are two pages of one paper.` : `For ${w.file}. Look at every page before it goes.`),
+      make("div", "pages", ...w.pages.map((p, i) => { p.seen.setAttribute("role", "img"); p.seen.setAttribute("aria-label", `Page ${i + 1}`); return make("figure", "", p.seen, make("figcaption", "", make("b", "", String(i + 1)), button("", "Turn", () => turn_(i)), button("", "Take again", () => { again_ = i; snap.click(); }), button("", "Take out", () => { if (busy_) return; w.pages.splice(i, 1); draw(); }))); })),
+      ...n < MOST ? [button(`photo-more${n ? "" : " is-said"}`, n ? "One more page" : "Take the photo", () => { again_ = -1; snap.click(); }), button("photo-more", "From your photos", () => { again_ = -1; pick.click(); })] : [make("p", "", "Twenty pages are the most.")], busy_ ? make("p", "", "One moment\u2026") : "", n ? button("button is-said go", `Put ${n > 1 ? `these ${n} pages` : "it"} into ${w.file}`, send) : "", button("photo-not", "Not now", leave));
+  }
+  async function shot(file, turns) {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }), flip = turns % 2, k = Math.min(1, LONG / Math.max(bitmap.width, bitmap.height)), w = Math.round(bitmap.width * k), h = Math.round(bitmap.height * k), c = make("canvas"), g = c.getContext("2d"); c.width = flip ? h : w; c.height = flip ? w : h;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.translate(c.width / 2, c.height / 2); g.rotate(turns * Math.PI / 2); g.drawImage(bitmap, -w / 2, -h / 2, w, h); bitmap.close(); const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("no picture")), "image/jpeg", .85));
+    const s = Math.min(1, SEEN / Math.max(c.width, c.height)), seen = make("canvas"); seen.width = Math.round(c.width * s); seen.height = Math.round(c.height * s); seen.getContext("2d").drawImage(c, 0, 0, seen.width, seen.height); c.width = c.height = 0; return { file, turn: turns, blob, seen };
+  }
+  async function turn_(i) { const w = now_, p = w?.pages[i]; if (!p || busy_) return; busy_ = true; try { w.pages[i] = await shot(p.file, (p.turn + 1) % 4); } catch { } busy_ = false; if (now_ === w) draw(); }
+  snap.onchange = pick.onchange = async ev => {
+    const w = now_, files = [...ev.target.files]; ev.target.value = ""; if (!w || !files.length) return; busy_ = true; draw(); let bad = 0;
+    for (const f of files) {
+      if (again_ < 0 && w.pages.length >= MOST) break;
+      try { const p = await shot(f, 0); if (now_ !== w) break; if (again_ >= 0) { w.pages[again_] = p; again_ = -1; } else w.pages.push(p); } catch { bad++; }
+    }
+    busy_ = false; if (now_ !== w) return; draw(); if (bad) box.append(make("p", "photo-bad", bad > 1 ? `${bad} of them are no pictures.` : "That one is no picture.")); $(".pages", box).lastChild?.scrollIntoView({ block: "nearest" });
+  };
+  async function send() {
+    const w = now_; if (!w?.pages.length || moving() || busy_) return; hold(520); buzz(); const id = uid(), pages = w.pages.map(p => p.blob); leave(); fresh = { say: `${[w.what, w.who].filter(Boolean).join(", ")}: on its way to your PC.`, way: true }; opened = false; bar();
+    try { turn++; const r = await source.photo({ uid: id, at: time(), file: w.file, what: w.what.slice(0, 60), who: w.who, words: "", pages }); reached(); turn++; if (r?.list) take(r.list); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); } show();
+  }
+  $("#photo-veil").onclick = leave; box.onkeydown = ev => { if (ev.key === "Escape") leave(); };
+  return { part, notes, get open() { return !!now_; }, busy: () => can() && list.photos.some(p => p.state === "waits"), left: () => source.shots || 0 };
+})();
+</script>
+
 <script id="start">
 "use strict";
 addEventListener("click", ev => { if (moving() && ev.detail && ev.target.closest(".cluster")) { ev.preventDefault(); ev.stopPropagation(); } }, true);
 $("#sign-in").onclick = async () => { const b = $("#sign-in"); b.textContent = "One moment\u2026"; $("#sign-say").textContent = "With your work email."; try { await source.signIn(); await look(); } catch (ev) { $("#sign-say").textContent = ev?.trouble || "That didn\u2019t work, please try again."; } b.textContent = "Sign in"; };
 $("#sign-out").onclick = async () => {
-  const b = $("#sign-out"), n = waiting().length; if (n && !b.sure) { b.sure = true; b.textContent = `${plural(n, "answer isn\u2019t", "answers aren\u2019t")} saved yet. Sign out all the same?`; return setTimeout(() => { b.sure = false; b.textContent = "Sign out"; }, 8000); }
-  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); Talk.forget(); Quick.forget(); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
+  const b = $("#sign-out"), n = waiting().length, m = Photos.left(); if ((n || m) && !b.sure) { b.sure = true; b.textContent = `${n ? `${plural(n, "answer isn\u2019t", "answers aren\u2019t")} saved yet` : `${plural(m, "photo isn\u2019t", "photos aren\u2019t")} up yet`}. Sign out all the same?`; return setTimeout(() => { b.sure = false; b.textContent = "Sign out"; }, 8000); }
+  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); Talk.forget(); Quick.forget(); Bdm.forget(); Cover.forget(); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
 };
-$("#can-wait").onclick = () => { later = !later; show(); };
-new IntersectionObserver(([e]) => page.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-48px 0px 0px" }).observe($("#headline"));
-addEventListener("scroll", () => { if (files.front === "go") bar(); }, { passive: true });
+$("#can-wait").onclick = () => { later = !later; show(); }; $("#said-door").onclick = () => Talk.read();
+new IntersectionObserver(([e]) => page.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-48px 0px 0px" }).observe($("#hello"));
 const refit = () => { for (const k in sizes) delete sizes[k]; for (const c of [files, company]) { for (const b of c.bodies.values()) { const h = b.el.hidden; b.el.hidden = false; measure(b); b.el.hidden = h; } c.arrange(true); } if (list && !list.problem) fitHeadline($("#headline")); };
 let was = innerWidth; addEventListener("resize", () => { if (innerWidth !== was) { was = innerWidth; refit(); requestAnimationFrame(() => requestAnimationFrame(refit)); } }); matchMedia("(min-width:1000px)").addEventListener("change", refit);
 for (const ev of ["pointerdown", "keydown", "scroll"]) addEventListener(ev, () => { used = true; }, { passive: true });
-addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - heard > 30000) { page.classList.add("asking"); stamp(); } look(); });
-addEventListener("online", look); let beat = 0; setInterval(() => { if (!document.hidden && !off && !Talk.recording && (Talk.busy || list?.go?.state === "sent" || ++beat % 3 === 0)) look(); }, 3000); setInterval(() => { if (document.hidden) return; off ? look() : again(); if (list?.go) show(); }, 4000);
+addEventListener("visibilitychange", () => { if (document.hidden) return; if (list) onward(); if (Date.now() - heard > 30000) { page.classList.add("asking"); stamp(); } look(); });
+addEventListener("online", look); let beat = 0; setInterval(() => { if (!document.hidden && !off && !Talk.recording && (Talk.busy || Photos.busy() || list?.go?.state === "sent" || ++beat % 3 === 0)) look(); }, 3000); setInterval(() => { if (document.hidden) return; off ? look() : again(); if (list?.go) show(); }, 4000);
 for (const [key, k] of Object.entries(kept)) { k.hold = false; if (k.go) k.unsure = k.tried = true; if (k.undone) { k.go = k.undone = false; kept[`undo|${k.uid}`] = { undo: true, id: "", uid: k.uid, words: k.words, files: k.files, ask: k.ask, tapped: time() }; if (!own(k.words)) delete kept[key]; } }
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(() => { }); navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && performance.now() < 4000) location.reload(); });
