@@ -57,6 +57,7 @@ globalThis.SOURCE = (() => {
     if (r.status === 429 || r.status === 423 || r.status >= 500) throw r.status;
     return r;
   }
+  const shut = () => !!now?.list?.closed;
   let now = null, mark = "", none = false;
   async function fetchNow() {
     const mine = life, r = await graph(":/now.json");
@@ -66,7 +67,7 @@ globalThis.SOURCE = (() => {
     if (it.cTag === mark && now) return;
     const from = it["@microsoft.graph.downloadUrl"], d = await fetch(from, { cache: "no-store" }); if (!d.ok) throw d.status; if (mine === life) write("near", new URL(from).origin);
     const got = await d.json(); if (mine !== life) throw out();
-    now = got; mark = it.cTag; none = false; settle();
+    now = got; mark = it.cTag; none = false; settle(); if (shut()) { globalThis.caches?.delete("cards"); for (const k in small) delete small[k]; has = asked_ = null; }
   }
   const me = () => { let p = read("phone"); if (!p) write("phone", p = { id: hex(crypto.getRandomValues(new Uint8Array(4))), n: 0 }); return p; };
   let taps = read("taps") || [];
@@ -74,16 +75,16 @@ globalThis.SOURCE = (() => {
   addEventListener("storage", ev => { if (ev.key === "taps") taps = read("taps") || []; if (ev.key === "says") says = read("says") || []; });
   function add(what, q) {
     const p = me(); p.n += 1; write("phone", p);
-    taps.push({ tap: { v: 1, knows: 20, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
+    taps.push({ tap: { v: 1, knows: 22, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
   }
-  const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, use: undefined, mark: undefined, what: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined });
+  const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined });
   const box = async name => globalThis.caches ? caches.open(name) : { m: new Map(), async put(k, r) { this.m.set(k, r); }, async match(k) { return this.m.get(k); }, async delete(k) { this.m.delete(k); } };
   let says = read("says") || [], saying = null; const small = {};
   const loose = new Map();
   const keepSays = () => write("says", says), nameOf = (at, id) => `${at}-${id}`.replace(/[^0-9A-Za-z-]/g, "");
   for (const s of says) delete s.no;
   const saysOut = () => saying ??= (async () => {
-    for (let s; (s = says.find(s => !s.no));) {
+    for (let s; !shut() && (s = says.find(s => !s.no));) {
       if (s.audio && !s.up) {
         const wav = loose.get(s.audio) || await (await (await box("talk")).match(s.audio))?.blob(); if (!wav) { s.no = "The recording is gone from this phone. Please say it once more."; keepSays(); continue; }
         const r = await graph(`:/in/${s.audio}:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "audio/wav" }, body: wav });
@@ -111,7 +112,7 @@ globalThis.SOURCE = (() => {
   let asked_ = null, sign = "";
   const newer = at => { if (at && at > sign) sign = at; }, nap = ms => new Promise(r => setTimeout(r, ms));
   async function askPc(tell) {
-    if ((now?.list.knows || 0) < 21 || asked_ && Date.now() - asked_.t < 6e4 || says.length || taps.some(t => !t.sent)) return;
+    if (shut() || (now?.list.knows || 0) < 21 || asked_ && Date.now() - asked_.t < 6e4 || says.length || taps.some(t => !t.sent)) return;
     const at = new Date().toISOString(), p = me().id, mine = life, a = asked_ = { t: Date.now() }, name = nameOf(at, p); tell?.();
     const got = async f => { const r = await graph(`:/${f}.json`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? d.json() : null; };
     const r = await graph(`:/ask/${name}.json:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ v: 1, at, phone: p }) }); if (!r.ok) throw r.status;
@@ -122,7 +123,7 @@ globalThis.SOURCE = (() => {
   let shots = read("shots") || [], showing = null; const keepShots = () => write("shots", shots), ofPage = (s, k) => `${nameOf(s.at, s.uid)}-p${k + 1}.jpg`;
   shots = shots.filter(s => !(s.gone && Date.now() - new Date(s.at) > 1728e5)); for (const s of shots) delete s.no;
   const shotsOut = () => showing ??= (async () => {
-    for (let s; (s = shots.find(s => !s.no));) {
+    for (let s; !shut() && (s = shots.find(s => !s.no));) {
       while (s.up < s.pages.length && !s.no) {
         const name = ofPage(s, s.up), b = loose.get(name) || await (await (await box("photos")).match(name))?.blob(); if (!b) { s.no = "The photo is gone from this phone. Please add this paper once more."; s.gone = true; break; }
         const r = await graph(`:/in/${name}:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: b });
@@ -143,7 +144,7 @@ globalThis.SOURCE = (() => {
   let going = null;
   const flush = () => going ??= (async () => {
     for (const t of [...taps]) {
-      if (t.sent) continue;
+      if (shut()) break; if (t.sent) continue;
       const body = JSON.stringify(t.tap), name = `${t.tap.at}-${t.tap.tap}`.replace(/[^0-9A-Za-z-]/g, "");
       t.tried = true; store();
       const r = await graph(`:/in/${name}.json:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "text/plain" }, body: `${hex(await sha(body))}\n${body}` });
@@ -183,6 +184,7 @@ globalThis.SOURCE = (() => {
         x.shelved = x.shelved.filter(s => s.file !== t.file); if (t.do === "unshelve") x.answers = x.answers.filter(e => e.ask || e.words !== "Done, clear it" || !e.files.includes(t.file));
         else if (x.live.includes(t.file)) { x.shelved.unshift({ file: t.file, d: x.today }); if (!x.answers.some(e => e.uid === t.tap)) x.answers.push({ id: `tap:${t.tap}`, uid: t.tap, files: [t.file], ask: "", words: "Done, clear it", saved: true }); }
       }
+      if (t.do === "set" && x.settings) x.settings = { ...x.settings, [t.what]: t.to };
       if (t.do === "bdm") for (const q of x.bdm || []) if (q.id === t.uid) q.mark = t.mark === "open" ? "" : t.mark;
     }
     if (x.go?.state === "sent" && has?.tap === x.go.tap) x.go = { state: "here", ...has };
@@ -195,7 +197,7 @@ globalThis.SOURCE = (() => {
   const seen = {};
   const asked = w => { const l = now?.list, one = q => q.id === w.id || q.ask === w.ask && (w.files || []).some(n => q.files.includes(n)); const q = l && !l.problem && [...l.questions, ...l.company].find(one); return q && { ...structuredClone(q), files: w.files || [] }; };
   const lying = name => async tag => {
-    await ready; const mine = life, kept = await box("cards"), hit = !tag && await kept.match(`${name}.json`); if (hit) return { tag: hit.headers.get("ETag") || "x", [name]: await hit.json() };
+    await ready; if (shut()) return null; const mine = life, kept = await box("cards"), hit = !tag && await kept.match(`${name}.json`); if (hit) return { tag: hit.headers.get("ETag") || "x", [name]: await hit.json() };
     const r = await graph(`:/${name}.json`); if (r.status === 404) return null; if (!r.ok) throw r.status;
     const it = await r.json(); if (it.cTag === tag) return null;
     const d = await fetch(it["@microsoft.graph.downloadUrl"], { cache: "no-store" }); if (!d.ok) throw d.status;
@@ -215,10 +217,11 @@ globalThis.SOURCE = (() => {
     signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { return said_(); }, cards: lying("cards"), rates: lying("rates"), day: lying("day"),
     signOut() { life += 1; write("phone", { ...me(), out: 1 }); for (const n of ["ms", "taps", "pkce", "refused", "says", "near", "shots"]) write(n, null); shots = []; for (const n of ["cards", "talk", "photos"]) globalThis.caches?.delete(n); for (const k in small) delete small[k]; taps = []; says = []; asked_ = null; sign = ""; now = has = null; mark = ""; none = false; trouble = ""; },
     async list(tag) {
-      await ready; if (says.some(s => !s.no) && !saying) saysOut().then(flush).catch(() => { });
+      await ready; await fetchNow();
+      if (says.some(s => !s.no) && !saying) saysOut().then(flush).catch(() => { });
       if (shots.some(s => !s.no) && !showing) shotsOut().then(flush).catch(() => { });
       if (taps.some(t => !t.sent)) await flush().catch(e => { if (e?.signIn) throw e; });
-      await fetchNow(); await goGot(); await sayGot(); const is = `${none ? "none" : mark}|${taps.map(t => `${t.tap.tap}${t.sent ? "" : "-"}`).join()}|${has?.tap || ""}|${said_().map(s => s.id + s.state + (s.q ? 1 : 0) + (s.no || "")).join()}|${now?.list.photos ? photos_().map(p => p.id + p.state + (p.up ?? "")).join() : ""}`;
+      if (!shut()) { await goGot(); await sayGot(); } const is = `${none ? "none" : mark}|${taps.map(t => `${t.tap.tap}${t.sent ? "" : "-"}`).join()}|${has?.tap || ""}|${said_().map(s => s.id + s.state + (s.q ? 1 : 0) + (s.no || "")).join()}|${now?.list.photos ? photos_().map(p => p.id + p.state + (p.up ?? "")).join() : ""}`;
       return is === tag ? null : { tag: is, list: laid() };
     },
     async file(n) { await ready; if (!now) await fetchNow(); return now?.files?.[n] || null; },
@@ -247,6 +250,7 @@ globalThis.SOURCE = (() => {
       }
       if (call === "bdm") add({ do: "bdm", tap: uid, uid: w.id, mark: w.mark, at: w.at });
       if (call === "shelve" || call === "unshelve") add({ do: call, tap: uid, file: w.file, at: w.at, ...(w.saw ? { saw: w.saw } : {}) });
+      if (call === "set") add({ do: "set", tap: uid, what: w.what, to: w.to, at: w.at });
       if (call === "clear") { for (const s of says) if (s.audio) (await box("talk")).delete(s.audio); says = []; keepSays(); add({ do: "clear", tap: uid, at: w.at }); }
       if (call === "go") { const last = taps.filter(t => t.tap.do !== "hello").at(-1); if (last?.tap.do !== "go" || last.tap.tap === has?.tap) add({ do: "go", tap: uid, at: w.at }); }
       try { await flush(); } catch (e) { if (e?.no) return { ok: false, retry: false, say: e.no, list: laid() }; throw e; }

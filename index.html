@@ -2,7 +2,7 @@
 <html lang="en-CA" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-WjCTDVcqQQqclb1Ymv2Qj7kUAQpdL34qYHNm4JzzPmg=' 'sha256-+m4sb18mGytS/1V/N7Z38sJku+ucTsXpI8zt2OiOIUA=' 'sha256-yVXErbu4cbT+de3dGtVXPQWzwBA2+tpC3rxOLdBnvZ0=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-G6u0G0ksvxM01eKEqw1pp2TqDI9MFQsSYpMTbRjyWsA=' 'sha256-u9M6EOVYUmmNgMp6EIEQZkzW9ioRSQvMR1Km6NvxSbo=' 'sha256-q4HIE6hU8Pe//vAOy/bN+5h9e/6fkIUAJ1S+c9FkCSM=' 'sha256-El+5IBbOWu8Gn+6beHo7bIU1/HL4D1gAxRSJrnOM4yU='; style-src 'sha256-JLggtBHAGdr97Kt2K2G1YSz34b+s2Y/JV9Vd1GcxXpU=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-8DxZtejqZDczsNjYXK2CfeLY8iMcq7v9Fap/+YtkMNI='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QWpP2gamLSSDjyhFIetihNT2+FLKqox3l4s+r9XS8wI=' 'sha256-GpSJFT4z6N8AwUooGC3qBj+28QbjOwAn6yQS+9n0fnU=' 'sha256-TCh/9ABBqm5RJykynRJD9sm7/j1NFxZZLzyIBsgojNE=' 'sha256-WjCTDVcqQQqclb1Ymv2Qj7kUAQpdL34qYHNm4JzzPmg=' 'sha256-JvpLu0PSdhvW7LfjtS2E86wN4DrhqWAUce/QGY5CBLk=' 'sha256-/HsS9hzeQ+8MQrANMht/K1AP+DxZ1XXVS0ftICpPMkw=' 'sha256-Oq4tPp28Y4hQsV5jI7xsvjqPDqr0ZX0dY+w4+G7TztM=' 'sha256-rdchJCUTWHJ1RdwvOGbC3wA2KgTfQoKnbOERyDMi+vk=' 'sha256-McPx1iz8OGvQ0qiBkrhcyVv4jyYllEBz0RFZ2fyTGqI=' 'sha256-q4HIE6hU8Pe//vAOy/bN+5h9e/6fkIUAJ1S+c9FkCSM=' 'sha256-XT8ZPaVGiDiUZlh6nWjhxefGkJj/cGRnD63TsnSm57k='; style-src 'sha256-Uua7pQFF1wxq/cSIH28bfyyjlMOgXrndCGwgL/l0GuM=' 'sha256-1FGnRUOMTXtzLIj6Ra/NO3qXYoRu3lOgJ7ZPWl71o/w=' 'sha256-N8oWZGBuVsXIEpkDo6gdwciYnxGUZyjhIEKuUi+uY0Q=' 'sha256-Rf2dmIMtiTyEtru5t3TKpeiIVokCfiWps7e7UIGnJ5Y=' 'sha256-yvmm/Cf5+sj8BS0zlntOHwFR10ljregTnyam7zGi1CA=' 'sha256-bTKWQOK9AvaIqJBf0bb6wY8kQOJreFu2NfFVooJRd4Q='; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://meieraltonmortgagescom-my.sharepoint.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script src="onedrive.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="format-detection" content="telephone=no">
@@ -122,7 +122,7 @@
   --breath:5s;                  
 }
 :root[data-theme=light]{color-scheme:only light}
-:root[data-theme=dark]{color-scheme:dark;--ring:2px}
+:root[data-theme=dark]{color-scheme:only dark;--ring:2px}:root[data-theme=auto]{color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ring:2px}}
 @media (min-width:1000px){:root{
   --t-headline:600 88px/92px;
@@ -924,13 +924,29 @@ button.quiet-head{padding-top:4px;padding-bottom:4px}
 .ones .his-way textarea{flex:1 0 100%;min-height:52px;border-radius:26px;padding:14px 20px;font:var(--t-field) var(--text);background:var(--page);box-shadow:inset 0 0 0 1px var(--field-line);resize:none;outline:0;overflow:hidden}.ones .his-way textarea:focus{box-shadow:inset 0 0 0 2px var(--ink)}
 #ticks-all{padding:0 var(--in);margin:4px 0 -6px}#ticks-all::after{content:none}
 .ones .off .words b{color:var(--ink)}
+.shut :is(.top,.banner,.rings,.tabs,.fade,.notice,.black,.sheet,.ear),.shut main>:not(#shut){display:none!important}.shut main{padding-top:calc(24vh + env(safe-area-inset-top,0px))}
+#shut{--r:32px;padding:30px var(--in) 32px;text-align:center}#shut[hidden]{display:none}#shut h1{font:600 24px/32px var(--big);letter-spacing:-.01em}#shut p{margin-top:6px;font:400 17px/25px var(--text);color:var(--quiet)}
+.gear{display:none;position:absolute;right:calc(var(--in) - 12px);top:calc(env(safe-area-inset-top,0px) + (var(--top-bar) - 48px)/2);width:48px;height:48px;place-content:center;color:rgb(255 255 255/.82)}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor}.gear:active{scale:.9}.sheet-open .gear{visibility:hidden}
+body.has-tabs:not(.on-file):not(.on-tool) .gear,.on-tab .gear{display:grid}.has-tabs:not(.on-file):not(.on-tool) .top .left{right:calc(var(--in) + 38px)}
+[data-tool=settings] #settings{display:block;margin:0}
+.set-list{border-radius:30px;background:var(--other);padding:4px 0}.set-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:10px var(--in);text-align:left;color:var(--ink)}:is(.set-list,#set-rows)>*+*::before{content:"";position:absolute;left:var(--in);right:var(--in);top:0;height:1px;background:light-dark(rgb(34 37 42/.08),rgb(255 255 255/.10))}
+.set-row b{display:block;font:500 18px/26px var(--text)}.set-row small{display:block;font:var(--t-small) var(--text);color:var(--quiet);text-wrap:pretty}.set-row>span{min-width:0}.set-row .drop-down{flex:none;min-height:44px;font:500 17px/24px var(--text);letter-spacing:0;color:var(--late-word)}
+.set-row .state_{flex:none;display:flex;align-items:center;gap:9px;font:500 17px/24px var(--text)}.set-row .state_::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--quiet)}.set-row .state_.there::before{background:light-dark(#2E8B50,#5FBF7F)}.set-row .state_.looking::before{animation:beat 1.2s ease-in-out infinite}
+.set-more{position:relative;padding:0 var(--in) 16px;margin-top:-4px;color:var(--ink);font:var(--t-read) var(--text)}.set-more::before{display:none!important}.set-more span{display:block}.set-more small{display:block;color:var(--quiet);font:var(--t-small) var(--text);margin-top:2px}
+.toggle{flex:none;width:56px;height:34px;border-radius:17px;background:light-dark(#C9C5BC,#4A4F56);position:relative;transition:background var(--fade)}.toggle::after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.25);transition:translate var(--settle) var(--spring)}[aria-checked=true]>.toggle{background:light-dark(#900028,#B3123F)}[aria-checked=true]>.toggle::after{translate:22px 0}
+.set-foot{padding:18px var(--in) 0;color:var(--quiet);font:var(--t-small) var(--text);text-wrap:pretty}#settings #sign-out{position:relative;display:flex;width:100%;min-height:64px;padding:10px var(--in);text-align:left;font:500 18px/26px var(--text);color:var(--ink);align-items:center;margin:0}#settings #sign-out[hidden]{display:none}#settings #who:not(:empty){display:block!important;margin:0;padding:0 var(--in) 16px;margin-top:-10px;color:var(--quiet);font:var(--t-small) var(--text)}.on-tool #settings #sign-out:not([hidden]){display:flex}#settings #who::before{display:none}#who span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.has-tabs.has-dock.ear-open footer.more{padding-bottom:calc(206px + env(safe-area-inset-bottom,0px))}      
 </style>
+<script>
+try { const l = localStorage.getItem("look"); if (l === "dark" || l === "auto") { document.documentElement.dataset.theme = l; document.querySelector("meta[name=color-scheme]").content = l === "auto" ? "light dark" : "only dark"; } } catch { }
+</script>
 </head>
 <body>
 <header class="top">
   <button class="home" id="home" type="button"><i aria-hidden="true">‹</i><span>Back</span></button>
   <span class="when" id="when"></span>
   <span class="left" id="left" aria-hidden="true"></span>
+  <button class="gear" id="gear" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2.6" stroke-dasharray="3.4 3.668" stroke-dashoffset="1.7"/><circle cx="12" cy="12" r="7" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" stroke-width="1.8"/></svg></button>
 </header>
 <div class="banner"><h1 id="hello">Where we stand</h1><p id="about"></p><p class="home-only" id="headline" role="heading" aria-level="2" aria-live="polite">One moment.</p><p class="home-only"><button id="day-open" type="button" aria-label="Today and tomorrow" hidden></button><span id="day"></span></p><p class="home-only" id="lead"></p></div>
 <nav class="rings" id="rings" aria-label="Your files, how far each one is" hidden></nav>
@@ -940,6 +956,7 @@ button.quiet-head{padding-top:4px;padding-bottom:4px}
 <p class="notice bubble is-other" id="notice" role="alert" hidden></p>
 
 <main>
+  <section class="bubble is-other" id="shut" role="status" hidden><h1>The app is closed.</h1><p>The CEO chat opens it again.</p></section>
   <section class="bubble front is-open" id="out" hidden>
     <h1 class="go-line">Where we stand</h1>
     <div class="buttons"><button class="button sign-in" id="sign-in" type="button">Sign in</button></div>
@@ -1005,12 +1022,14 @@ button.quiet-head{padding-top:4px;padding-bottom:4px}
       <div class="switch" data-of="every"><button type="button" data-v="month">Monthly</button><button type="button" data-v="weeks">Every two weeks</button></div>
     </form></section>
 
+  <section class="tool" id="settings"><div class="set-list"><div id="set-rows"></div><button id="sign-out" type="button" hidden>Sign out</button><p id="who"></p></div><p class="set-foot" id="set-foot"></p></section>
+
   <section class="tool" id="quick"><div class="tool-head"><h1 class="headline">Quick ones</h1></div><p class="lead">Our pick stands under each. Take a tick off to say No, or to use your own words.</p>
     <button class="quiet-way" id="ticks-all" type="button"></button>
     <ul class="ones bubble is-other" id="ones"></ul><template id="tick-mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8.6 14.5l3.7 3.7 7.3-8"/></svg></template>
     <button class="button is-said go-all" id="go-all" type="button"></button><p class="more" id="go-all-say"></p></section>
 </main>
-<footer class="more"><p id="brand"></p><p id="who"></p><button id="sign-out" type="button" hidden>Sign out</button></footer>
+<footer class="more"><p id="brand"></p></footer>
 
 <aside class="black bubble is-said" id="black" aria-label="Your answers" hidden>
   <div class="now" id="now"></div>
@@ -1431,7 +1450,7 @@ function answer(c, f, words, byKey, said) {
 }
 async function push(key, b) {
   const k = kept[key], c = k?.files?.length && k.ask ? files : company;
-  if (!k || !(k.go || k.undo) || k.hold || !list || busy.has(key)) return;
+  if (!k || !(k.go || k.undo) || k.hold || !list || shut_ || busy.has(key)) return;
   busy.add(key); turn++;
   if (b && !b.el.hidden) { fresh = { uid: k.uid }; opened = false; if (!view) fly(b); show(); if (c.next) setTimeout(() => c.focus(!!view), 60); c.next = false; }
   try {
@@ -1495,7 +1514,12 @@ function refused(k, say) {
   if (t.value.trim() && t.value.trim() !== words) return keep(`off|${uid()}`, { off: true, files: k.files || [], ask: "", words, say: say || "Taken back." });
   keep(t.key, { words, say }); t.value = words; $("#tell").hidden = false; t.show(); if (!view) $("#tell").scrollIntoView({ block: "center", behavior: "instant" }); t.focus({ preventScroll: true });
 }
+let shut_ = false;
+async function anew() {
+  await Promise.race([Talk.rest(), new Promise(r => setTimeout(r, 900))]).catch(() => { }); history.replaceState(null, "", location.pathname); location.reload();
+}
 function take(x) {
+  if (x.closed ? !!list && !list.problem : shut_) return anew(); shut_ = !!x.closed; if (shut_) Cover.forget();
   asSent = x; list = sieve(x);
   if (!x.problem) {
     const here = [...x.questions, ...x.company], same = (k, q) => k.files?.length ? k.files.every(n => q.files.includes(n)) : !q.files.length;
@@ -1776,7 +1800,7 @@ function show() {
   const x = list, ok = !!x && !x.problem, items = ok ? asking().filter(f => !given(f.key)) : [], need = items.filter(f => !f.stray), n = need.reduce((s, f) => s + f.files.length, 0), late = need.filter(f => f.late).reduce((s, f) => s + f.files.length, 0); stamp();
   for (const id of ["#files", "#quick-door", "#company-part", "#others-part", "#money-part", "#photo-part"]) $(id).hidden = !ok; $("#tell").hidden = !ok || !!source.says && !ask.value.trim();
   page.classList.toggle("on-file", !!view && ok); page.classList.toggle("on-tool", !!tool); page.dataset.tool = tool; page.classList.toggle("none-left", !n); page.classList.toggle("no-list", !ok);
-  $("#out").hidden = !out; page.classList.toggle("signed-out", out); $("#sign-out").hidden = !ok || !source.signOut; $("#who").textContent = ok && source.who ? `Signed in as ${source.who}` : ""; $("#work-part").hidden = !ok || !x.work?.length;
+  $("#out").hidden = !out; page.classList.toggle("signed-out", out); $("#sign-out").hidden = out || !source.signOut; $("#shut").hidden = !shut_ || out; if (shut_ && !$("footer").contains($("#sign-out"))) $("footer").append($("#sign-out")); page.classList.toggle("shut", shut_ && !out); Settings.who(); $("#work-part").hidden = !ok || !x.work?.length;
   if (!ok) {
     if (!x && !off && !out && !heard) return; $("#headline").hidden = $("#lead").hidden = out; const new_ = x ? x.stamp === "none" : !off; $("#headline").textContent = new_ ? "You\u2019re in." : x ? "Not just now." : "No connection.";
     $("#lead").textContent = x ? x.problem.replace(/^You.re in\. /, "") : off ? "Nothing to show until you\u2019re connected. Your answers are kept." : "Your PC sends the list as soon as it is on."; $("#circle").hidden = true; if (!out) fitHeadline($("#headline")); bar(); if (out) black.hidden = true; document.title = "Where we stand"; page.classList.add("ready"); if (tool) TOOLS[tool].show(); Deals.rings(); Cover.show(); Tabs.show(); return Talk.show();
@@ -2040,7 +2064,7 @@ const Talk = (() => {
     if (p.state === "looking") return short_ ? "Looking for your PC" : "Looking for your PC."; if (p.state === "there") return short_ ? "Your PC is listening" : p.wait ? `Your PC is on. ${p.wait}` : p.mic === false ? "Your PC is on, but can\u2019t write down what you say. Type it." : "Your PC is listening.";
     return short_ ? "Your PC doesn\u2019t answer" : `Your PC doesn\u2019t answer.${p.seen ? ` Last heard from ${seenAt(p.seen)}.` : ""} What you say waits for it.`;
   }
-  const askPc = () => { if (can() && !out && list) source.ask?.(() => { const is = pc(); if (is !== pcs) { pcs = is; draw(); } }); };
+  const askPc = () => { if (can() && !out && list) source.ask?.(() => { const is = pc(); if (is !== pcs) { pcs = is; draw(); if (tool === "settings") Settings.show(); } }); };
   function examples() {
     if (view) return ["Where does it stand?", "The lawyer called, they need the payout.", "Remind me on Monday."]; const c = Cards.lenders.find(c => c.kind === "lender")?.name;
     return tool === "bdm" && c ? [`Does ${c} take a gift?`, `Today\u2019s 5-year fixed at ${c}.`, `Which appraiser can I use for ${c}?`] : ["What\u2019s next today?", "Which lender takes a gift on a rental?", "We got another file ready to go."];
@@ -2056,7 +2080,7 @@ const Talk = (() => {
     return [
       card ? make("p", "help-say", "Say your answer in your own words. It counts when you tap \u201cThat\u2019s my answer\u201d.") : make("div", "help-say", make("b", "", "You can say"), ...examples().map(x => make("span", "", quote(x)))),
       line ? make("p", `help-pc ${off ? "" : p.state}`, line) : "",
-      steps && !off ? make("div", "help-steps", make("span", "", "1. Open Claude on your PC."), make("span", "", "2. In the CEO chat, type go."), make("small", "", "It listens while your PC is on.")) : "",
+      steps && !off ? make("div", "help-steps", make("span", "", "1. Open Claude on your PC."), make("span", "", "2. In the CEO chat, type go."), make("small", "", "It also starts what you answered. It listens while your PC is on.")) : "",
       l ? button("help-left", near(l.say), l.go) : "",
     ].filter(Boolean);
   }
@@ -2065,7 +2089,7 @@ const Talk = (() => {
   function tick() {
     if (rec !== "on") return; const now = performance.now(), l = Ear.level(); button_.style.setProperty("--level", l.toFixed(2)); $("#secs").textContent = mmss((now - began) / 1000);
     if (now - clock_ > 70) { clock_ = now; for (let i = 0; i < bars.length - 1; i++) bars[i].style.transform = bars[i + 1].style.transform; bars.at(-1).style.transform = `scaleY(${Math.max(.1, l).toFixed(2)})`; }
-    const m = now - began > 2200 && !Ear.heard; if (m !== mute) { mute = m; draw(); if (m && !less.matches) $("#help").animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
+    const m = Settings.help && now - began > 2200 && !Ear.heard; if (m !== mute) { mute = m; draw(); if (m && !less.matches) $("#help").animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
     requestAnimationFrame(tick);
   }
   function flash() { ear.hidden = false; setTimeout(() => { note = ""; draw(); }, 4200); }
@@ -2143,7 +2167,7 @@ const Talk = (() => {
   }
   const made = new Map();
   function draw() {
-    const on = can() && !out && page.classList.contains("ready"), its = on ? all() : [], fresh_ = its.filter(s => (back(s) || astray(s)) && !(seen || []).includes(s.id)), busy_ = its.some(runs), black_ = !!rec || !!note && !open;
+    const on = can() && !out && !shut_ && page.classList.contains("ready"), its = on ? all() : [], fresh_ = its.filter(s => (back(s) || astray(s)) && !(seen || []).includes(s.id)), busy_ = its.some(runs), black_ = !!rec || !!note && !open;
     if (!on && rec === "on") return stopped("left"); if (!on && rec === "asks") return away();
     if (seen === null && on && list) { seen = its.filter(back).map(s => s.id); write("seen", seen); }
     $("#dock").hidden = !on; page.classList.toggle("has-dock", on); $("#dock").classList.toggle("busy", open || black_); page.classList.toggle("talking", open || black_); page.classList.toggle("ear-open", black_);
@@ -2177,7 +2201,7 @@ const Talk = (() => {
   addEventListener("hashchange", () => { if (open && !history.state?.sheet) { open = false; root.classList.remove("sheet-open"); } draw(); });
   addEventListener("visibilitychange", () => { if (!document.hidden) askPc(); });
   setTimeout(() => { grown(); found(); }, 0);
-  return { show: draw, knows, send, hear, file: () => { if (!rec) next_ = "file"; tap(); }, get astray() { return lost_; }, changed, first: s => { const c = cut(s); return [c.first, c.own].filter(Boolean).join(" "); }, part, mark, again, discard, instead, kind: f => kindOf(on_(f)), get waits() { return can() && all().some(s => kindOf(s) === "way" && !!s.about); }, read: () => show_(true), get news() { return news; }, get open() { return open; }, get recording() { return !!rec && rec !== "held"; }, get busy() { return can() && all().some(s => runs(s) && age(s) < 9e5); }, about: n => can() ? all().filter(s => !onCard(s)).filter(s => s.file === n || new RegExp(`(?<!\\d)${n}(?!\\d)`).test(s.q || "")) : [], stateOf, when, text,
+  return { show: draw, knows, send, hear, ask: askPc, get pc() { const p = !off && can() && source.pc; return p ? { state: p.state, heard: p.seen ? `Last heard from ${seenAt(p.seen)}.` : "", more: p.wait || (p.mic === false ? "It can\u2019t write down what you say. Type it." : "") } : null; }, file: () => { if (!rec) next_ = "file"; tap(); }, rest: async () => { if (rec === "on") await stopped("left"); else if (rec === "asks") Ear.drop(); }, get astray() { return lost_; }, changed, first: s => { const c = cut(s); return [c.first, c.own].filter(Boolean).join(" "); }, part, mark, again, discard, instead, kind: f => kindOf(on_(f)), get waits() { return can() && all().some(s => kindOf(s) === "way" && !!s.about); }, read: () => show_(true), get news() { return news; }, get open() { return open; }, get recording() { return !!rec && rec !== "held"; }, get busy() { return can() && all().some(s => runs(s) && age(s) < 9e5); }, about: n => can() ? all().filter(s => !onCard(s)).filter(s => s.file === n || new RegExp(`(?<!\\d)${n}(?!\\d)`).test(s.q || "")) : [], stateOf, when, text,
     forget() { mine = []; seen = null; note = ""; cards = null; asked = 0; typed.value = ""; wide.clear(); made.clear(); spoke = {}; card = null; for (const n of ["seen", "saying", "told", "held", "long", "pay", "spoke", "met"]) write(n, null); long = {}; globalThis.caches?.delete("talk"); if (rec) { Ear.drop(); rec = ""; held = null; } } };
 })();
 </script>
@@ -2322,7 +2346,7 @@ const Quick = (() => {
     bags.push({ uid: id, at: time(), items: its.map((q, k) => ({ uid: `${id}-q${k + 1}`, id: q.id, mark: q.quick.id, ask: q.ask })) }); store(); fresh = { uid: id }; opened = false; $("#home").click(); show(); push_();
   }
   async function push_() {
-    const b = bags[0]; if (!b || going || !list || out) return; going = true; turn++; const call = b.back ? "unquick" : "quick"; let next = false;
+    const b = bags[0]; if (!b || going || !list || shut_ || out) return; going = true; turn++; const call = b.back ? "unquick" : "quick"; let next = false;
     try {
       const r = await source.send(call, { uid: b.uid, at: b.at, words: PICKED, items: b.items }); reached(); turn++; going = false; const x = r.list;
       if (!r.ok && r.retry && !b.undone) { b.tried = true; b.say = r.say; }
@@ -2399,12 +2423,12 @@ const Cover = (() => {
     const gap = (plan.missing || []).map(x => `${up(x)} wasn\u2019t read.`).join(" "), as = old ? ` (as of ${made.slice(0, 10) === now.slice(0, 10) ? "" : `${DAYS[at(made.slice(0, 10)).getUTCDay()]} `}${spoken(made.slice(11, 16))})` : "";
     return [!i ? `Nothing more today${as}.` : i.from > t ? `Next: ${spoken(i.from)}, ${i.t}${as}.` : `Now: ${i.t}${i.to ? `, until ${spoken(i.to)}` : ""}${as}.`, gap].filter(Boolean).join(" ");
   }
-  function ask() { if (!source.day || out || Date.now() - asked < 3e5) return; asked = Date.now(); source.day(tag).then(r => { if (r) { tag = r.tag; plan = r.day; show(); } }).catch(() => { }); }
+  function ask() { if (!source.day || out || shut_ || Date.now() - asked < 3e5) return; asked = Date.now(); source.day(tag).then(r => { if (r) { tag = r.tag; plan = r.day; show(); } }).catch(() => { }); }
   const none = () => off ? "No connection." : "Your PC sends the list as soon as it is on.";
-  const TEXT = { files: () => ["Files", !list || list.problem ? none() : (n => `${plural(list.live.length, "is", "are")} live. ${n ? `${plural(n, "needs", "need")} you.` : "None needs you."}`)(Deals.asks().size)], timeline: () => ["Timeline", !list || list.problem ? none() : Timeline.any ? "" : "Nothing on it yet."], bdm: () => ["BDM", ""], quick: () => ["Quick ones", "Our pick stands under each. Take a tick off to say No, or to use your own words."], payment: () => ["Payment", ""] };
+  const TEXT = { files: () => ["Files", !list || list.problem ? none() : (n => `${plural(list.live.length, "is", "are")} live. ${n ? `${plural(n, "needs", "need")} you.` : "None needs you."}`)(Deals.asks().size)], timeline: () => ["Timeline", !list || list.problem ? none() : Timeline.any ? "" : "Nothing on it yet."], bdm: () => ["BDM", ""], settings: () => ["Settings", ""], quick: () => ["Quick ones", "Our pick stands under each. Take a tick off to say No, or to use your own words."], payment: () => ["Payment", ""] };
   function show() {
-    const [a, b] = out ? ["Where we stand", ""] : tool ? TEXT[tool]() : view ? [view, Deals.whole(view)] : [`${hello()}${name() ? `, ${name()}` : ""}.`, ""], put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
-    put($("#hello"), a); put($("#about"), near(b)); const day_ = out ? "" : near(next()); put($("#day"), day_ && Days.any ? day_.replace(/\.$/, "") : day_); $("#day").classList.toggle("opens", !!day_ && Days.any); $("#day-open").hidden = !day_ || !Days.any; ask();
+    const [a, b] = out || shut_ ? ["Where we stand", ""] : tool ? TEXT[tool]() : view ? [view, Deals.whole(view)] : [`${hello()}${name() ? `, ${name()}` : ""}.`, ""], put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+    put($("#hello"), a); put($("#about"), near(b)); const day_ = out || shut_ ? "" : near(next()); put($("#day"), day_ && Days.any ? day_.replace(/\.$/, "") : day_); $("#day").classList.toggle("opens", !!day_ && Days.any); $("#day-open").hidden = !day_ || !Days.any; ask();
   }
   return { show, spoken, local, get plan() { return plan?.v === 1 && Date.parse(plan.until) > Date.now() ? plan : null; }, forget() { plan = null; tag = ""; asked = 0; Days.shut(); } };
 })();
@@ -2572,6 +2596,27 @@ const Bdm = (() => {
   }
   return { show, name: "BDM", forget() { clearTimeout(going?.t); going = null; rates = null; tag = ""; asked = 0; part = "Policies"; kind = other = open = up_ = words = to = t.value = ""; ask.classList.remove("typed"); wide.clear(); copied.clear(); try { localStorage.removeItem("bdm"); } catch { } } };
 })();
+const Settings = (() => {
+  const VERSION = "3.6", NEW = "New: these settings, and the app stays red and white.", LOOKS = { light: "Red and white", dark: "Dark", auto: "Same as my phone" }, box = $("#set-rows"), on = n => { try { return localStorage.getItem(n) !== "off"; } catch { return true; } };
+  const look = () => root.dataset.theme || "light"; function wear(l) { try { l === "light" ? localStorage.removeItem("look") : localStorage.setItem("look", l); } catch { } root.dataset.theme = l; $("meta[name=color-scheme]").content = l === "auto" ? "light dark" : `only ${l}`; buzz(); show(); }
+  const row = (head, small, right, cls = "div") => { const e = cls === "div" ? make("div", "set-row") : button("set-row", ""); e.append(make("span", "", make("b", "", head), small ? make("small", "", near(small)) : ""), right || ""); return e; };
+  function flip(head, small, is, does) { const b = row(head, small, make("i", "toggle"), "button"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", is); b.onclick = () => { if (moving()) return; hold(200); buzz(); b.setAttribute("aria-checked", !is); setTimeout(() => does(!is), less.matches ? 0 : 220); }; return b; }
+  function pick() { const s = make("select"), out = make("label", "drop-down is", make("span", "", LOOKS[look()]), $("#down-mark").content.cloneNode(true), s); s.setAttribute("aria-label", "Look"); for (const [v, t] of Object.entries(LOOKS)) s.append(Object.assign(make("option", "", t), { value: v })); s.value = look(); s.onchange = () => wear(s.value); return out; }
+  function pc() {
+    const p = Talk.pc; if (!p) return []; const silent = p.state === "silent";
+    return [row("Your PC", silent ? p.heard : p.state === "there" ? p.more : "", make("span", `state_ ${p.state}`, silent ? "Doesn\u2019t answer" : p.state === "looking" ? "Looking" : "Listening")), silent ? make("div", "set-more", make("span", "", "1. Open Claude on your PC."), make("span", "", "2. In the CEO chat, type go."), make("small", "", "It also starts what you answered. It listens while your PC is on.")) : ""];
+  }
+  async function tell(what, to) { list.settings = { ...list.settings, [what]: to }; asSent.settings = list.settings; show(); try { turn++; const r = await source.send("set", { uid: uid(), what, to, at: time() }); reached(); turn++; if (r.list) take(r.list); } catch (ev) { ev?.signIn ? signedOut(ev) : lost(); } }
+  const who = () => same($("#who"), [out, source.who || ""], () => out || !source.who ? [] : (([a, b]) => ["Signed in as ", make("span", "", ...(b ? [a, "@", make("wbr"), b] : [a]))])(source.who.split("@")));
+  function show(first) {
+    if (first) Talk.ask(); if (tool !== "settings") return; const s = list?.settings || {};
+    same(box, [look(), Talk.pc, s, on("help")], () => [row("Look", "", pick()), ...pc(), "ping" in s ? flip("Reminders of close dates", "One a day at most, on this phone.", s.ping !== "off", v => tell("ping", v ? "on" : "off")) : "", flip("Help in Talk", "What you can say, when you say nothing for two seconds.", on("help"), v => { try { v ? localStorage.removeItem("help") : localStorage.setItem("help", "off"); } catch { } show(); })].filter(Boolean));
+    $("#set-foot").textContent = `Version ${VERSION}. ${NEW}`;
+  }
+  $("#gear").onclick = () => { if (!moving()) location.hash = "#settings"; };
+  return { show, who, name: "Settings", get help() { return on("help"); }, forget() { for (const n of ["look", "help"]) try { localStorage.removeItem(n); } catch { } root.dataset.theme = "light"; $("meta[name=color-scheme]").content = "only light"; } };
+})();
+TOOLS.settings = Settings;
 TOOLS.files = FilesTab; TOOLS.bdm = Bdm;
 </script>
 
@@ -2640,7 +2685,7 @@ addEventListener("click", ev => { if (moving() && ev.detail && ev.target.closest
 $("#sign-in").onclick = async () => { const b = $("#sign-in"); b.textContent = "One moment\u2026"; $("#sign-say").textContent = "With your work email."; try { await source.signIn(); await look(); } catch (ev) { $("#sign-say").textContent = ev?.trouble || "That didn\u2019t work, please try again."; } b.textContent = "Sign in"; };
 $("#sign-out").onclick = async () => {
   const b = $("#sign-out"), n = waiting().length, m = Photos.left(); if (!b.sure) { b.sure = true; b.textContent = !n && !m ? "Sign out of this phone?" : `${n ? `${plural(n, "answer isn\u2019t", "answers aren\u2019t")} saved yet` : `${plural(m, "photo isn\u2019t", "photos aren\u2019t")} up yet`}. Sign out all the same?`; return setTimeout(() => { b.sure = false; b.textContent = "Sign out"; }, 8000); }
-  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); Talk.forget(); Quick.forget(); Bdm.forget(); Cover.forget(); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
+  b.sure = false; b.textContent = "Sign out"; kept = {}; saved = {}; heardBack = []; for (const k of ["kept", "saved", "went", "back"]) localStorage.removeItem(k); Talk.forget(); Quick.forget(); Bdm.forget(); Cover.forget(); Settings.forget(); fresh = null; opened = false; try { await source.signOut(); } catch { } signedOut();
 };
 $("#can-wait").onclick = () => { later = !later; show(); }; $("#said-door").onclick = () => Talk.read();
 const inSight = new Map(), sight = new IntersectionObserver(all => { for (const e of all) inSight.set(e.target.id, e.isIntersecting); page.classList.toggle("scrolled", ![...inSight.values()].some(Boolean)); }, { rootMargin: "-48px 0px 0px" }); sight.observe($("#hello")); sight.observe($("#headline"));
