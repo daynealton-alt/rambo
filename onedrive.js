@@ -108,7 +108,7 @@ globalThis.SOURCE = (() => {
     const p = me(); p.n += 1; write("phone", p);
     taps.push({ tap: { v: 1, knows: 28, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
   }
-  const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, saw: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, act: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined, new: undefined, check: undefined, pick: undefined, signed: undefined, cred: undefined, spki: undefined });
+  const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, saw: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, act: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined, new: undefined, check: undefined, pick: undefined, signed: undefined, cred: undefined, spki: undefined, seal: undefined, did: undefined, answers: undefined });
   const box = async name => globalThis.caches ? caches.open(name) : { m: new Map(), async put(k, r) { this.m.set(k, r); }, async match(k) { return this.m.get(k); }, async delete(k) { this.m.delete(k); } };
   let says = read("says") || [], saying = null; const small = {};
   const loose = new Map();
@@ -315,6 +315,7 @@ globalThis.SOURCE = (() => {
       if (!shut()) { await goGot(); await sayGot(); await signOfLife().catch(() => { }); if (asked_?.over && !asked_.got && Date.now() - asked_.t < 6e5) await reply(asked_).catch(() => { }); } looked_ = Math.max(looked_, from); const is = is_();
       return is === tag ? null : { tag: is, list: laid() };
     },
+    async piece(tap, k) { await ready; if (shut()) return null; const r = await graph(`:/look/${tap}-${k}.bin`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? new Uint8Array(await d.arrayBuffer()) : null; },
     async file(n) { await ready; if (!now) await fetchNow(); return now?.files?.[n] || null; },
     async send(call, w) {
       await ready; const uid = w.uid || "", says_yes = call === "answer" || call === "quick", done = uid && says_yes ? now?.taken?.[uid] : null, no = says_yes && (read("refused") || {})[uid];
@@ -344,7 +345,8 @@ globalThis.SOURCE = (() => {
       if (call === "request") add({ do: "request", tap: uid, file: w.file, items: w.items, at: w.at });
       if (call === "paid" || call === "unpaid") add({ do: call, tap: uid, file: w.file, what: w.what || "", at: w.at });
       if (call === "key") add({ do: "key", tap: uid, cred: w.cred, spki: w.spki, at: w.at });
-      if (call === "ok") add({ do: "ok", tap: uid, file: w.file, check: w.check, mark: w.mark, pick: w.pick, signed: w.signed, at: w.at });
+      if (call === "open") add({ do: "key", tap: uid, cred: w.cred, spki: w.spki, file: w.file, check: w.check, mark: w.mark, seal: w.seal, signed: w.signed, at: w.at });
+      if (call === "ok") add({ do: "ok", tap: uid, file: w.file, check: w.check, mark: w.mark, pick: w.pick, ...(w.did ? { did: w.did } : {}), ...(w.answers ? { answers: w.answers } : {}), signed: w.signed, at: w.at });
       if (call === "no") add({ do: "no", tap: uid, file: w.file, check: w.check, what: w.what, words: w.words, at: w.at });
       if (call === "back") { const a = taps.find(t => t.tap.do === "ok" && t.tap.tap === uid); const tried = !a || a.tried; if (a) { a.off = true; if (!a.sent) a.tap = empty(a.tap); store(); } if (tried && !taps.some(t => t.tap.do === "undo" && t.tap.uid === uid)) add({ do: "undo", tap: `undo-${hex(crypto.getRandomValues(new Uint8Array(8)))}`, uid, check: w.check, at: w.at }); }
       if (call === "bdm") add({ do: "bdm", tap: uid, uid: w.id, mark: w.mark, at: w.at });
