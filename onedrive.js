@@ -96,7 +96,7 @@ globalThis.SOURCE = (() => {
     if (it.cTag === mark && now) { if (Date.now() - told_ > 6e4 && !shut()) write("last", told_ = Date.now()); return; }
     const from = it["@microsoft.graph.downloadUrl"], d = await fetch(from, { cache: "no-store" }); if (!d.ok) throw d.status; if (mine === life) write("near", new URL(from).origin);
     const got = await d.json(); if (mine !== life) throw out();
-    now = got; mark = it.cTag; none = false; settle(); keepLast(); if (shut()) { dropLast(); globalThis.caches?.delete("cards"); for (const k in small) delete small[k]; has = asked_ = null; }
+    now = got; mark = it.cTag; none = false; if (Date.parse(got.made) > looked_ - FRESH) proved(looked_); settle(); keepLast(); if (shut()) { dropLast(); globalThis.caches?.delete("cards"); for (const k in small) delete small[k]; has = asked_ = null; }
   }
   const me = () => { let p = read("phone"); if (!p) write("phone", p = { id: hex(crypto.getRandomValues(new Uint8Array(4))), n: 0 }); return p; };
   let taps = read("taps") || [];
@@ -141,19 +141,30 @@ globalThis.SOURCE = (() => {
       const a = await got(`${s.id}-a`), g = a || s.state === "reading" && s.q ? null : await got(s.id); if (a) small[s.id] = a; else if (g) small[s.id] = g.state ? g : { state: "reading", q: g.q || "" };
     }
   }
-  let asked_ = null, sign = "";
-  const newer = at => { if (at && at > sign) sign = at; }, nap = ms => new Promise(r => setTimeout(r, ms));
-  async function askPc(tell) {
-    if (shut() || (now?.list.knows || 0) < 21 || asked_ && Date.now() - asked_.t < 6e4 || says.length || taps.some(t => !t.sent)) return;
-    const at = new Date().toISOString(), p = me().id, mine = life, a = asked_ = { t: Date.now() }, name = nameOf(at, p); tell?.();
-    const got = async f => { const r = await graph(`:/${f}.json`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? d.json() : null; };
-    const r = await graph(`:/ask/${name}.json:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ v: 1, at, phone: p }) }); if (!r.ok) throw r.status;
-    for (let k = 0; k < 10 && mine === life && asked_ === a; k++) { await nap(k < 5 ? 2000 : 4000); const x = mine === life && await got(`go/there-${name}`); if (x) { Object.assign(a, { got: x.got || at, mic: x.mic !== false, wait: x.wait || "" }); newer(a.got); break; } if (Date.now() - a.t > 2e4) tell?.(); }
-    if (mine !== life || asked_ !== a) return; if (!a.got) newer((await got("alive"))?.at); a.over = true; tell?.();
+  let asked_ = null, sign = "", proof = 0, heard_ = 0, looked_ = 0, tried_ = 0;
+  const newer = at => { if (at && at > sign) sign = at; }, nap = ms => new Promise(r => setTimeout(r, ms)), proved = t => { if (!t) return; if (t > proof) proof = t; heard_ = Date.now(); };
+  const lies = async f => { const r = await graph(`:/${f}.json`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? d.json() : null; };
+  async function reply(a) { const x = await lies(`go/there-${a.name}`); if (!x || asked_ !== a || a.got) return; Object.assign(a, { got: x.got || new Date(a.t).toISOString(), mic: x.mic !== false, wait: x.wait || "" }); newer(a.got); proved(a.t); a.at = heard_; }
+  const BORN = Date.now(), HALF = 3e4;
+  const mine_ = () => { const since = Math.max(heard_, BORN); return [...taps.filter(t => t.tap.do !== "hello").map(t => t.up || +new Date(t.tap.at)), ...says.filter(s => !s.no).map(s => +new Date(s.at))].filter(t => t > since); };
+  const onWay = () => { const its = mine_(); return its.length > 0 && Date.now() - Math.min(...its) < HALF; };
+  async function askPc(tell, calm) {
+    const was = asked_, mute = calm && was?.over && was.t > heard_ ? was.mute : 0; if (shut() || (now?.list.knows || 0) < 21 || Date.now() - Math.max(was?.t || 0, tried_) < 6e4 * Math.min(5, mute || 1) || says.some(s => !s.no) || taps.some(t => !t.sent) || onWay()) return;
+    const at = new Date().toISOString(), p = me().id, mine = life, a = asked_ = { t: Date.now(), name: nameOf(at, p), mute, over: mute > 0 }, gone = () => mine !== life || asked_ !== a; tried_ = a.t; tell?.();
+    const r = await graph(`:/ask/${a.name}.json:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ v: 1, at, phone: p }) }); if (!r.ok) throw r.status;
+    for (let k = 0, t = Date.now(), none_ = false; k < 12 && !a.got; k++) {
+      await nap(k < 5 ? 2000 : 4000); if (gone()) return; if (Date.now() - t > 6e4) { asked_ = null; return tell?.(); }
+      t = Date.now(); await reply(a).catch(e => { if (e?.signIn) throw e; }); if (gone()) return;
+      if (!a.got && !none_ && Date.now() - a.t > HALF) { none_ = true; newer((await lies("alive").catch(() => null))?.at); if (gone()) return; a.over = true; a.mute = mute + 1; } tell?.();
+    }
   }
-  function pc_() { if (!asked_) return null; newer(now?.made); return { state: asked_.got ? "there" : asked_.over || Date.now() - asked_.t > 2e4 ? "silent" : "looking", mic: asked_.mic, wait: asked_.wait, seen: sign }; }
+  const FRESH = 18e4;
+  function pc_() {
+    const way = onWay(); if (!asked_ && !proof && !way) return null; newer(now?.made); const age = proof ? Date.now() - proof : -1, open = !!asked_ && !asked_.got && asked_.t > heard_, last = !!asked_?.got && asked_.at >= heard_;
+    return { state: open && asked_.over && !way ? "silent" : age >= 0 && age < FRESH ? "there" : open || way ? "looking" : quiet_() ? "silent" : "was", mic: asked_?.mic, wait: (last ? asked_.wait : now?.wait) || "", seen: sign, proof, waits: mine_().length > 0 };
+  }
   const QUIET = 24e5; let readAt = 0;
-  async function signOfLife() { newer(now?.made); if (shut() || (now?.list.knows || 0) < 21 || !sign || Date.now() - new Date(sign) < QUIET || Date.now() - readAt < 18e4) return; const r = await graph(":/alive.json"); if (r.ok) { const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); if (!d.ok) return; newer((await d.json()).at); } else if (r.status !== 404) return; readAt = Date.now(); }
+  async function signOfLife() { newer(now?.made); if (shut() || (now?.list.knows || 0) < 21 || !sign || Date.now() - new Date(sign) < QUIET || Date.now() - readAt < 18e4) return; const r = await graph(":/alive.json"); if (r.ok) { const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); if (!d.ok) return; const { at } = await d.json(); if (at > sign) proved(readAt); newer(at); } else if (r.status !== 404) return; readAt = Date.now(); }
   const quiet_ = () => { newer(now?.made); return readAt && !shut() && (now?.list.knows || 0) >= 21 && sign && Date.now() - new Date(sign) > QUIET ? sign : ""; };
   let shots = read("shots") || [], showing = null; const keepShots = () => write("shots", shots), ofPage = (s, k) => `${nameOf(s.at, s.uid)}-p${k + 1}.jpg`;
   shots = shots.filter(s => !(s.gone && Date.now() - new Date(s.at) > 1728e5)); for (const s of shots) delete s.no;
@@ -190,13 +201,13 @@ globalThis.SOURCE = (() => {
         if (t.tap.uid) write("refused", Object.fromEntries([...Object.entries(read("refused") || {}).slice(-20), [t.tap.uid, no]]));
         t.tap = empty(t.tap); store(); throw { no };
       }
-      t.sent = true; store();
+      t.sent = true; t.up = Date.now(); store();
     }
   })().finally(() => { going = null; });
   let has = null;
   async function goGot() {
     const mine = taps.filter(t => t.tap.do === "go").at(-1), g = mine ? mine.sent && mine.tap.tap : ["sent", "gathers"].includes(now?.list.go?.state) && now.list.go.tap; if (!g || has?.tap === g) return;
-    const r = await graph(`:/go/${g}.json`); if (r.ok) has = { tap: g, at: (await r.json()).createdDateTime || new Date().toISOString() };
+    const r = await graph(`:/go/${g}.json`); if (r.ok) { has = { tap: g, at: (await r.json()).createdDateTime || new Date().toISOString() }; newer(has.at); proved(looked_); }
   }
   let plans = null, moved = [];
   let nos = [];
@@ -206,18 +217,18 @@ globalThis.SOURCE = (() => {
     const texts = now?.list.texts || { start: "", go: "", word: "Go", button: "Go", brand: "", old: "", lost: "No connection." };
     const x = now ? structuredClone(now.list) : { stamp: "none", texts, problem: "You\u2019re in. Your list comes as soon as your PC is on." };
     if (x.problem) return x;
-    for (const q of [...(now.list.questions || []), ...(now.list.company || [])]) onScreen[q.id] = q;
+    for (const q of [...(now.list.questions || []), ...(now.list.company || []), ...asleep(now.list).map(a => a[0])]) onScreen[q.id] = q;
     if (x.plans && plans) { for (const p of x.plans) p.steps ??= structuredClone(plans.plans.find(q => q.id === p.id)?.steps); x.plans_here = plans.id; for (const t of moved) globalThis.stepIn?.({ line: [], answers: [], plans: x.plans }, t); }
     for (const { tap: t, q } of taps.filter(t => !t.off).flatMap(singly)) {
       if (t.do === "answer" && !x.answers.some(e => e.uid === t.uid)) {
         const n = t.id === "tell" ? /\d{5}/.exec(t.words)?.[0] : "";
-        if (t.id !== "tell") { for (const o of x.questions) if (t.files && (o.id === t.id || o.ask === t.ask)) o.files = o.files.filter(n => !t.files.includes(n)); x.questions = x.questions.filter(o => o.files.length); if (!t.files) x.company = x.company.filter(o => o.id !== t.id && o.ask !== t.ask); }
+        const at_ = place(x, t); if (t.id !== "tell" && at_ !== "later") { for (const o of x.questions) if (t.files && (o.id === t.id || o.ask === t.ask)) o.files = o.files.filter(n => !t.files.includes(n)); x.questions = x.questions.filter(o => o.files.length); if (!t.files) x.company = x.company.filter(o => o.id !== t.id && o.ask !== t.ask); } if (at_ !== "today") wakes(x, t, at_ === "later");
         x.answers.push({ id: `tap:${t.uid}`, uid: t.uid, files: n ? [n] : t.files || [], ask: t.ask, words: n ? t.words.replace(/^\W*\d{5}[\s:,.-]*/, "") : t.words, saved: true, ...(q?.rows?.length ? { rows: q.rows } : {}), ...(q?.step ? { step: q.step } : {}) }); x.others = x.others.filter(o => !(t.ask && t.files?.includes(o.file)));
       }
       if (t.do === "undo" && t.check) { for (const q of x.questions) if (q.check?.id === t.check) q.check = { ...q.check, state: "back", at: t.at, tap: "" }; x.checked = { ...x.checked, [t.check]: "way" }; }
       if (t.do === "undo") {
         const e = x.answers.find(e => e.uid === t.uid && t.uid || e.id === t.id && t.id); if (!e) continue;
-        x.answers = x.answers.filter(o => o !== e); if (q) (q.files.length ? x.questions : x.company).unshift(structuredClone(q));
+        x.answers = x.answers.filter(o => o !== e); if (q?.later_ && x.later) sleeps(x, q); else if (q) (q.files.length ? x.questions : x.company).unshift(structuredClone(q));
       }
       if (t.do === "request") { const had = x.requests?.[t.file]?.uids ? x.requests[t.file] : null; x.requests = { ...x.requests, [t.file]: { uid: t.tap, uids: [...(had?.uids || []), t.tap], at: t.at, items: [...(had?.items || []), ...t.items], state: "way" } }; }
       if (t.do === "undo") for (const [n, r] of Object.entries(x.requests || {})) if (r.uids?.includes(t.uid)) x.requests[n] = { state: "" };
@@ -230,9 +241,9 @@ globalThis.SOURCE = (() => {
         else if (x.live.includes(t.file)) { x.shelved.unshift({ file: t.file, d: x.today }); if (!x.answers.some(e => e.uid === t.tap)) x.answers.push({ id: `tap:${t.tap}`, uid: t.tap, files: [t.file], ask: "", words: "Done, clear it", saved: true }); }
       }
       if (t.do === "later" && x.later) {
-        const is = r => String(r.rows) === String(t.rows), old = x.later.find(is), had = [...x.questions, ...x.company].find(is) || (q ? structuredClone(q) : null); x.later = x.later.filter(r => !is(r));
-        if (t.day === "now") { if (had && ![...x.questions, ...x.company].some(is)) (had.files.length ? x.questions : x.company).unshift(had); }
-        else { x.questions = x.questions.filter(r => !is(r)); x.company = x.company.filter(r => !is(r)); x.later = [...x.later, { rows: t.rows, d: t.day, text: old?.text || had?.what || had?.ask || "", files: old?.files || had?.files || [] }].sort((a, b) => a.d.localeCompare(b.d)); }
+        const is = r => String(r.rows) === String(t.rows) || !!r.whole && !!r.off?.length && String(r.off) === String(t.rows), old = x.later.find(is), had = [...x.questions, ...x.company].find(is) || (q ? structuredClone(q) : null); x.later = x.later.filter(r => !is(r));
+        if (t.day === "now") { const card = had || old?.id && theDay(old, x.today); if (old?.whole) x.questions.unshift(...(old.cards || []).map(c => theDay(c, x.today))); else if (card && ![...x.questions, ...x.company].some(is)) (card.files.length ? x.questions : x.company).unshift(card); }
+        else { x.questions = x.questions.filter(r => !is(r)); x.company = x.company.filter(r => !is(r)); x.later = [...x.later, { ...old, at: undefined, why: undefined, rows: old?.whole ? old.rows : t.rows, d: t.day, text: old?.text || had?.what || had?.ask || "", files: old?.files || had?.files || [] }].sort((a, b) => a.d.localeCompare(b.d)); }
       }
       if (t.do === "later" && globalThis.dayIn) dayIn(x, r => String(r.rows) === String(t.rows), t.day);
       if (t.do === "step" && globalThis.stepIn) stepIn(x, { ...t, uid: t.tap }, q);
@@ -250,7 +261,20 @@ globalThis.SOURCE = (() => {
     return x;
   }
   const seen = {};
-  const asked = w => { const l = now?.list, one = q => q.id === w.id || q.ask === w.ask && (w.files || []).some(n => q.files.includes(n)); const q = l && !l.problem && [...l.questions, ...l.company].find(one); return q && { ...structuredClone(q), files: w.files || [], saw_: structuredClone(q) }; };
+  const asleep = l => (l.later || []).flatMap(e => e.whole ? (e.cards || []).map(c => [c, e]) : [[e, e]]).filter(([q]) => q.id && q.ask);
+  const theDay = ({ d, text, at, why, ...q }, today) => ({ ...q, files: q.files || [], date: today, late: false }), byDay = its => its.sort((a, b) => a.d.localeCompare(b.d));
+  const place = (x, t) => [...(x.questions || []), ...(x.company || [])].some(q => q.id === t.id) ? "today" : asleep(x).some(([q]) => q.id === t.id) ? "later" : "";
+  const fits_ = (q, t, sure) => !!q.id && (q.id === t.id || !sure && q.ask === t.ask && (q.files || []).length === (t.files || []).length && (q.files || []).every(n => t.files.includes(n)));
+  function wakes(x, t, sure) {
+    if (!x.later || t.id === "tell") return; const last = new Set();
+    for (const e of x.later) if (e.whole && e.cards?.some(c => fits_(c, t, sure))) { e.cards = e.cards.filter(c => !fits_(c, t, sure)); if (!e.cards.length) last.add(e); } else if (!e.whole && fits_(e, t, sure)) { const rest = (e.files || []).filter(n => !(t.files || []).includes(n)); if (rest.length) Object.assign(e, { files: rest, rows: [] }); else last.add(e); }
+    x.later = x.later.filter(e => !last.has(e));
+  }
+  function sleeps(x, { later_: e, saw_: card }) {
+    const at = x.later.find(o => e.whole ? o.whole && String(o.files) === String(e.files) : !o.whole && o.id === e.id); if (!at) x.later = byDay([...x.later, structuredClone(e.whole ? { ...e, cards: [card] } : e)]);
+    else if (!e.whole) Object.assign(at, structuredClone(e)); else if (!at.cards.some(c => c.id === card.id)) at.cards = structuredClone(e.cards.filter(c => c.id === card.id || at.cards.some(o => o.id === c.id)));
+  }
+  const asked = w => { const l = now?.list, one = q => q.id === w.id || q.ask === w.ask && (w.files || []).some(n => q.files.includes(n)); const ahead = l && !l.problem && place(l, w) === "later", q = l && !l.problem && !ahead && [...l.questions, ...l.company].find(one), a = l && !l.problem && !q && asleep(l).find(([c]) => fits_(c, w, ahead)); return a ? { ...structuredClone(a[0]), files: w.files || [], saw_: structuredClone(a[0]), later_: structuredClone(a[1]) } : q && { ...structuredClone(q), files: w.files || [], saw_: structuredClone(q) }; };
   const lying = (name, stays = true) => async tag => {
     await ready; if (shut() || !read("ms")) return null; const mine = life, kept = stays ? await box("cards") : null, hit = stays && !tag && await kept.match(`${name}.json`); if (mine !== life) { globalThis.caches?.delete("cards"); throw out(); } if (hit) return { tag: hit.headers.get("ETag") || "x", [name]: await hit.json() };
     const r = await graph(`:/${name}.json`); if (r.status === 404) return null; if (!r.ok) throw r.status;
@@ -274,7 +298,7 @@ globalThis.SOURCE = (() => {
       if (mine !== life) { for (let k = 0; k < s.pages.length; k++) { loose.delete(ofPage(s, k)); b.delete(ofPage(s, k)); } return { ok: true, list: null }; }
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
-    ask: tell => askPc(tell).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get quiet() { return quiet_(); }, get number() { return seal ? shows.replaceAll("-", "\u2011") : ""; },
+    ask: (tell, calm) => askPc(tell, calm).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get number() { return seal ? shows.replaceAll("-", "\u2011") : ""; },
     signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { if (!said__) { said__ = said_(); queueMicrotask(() => { said__ = null; }); } return said__; },
      cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), money: lying("money", false), calendar: lying("calendar", false),
     async plans(tag) { const r = await lying("plans")(tag); if (r) { plans = r.plans; if (plans.id === now?.list.plans_id) moved = []; } return r; },
@@ -282,13 +306,13 @@ globalThis.SOURCE = (() => {
       await ready; const at = read("last"), mine = life; if (now || !at || !read("ms") || !globalThis.caches) return null; if (Date.now() - at > WEEK) { dropLast(); return null; }
       const r = await (await caches.open("last")).match("now.json"), x = r ? await r.json() : null; if (!x || mine !== life || now) return null; now = x; mark = r.headers.get("ETag") || ""; return { list: laid(), at, tag: is_() };
     },
-    signOut() { life += 1; dropLast(); write("phone", { ...me(), out: 1 }); for (const n of ["ms", "taps", "pkce", "refused", "says", "near", "shots"]) write(n, null); shots = []; for (const n of ["cards", "talk", "photos"]) globalThis.caches?.delete(n); for (const k in small) delete small[k]; taps = []; says = []; asked_ = null; sign = ""; readAt = 0; now = has = plans = null; nos = moved = []; mark = ""; none = false; trouble = ""; },
+    signOut() { life += 1; dropLast(); write("phone", { ...me(), out: 1 }); for (const n of ["ms", "taps", "pkce", "refused", "says", "near", "shots"]) write(n, null); shots = []; for (const n of ["cards", "talk", "photos"]) globalThis.caches?.delete(n); for (const k in small) delete small[k]; taps = []; says = []; asked_ = null; sign = ""; readAt = proof = heard_ = looked_ = tried_ = 0; now = has = plans = null; nos = moved = []; mark = ""; none = false; trouble = ""; },
     async list(tag) {
-      await ready; await fetchNow(); showKey();
+      const from = Date.now(); await ready; await fetchNow(); showKey();
       if (says.some(s => !s.no) && !saying) saysOut().then(flush).catch(() => { });
       if (shots.some(s => !s.no) && !showing) shotsOut().then(flush).catch(() => { });
       if (taps.some(t => !t.sent)) await flush().catch(e => { if (e?.signIn) throw e; });
-      if (!shut()) { await goGot(); await sayGot(); await signOfLife().catch(() => { }); } const is = is_();
+      if (!shut()) { await goGot(); await sayGot(); await signOfLife().catch(() => { }); if (asked_?.over && !asked_.got && Date.now() - asked_.t < 6e5) await reply(asked_).catch(() => { }); } looked_ = Math.max(looked_, from); const is = is_();
       return is === tag ? null : { tag: is, list: laid() };
     },
     async file(n) { await ready; if (!now) await fetchNow(); return now?.files?.[n] || null; },
