@@ -47,7 +47,7 @@ globalThis.SOURCE = (() => {
     if (is.refresh !== t.refresh) return is.access;
     if (x.access_token) { keep(x, t.born); return x.access_token; }
     if (document.visibilityState === "visible" && Date.now() - (read("asleep", sessionStorage) || 0) > 6e5) return signIn(true);
-    dropLast(); throw out();
+    dropLast(); globalThis.caches?.open("cards").then(c => { c.delete("day.json"); c.delete("plans.json"); }).catch(() => { }); throw out();
   }
   if (read("ms") && read("near")) { const l = document.createElement("link"); l.rel = "preconnect"; l.crossOrigin = "anonymous"; l.href = read("near"); document.head.append(l); }
   async function graph(path, how = {}, again = false) {
@@ -212,16 +212,18 @@ globalThis.SOURCE = (() => {
   }
   const seen = {};
   const asked = w => { const l = now?.list, one = q => q.id === w.id || q.ask === w.ask && (w.files || []).some(n => q.files.includes(n)); const q = l && !l.problem && [...l.questions, ...l.company].find(one); return q && { ...structuredClone(q), files: w.files || [] }; };
-  const lying = name => async tag => {
-    await ready; if (shut()) return null; const mine = life, kept = await box("cards"), hit = !tag && await kept.match(`${name}.json`); if (hit) return { tag: hit.headers.get("ETag") || "x", [name]: await hit.json() };
+  const lying = (name, stays = true) => async tag => {
+    await ready; if (shut()) return null; const mine = life, kept = await box("cards"), hit = stays && !tag && await kept.match(`${name}.json`); if (hit) return { tag: hit.headers.get("ETag") || "x", [name]: await hit.json() };
     const r = await graph(`:/${name}.json`); if (r.status === 404) return null; if (!r.ok) throw r.status;
     const it = await r.json(); if (it.cTag === tag) return null;
     const d = await fetch(it["@microsoft.graph.downloadUrl"], { cache: "no-store" }); if (!d.ok) throw d.status;
     const text = await d.text(), all = JSON.parse(text); if (mine !== life) throw out();
-    await kept.put(`${name}.json`, new Response(text, { headers: { ETag: it.cTag } })).catch(() => { }); return { tag: it.cTag, [name]: all };
+    if (stays) await kept.put(`${name}.json`, new Response(text, { headers: { ETag: it.cTag } })).catch(() => { }); return { tag: it.cTag, [name]: all };
   };
   const ready = back().catch(e => { trouble ||= e?.signIn ? "" : "Microsoft couldn\u2019t be reached. Please try again."; });
+  let inside = { graph, token, add, flush, shut, folder: FOLDER, get now() { return now; }, get taps() { return taps; } };
   return {
+    takeInside() { const door = inside; inside = null; return door; },
     get shots() { return shots.length; },
     async photo({ uid, at, file, what, who, words, pages }) {
       await ready; if (shots.some(s => s.uid === uid) || taps.some(t => t.tap.tap === uid)) return { ok: true, list: laid() }; const s = { uid, at, file, what, who, words, up: 0, pages: [] }, mine = life, b = await box("photos");
@@ -230,7 +232,7 @@ globalThis.SOURCE = (() => {
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
     ask: tell => askPc(tell).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get quiet() { return quiet_(); },
-    signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { return said_(); }, cards: lying("cards"), rates: lying("rates"), day: lying("day"),
+    signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { return said_(); }, cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), money: lying("money", false),
     async plans(tag) { const r = await lying("plans")(tag); if (r) { plans = r.plans; if (plans.id === now?.list.plans_id) moved = []; } return r; },
     async last() {
       await ready; const at = read("last"), mine = life; if (now || !at || !read("ms") || !globalThis.caches) return null; if (Date.now() - at > WEEK) { dropLast(); return null; }
@@ -269,6 +271,7 @@ globalThis.SOURCE = (() => {
         const audio = w.wav ? `${nameOf(w.at, uid)}.wav` : ""; if (w.wav) await (await box("talk")).put(audio, new Response(w.wav, { headers: { "Content-Type": "audio/wav" } })).catch(() => loose.set(audio, w.wav));
         says.push({ uid, at: w.at, words: w.words || "", file: w.file || "", audio, secs: w.secs || 0, ...(w.use ? { use: w.use, said: w.said } : {}), ...(w.about ? { about: w.about } : {}), ...(w.chat ? { chat: true, of: w.of } : {}), ...(w.new && now?.list?.knows >= 26 ? { new: true } : {}) }); keepSays(); w.kept?.(); await saysOut();
       }
+      if (call === "folder") add({ do: "folder", tap: uid, file: w.file, ...(w.what === "bank" ? { what: "bank" } : {}), at: w.at });
       if (call === "bdm") add({ do: "bdm", tap: uid, uid: w.id, mark: w.mark, at: w.at });
       if (call === "shelve" || call === "unshelve") add({ do: call, tap: uid, file: w.file, at: w.at, ...(w.saw ? { saw: w.saw } : {}) });
       if (call === "later") { const l = now?.list, q = l && !l.problem && [...l.questions, ...l.company].find(r => String(r.rows) === String(w.rows)); add({ do: "later", tap: uid, rows: w.rows, day: w.day, at: w.at }, q ? structuredClone(q) : taps.findLast(t => t.tap.do === "later" && String(t.tap.rows) === String(w.rows))?.q); }
