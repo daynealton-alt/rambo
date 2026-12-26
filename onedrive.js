@@ -1,4 +1,30 @@
 globalThis.SOURCE = (() => {
+  const SEAL = (() => {
+    const KIND = { name: "ECDSA", namedCurve: "P-256" }, WAY = { name: "ECDSA", hash: "SHA-256" }, WHAT = "desk tap 1\n", SIGNS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+    const bytes = text => new TextEncoder().encode(text), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""), b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const box = (how, work) => new Promise((yes, no) => {
+      const open = indexedDB.open("seal", 1); open.onupgradeneeded = () => open.result.createObjectStore("device"); open.onerror = () => no(open.error);
+      open.onsuccess = () => { const db = open.result, go = db.transaction("device", how), asked = work(go.objectStore("device")); go.oncomplete = () => { db.close(); yes(asked.result); }; go.onerror = go.onabort = () => { db.close(); no(go.error); }; };
+    });
+    let one = null;
+    const mine = was => one ??= (async () => {
+      const there = await box("readonly", s => s.get("me")); if (there) return there;
+      const pair = await crypto.subtle.generateKey(KIND, false, ["sign", "verify"]);
+      const me = { id: was || hex(crypto.getRandomValues(new Uint8Array(4))), pub: b64(await crypto.subtle.exportKey("raw", pair.publicKey)), key: pair.privateKey, made: new Date().toISOString() };
+      await box("readwrite", s => { const look = s.get("me"); look.onsuccess = () => { if (!look.result) s.put(me, "me"); }; return look; });
+      return box("readonly", s => s.get("me"));
+    })().catch(e => { one = null; throw e; });
+    async function sign(tap) {
+      const me = await mine(), line = JSON.stringify({ ...tap, key: me.pub });
+      return `${line.slice(0, -1)},"sig":"${b64(await crypto.subtle.sign(WAY, me.key, bytes(WHAT + line)))}"}`;
+    }
+    async function number() {
+      const me = await mine(), h = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes(`desk device 1\n${me.id}\n${me.pub}`)));
+      let x = 0n; for (const b of h.slice(0, 8)) x = x << 8n | BigInt(b); x >>= 4n;
+      const s = Array.from({ length: 12 }, (_, k) => SIGNS[Number(x >> BigInt(5 * (11 - k)) & 31n)]).join(""); return `${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8)}`;
+    }
+    return { mine, sign, number };
+  })();
   const CLIENT = "121d92d6-16e4-41c1-a178-e0998a2a33e7", TENANT = "9c1c6d8e-eaa3-4612-82eb-af0b0503d7a7", LOGIN = "https://login.microsoftonline.com", GRAPH = "https://graph.microsoft.com";
   const OAUTH = `${LOGIN}/${TENANT}/oauth2/v2.0`, FOLDER = `${GRAPH}/v1.0/me/drive/special/approot`, SCOPE = `openid profile offline_access ${GRAPH}/Files.ReadWrite.AppFolder`;
   if (globalThis.top !== globalThis.self) { const e = document.createElement("body"); e.textContent = "Open this page by itself, not inside another one."; document.documentElement.append(e); globalThis.stop?.(); throw new Error("inside another page"); }
@@ -76,11 +102,13 @@ globalThis.SOURCE = (() => {
   let taps = read("taps") || [];
   const store = () => write("taps", taps);
   addEventListener("storage", ev => { if (ev.key === "taps") taps = read("taps") || []; if (ev.key === "says") says = read("says") || []; });
+  const onScreen = {}, card = w => onScreen[w.id] || Object.values(onScreen).findLast(q => q.ask === w.ask && (w.files || []).some(n => q.files.includes(n))) || kept_(w);
+  const kept_ = w => { const q = taps.flatMap(t => [t.q].flat()).filter(q => q && (q.id === w.id || q.ask === w.ask)).at(-1); return q && (q.saw_ || q); };
   function add(what, q) {
     const p = me(); p.n += 1; write("phone", p);
     taps.push({ tap: { v: 1, knows: 28, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
   }
-  const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, act: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined, new: undefined });
+  const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, saw: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, act: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined, new: undefined });
   const box = async name => globalThis.caches ? caches.open(name) : { m: new Map(), async put(k, r) { this.m.set(k, r); }, async match(k) { return this.m.get(k); }, async delete(k) { this.m.delete(k); } };
   let says = read("says") || [], saying = null; const small = {};
   const loose = new Map();
@@ -93,10 +121,10 @@ globalThis.SOURCE = (() => {
         const r = await graph(`:/in/${s.audio}:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "audio/wav" }, body: wav });
         if (r.status === 409) { const x = await r.json().catch(() => null); if (x?.error?.code !== "nameAlreadyExists") throw 409; }
         else if (!r.ok) { s.no = `Your OneDrive didn't take it (${r.status}). Tell the CEO chat.`; keepSays(); continue; }
-        s.up = true;
+        s.up = true; s.sha = hex(await crypto.subtle.digest("SHA-256", await wav.arrayBuffer()));
       }
       if (!says.includes(s)) continue;
-      add({ do: "say", tap: s.uid, words: s.words, audio: s.audio, secs: s.secs, file: s.file, use: s.use, about: s.about, chat: s.chat, said: s.of, new: s.new, at: s.at }, s.said); says = says.filter(x => x !== s); keepSays(); if (s.audio) { loose.delete(s.audio); (await box("talk")).delete(s.audio); }
+      add({ do: "say", tap: s.uid, words: s.words, audio: s.audio, sha: s.sha, secs: s.secs, file: s.file, use: s.use, about: s.about, chat: s.chat, said: s.of, new: s.new, at: s.at }, s.said); says = says.filter(x => x !== s); keepSays(); if (s.audio) { loose.delete(s.audio); (await box("talk")).delete(s.audio); }
     }
   })().finally(() => { saying = null; });
   let said__ = null;
@@ -151,8 +179,8 @@ globalThis.SOURCE = (() => {
   let going = null;
   const flush = () => going ??= (async () => {
     for (const t of [...taps]) {
-      if (shut()) break; if (t.sent) continue;
-      const body = JSON.stringify(t.tap), name = `${t.tap.at}-${t.tap.tap}`.replace(/[^0-9A-Za-z-]/g, "");
+      if (shut()) break; if (t.sent) continue; if (!seal) await sealed(); const how = now?.list?.seal && now.list.seal.devices[me().id]; if (!seal && how !== "before" && (now?.list?.seal || me().desk)) throw how === "in" || me().desk ? 423 : { no: "This browser can't keep a key, so it can't tap. Not a private window, please, and Chrome, Edge or Safari." };
+      const body = seal ? await SEAL.sign({ ...t.tap, phone: seal.id, desk: now?.list?.seal?.desk || me().desk || "" }) : JSON.stringify(t.tap), name = `${t.tap.at}-${t.tap.tap}`.replace(/[^0-9A-Za-z-]/g, "");
       t.tried = true; store();
       const r = await graph(`:/in/${name}.json:/content?@microsoft.graph.conflictBehavior=fail`, { method: "PUT", headers: { "Content-Type": "text/plain" }, body: `${hex(await sha(body))}\n${body}` });
       if (r.status === 409) { const x = await r.json().catch(() => null); if (x?.error?.code !== "nameAlreadyExists") throw 409; }
@@ -178,6 +206,7 @@ globalThis.SOURCE = (() => {
     const texts = now?.list.texts || { start: "", go: "", word: "Go", button: "Go", brand: "", old: "", lost: "No connection." };
     const x = now ? structuredClone(now.list) : { stamp: "none", texts, problem: "You\u2019re in. Your list comes as soon as your PC is on." };
     if (x.problem) return x;
+    for (const q of [...(now.list.questions || []), ...(now.list.company || [])]) onScreen[q.id] = q;
     if (x.plans && plans) { for (const p of x.plans) p.steps ??= structuredClone(plans.plans.find(q => q.id === p.id)?.steps); x.plans_here = plans.id; for (const t of moved) globalThis.stepIn?.({ line: [], answers: [], plans: x.plans }, t); }
     for (const { tap: t, q } of taps.flatMap(singly)) {
       if (t.do === "answer" && !x.answers.some(e => e.uid === t.uid)) {
@@ -210,13 +239,14 @@ globalThis.SOURCE = (() => {
     if (["sent", "gathers"].includes(x.go?.state) && has?.tap === x.go.tap) x.go = { state: "here", ...has };
     if (now.list.photos) x.photos = photos_();
     if (now.wait) x.wait = now.wait;
+    if (now.list.seal?.devices[me().id] === "asks") x.wait = `This device is new. It shows the number ${shows.replaceAll("-", "\u2011")}. I ask you in the CEO chat whether that's yours.`;
     for (const [n, d] of Object.entries(x.deals || {})) for (const k of ["fresh", "left"]) if (now.files?.[n]?.[k] !== undefined) d[k] = now.files[n][k];
     for (const [n, d] of Object.entries(x.deals || {})) for (const [name, first] of now.files?.[n]?.deal || []) if ((name === "Lender" || name === "Purpose") && first && first !== "See its chat.") d[name === "Lender" ? "lender" : "kind"] ??= first.split(/[,(]/)[0].trim().slice(0, 28);
     x.back = [...(x.back || []), ...nos].filter(b => b.phone === me().id);
     return x;
   }
   const seen = {};
-  const asked = w => { const l = now?.list, one = q => q.id === w.id || q.ask === w.ask && (w.files || []).some(n => q.files.includes(n)); const q = l && !l.problem && [...l.questions, ...l.company].find(one); return q && { ...structuredClone(q), files: w.files || [] }; };
+  const asked = w => { const l = now?.list, one = q => q.id === w.id || q.ask === w.ask && (w.files || []).some(n => q.files.includes(n)); const q = l && !l.problem && [...l.questions, ...l.company].find(one); return q && { ...structuredClone(q), files: w.files || [], saw_: structuredClone(q) }; };
   const lying = (name, stays = true) => async tag => {
     await ready; if (shut() || !read("ms")) return null; const mine = life, kept = stays ? await box("cards") : null, hit = stays && !tag && await kept.match(`${name}.json`); if (mine !== life) { globalThis.caches?.delete("cards"); throw out(); } if (hit) return { tag: hit.headers.get("ETag") || "x", [name]: await hit.json() };
     const r = await graph(`:/${name}.json`); if (r.status === 404) return null; if (!r.ok) throw r.status;
@@ -226,7 +256,10 @@ globalThis.SOURCE = (() => {
     if (stays) await kept.put(`${name}.json`, new Response(text, { headers: { ETag: it.cTag } })).catch(() => { }); return { tag: it.cTag, [name]: all };
   };
   const is_ = () => `${none ? "none" : mark}|${taps.map(t => `${t.tap.tap}${t.sent ? "" : "-"}`).join()}|${has?.tap || ""}|${plans?.id || ""}|${said_().map(s => s.id + s.state + (s.q ? 1 : 0) + (s.no || "")).join()}|${now?.list.photos ? photos_().map(p => p.id + p.state + (p.up ?? "")).join() : ""}`;
-  const ready = back().catch(e => { trouble ||= e?.signIn ? "" : "Microsoft couldn\u2019t be reached. Please try again."; });
+  let seal = null, shows = "", mute = 0; const its_ = async s => { const p = read("phone"); shows = await SEAL.number(); if (p?.id !== s.id) write("phone", { n: 0, ...p, id: s.id }); seal = s; mute = 0; };
+  const sealed = async () => { if (seal || Date.now() - mute < 6e4) return; try { await Promise.race([SEAL.mine(read("phone")?.id).then(its_), new Promise((_, no) => setTimeout(no, 4000))]); } catch { mute = Date.now(); } };
+  const showKey = () => { const d = now?.list?.seal?.desk, p = me(); if (seal && d && p.desk !== d) { write("phone", { ...p, desk: d }); add({ do: "hello", tap: `hello-${hex(crypto.getRandomValues(new Uint8Array(8)))}` }); } };
+  const ready = sealed().then(back).catch(e => { trouble ||= e?.signIn ? "" : "Microsoft couldn\u2019t be reached. Please try again."; });
   let inside = { graph, token, add, flush, shut, folder: FOLDER, get now() { return now; }, get taps() { return taps; } };
   return {
     takeInside() { const door = inside; inside = null; return door; },
@@ -237,7 +270,7 @@ globalThis.SOURCE = (() => {
       if (mine !== life) { for (let k = 0; k < s.pages.length; k++) { loose.delete(ofPage(s, k)); b.delete(ofPage(s, k)); } return { ok: true, list: null }; }
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
-    ask: tell => askPc(tell).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get quiet() { return quiet_(); },
+    ask: tell => askPc(tell).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get quiet() { return quiet_(); }, get number() { return seal ? shows.replaceAll("-", "\u2011") : ""; },
     signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { if (!said__) { said__ = said_(); queueMicrotask(() => { said__ = null; }); } return said__; },
      cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), money: lying("money", false), calendar: lying("calendar", false),
     async plans(tag) { const r = await lying("plans")(tag); if (r) { plans = r.plans; if (plans.id === now?.list.plans_id) moved = []; } return r; },
@@ -247,7 +280,7 @@ globalThis.SOURCE = (() => {
     },
     signOut() { life += 1; dropLast(); write("phone", { ...me(), out: 1 }); for (const n of ["ms", "taps", "pkce", "refused", "says", "near", "shots"]) write(n, null); shots = []; for (const n of ["cards", "talk", "photos"]) globalThis.caches?.delete(n); for (const k in small) delete small[k]; taps = []; says = []; asked_ = null; sign = ""; readAt = 0; now = has = plans = null; nos = moved = []; mark = ""; none = false; trouble = ""; },
     async list(tag) {
-      await ready; await fetchNow();
+      await ready; await fetchNow(); showKey();
       if (says.some(s => !s.no) && !saying) saysOut().then(flush).catch(() => { });
       if (shots.some(s => !s.no) && !showing) shotsOut().then(flush).catch(() => { });
       if (taps.some(t => !t.sent)) await flush().catch(e => { if (e?.signIn) throw e; });
@@ -259,13 +292,13 @@ globalThis.SOURCE = (() => {
       await ready; const uid = w.uid || "", says_yes = call === "answer" || call === "quick", done = uid && says_yes ? now?.taken?.[uid] : null, no = says_yes && (read("refused") || {})[uid];
       if (no) return { ok: false, retry: false, say: no, list: laid() };
       if (done && !done.ok) return { ok: false, retry: false, say: done.say, list: laid() };
-      if (call === "answer" && !done && !taps.some(t => t.tap.tap === uid)) { seen[uid] = asked(w); add({ do: "answer", tap: uid, uid, id: w.id, words: w.words, files: w.files, ask: w.ask, said: w.said, at: w.at }, seen[uid]); }
+      if (call === "answer" && !done && !taps.some(t => t.tap.tap === uid)) { seen[uid] = asked(w); add({ do: "answer", tap: uid, uid, id: w.id, words: w.words, files: w.files, ask: w.ask, said: w.said, at: w.at, saw: card(w) }, seen[uid]); }
       if (call === "undo") {
         const a = taps.find(t => t.tap.do === "answer" && t.tap.uid === uid);
         if (a && !a.tried) { a.tap = empty(a.tap); store(); }
         else if (!taps.some(t => t.tap.do === "undo" && t.tap.uid === uid && uid)) add({ do: "undo", tap: `undo-${hex(crypto.getRandomValues(new Uint8Array(8)))}`, uid, id: String(w.id || "").startsWith("tap:") ? "" : w.id, words: w.words, files: w.files, ask: w.ask }, a?.q || seen[uid]);
       }
-      if (call === "quick" && !done && !taps.some(t => t.tap.tap === uid)) { const qs = w.items.map(asked); w.items.forEach((i, k) => { seen[i.uid] = qs[k]; }); add({ do: "quick", tap: uid, uid, words: w.words, items: w.items, at: w.at }, qs); }
+      if (call === "quick" && !done && !taps.some(t => t.tap.tap === uid)) { const qs = w.items.map(asked); w.items.forEach((i, k) => { seen[i.uid] = qs[k]; }); add({ do: "quick", tap: uid, uid, words: w.words, items: w.items.map(i => ({ ...i, saw: card(i) })), at: w.at }, qs); }
       if (call === "unquick") {
         const a = taps.find(t => t.tap.do === "quick" && t.tap.uid === uid);
         if (a && !a.tried) { a.tap = empty(a.tap); store(); }
