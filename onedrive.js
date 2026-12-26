@@ -232,7 +232,7 @@ globalThis.SOURCE = (() => {
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
     ask: tell => askPc(tell).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get quiet() { return quiet_(); },
-    signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { return said_(); }, cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), money: lying("money", false),
+    signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { return said_(); }, cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), money: lying("money", false), calendar: lying("calendar", false),
     async plans(tag) { const r = await lying("plans")(tag); if (r) { plans = r.plans; if (plans.id === now?.list.plans_id) moved = []; } return r; },
     async last() {
       await ready; const at = read("last"), mine = life; if (now || !at || !read("ms") || !globalThis.caches) return null; if (Date.now() - at > WEEK) { dropLast(); return null; }
@@ -271,6 +271,7 @@ globalThis.SOURCE = (() => {
         const audio = w.wav ? `${nameOf(w.at, uid)}.wav` : ""; if (w.wav) await (await box("talk")).put(audio, new Response(w.wav, { headers: { "Content-Type": "audio/wav" } })).catch(() => loose.set(audio, w.wav));
         says.push({ uid, at: w.at, words: w.words || "", file: w.file || "", audio, secs: w.secs || 0, ...(w.use ? { use: w.use, said: w.said } : {}), ...(w.about ? { about: w.about } : {}), ...(w.chat ? { chat: true, of: w.of } : {}), ...(w.new && now?.list?.knows >= 26 ? { new: true } : {}) }); keepSays(); w.kept?.(); await saysOut();
       }
+      if (call === "cal") add({ do: "cal", tap: globalThis.crypto.randomUUID(), uid, ...Object.fromEntries(["act", "id", "words", "day", "last", "from", "to", "file", "remind", "over", "back"].filter(k => w[k] !== undefined).map(k => [k, w[k]])), at: w.at });
       if (call === "folder") add({ do: "folder", tap: uid, file: w.file, ...(w.what === "bank" ? { what: "bank" } : {}), at: w.at });
       if (call === "bdm") add({ do: "bdm", tap: uid, uid: w.id, mark: w.mark, at: w.at });
       if (call === "shelve" || call === "unshelve") add({ do: call, tap: uid, file: w.file, at: w.at, ...(w.saw ? { saw: w.saw } : {}) });
