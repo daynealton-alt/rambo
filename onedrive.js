@@ -1,5 +1,5 @@
 globalThis.LOCK = (() => {
-  const APP = "Rambo", READABLE = new Set(["lock", "phone", "pkce", "look", "letters", "checkkey", "app"]), SHELL = /^(?:broker )?page /;
+  const APP = "Rambo", READABLE = new Set(["lock", "phone", "pkce", "look", "letters", "view", "checkkey", "app"]), SHELL = /^(?:broker )?page /;
   const phone = matchMedia("(pointer: coarse)").matches, AWAY = phone ? 6e5 : 18e5, SLEPT = 15e4;
   const disk = (() => { try { return localStorage; } catch { return null; } })(), shelves = globalThis.caches, bytes = t => new TextEncoder().encode(t), text = b => new TextDecoder().decode(b), some = n => crypto.getRandomValues(new Uint8Array(n));
   const b64 = b => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); }, un64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
@@ -256,7 +256,7 @@ globalThis.SOURCE = LOCK.first(only => {
   const kept_ = w => { const q = taps.flatMap(t => [t.q].flat()).filter(q => q && (q.id === w.id || q.ask === w.ask)).at(-1); return q && (q.saw_ || q); };
   function add(what, q) {
     const p = me(); p.n += 1; write("phone", p);
-    taps.push({ tap: { v: 1, knows: 29, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
+    taps.push({ tap: { v: 1, knows: 31, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
   }
   const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, saw: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, act: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined, new: undefined, check: undefined, pick: undefined, signed: undefined, cred: undefined, spki: undefined, seal: undefined, did: undefined, answers: undefined });
   const box = async name => globalThis.caches ? caches.open(name) : { m: new Map(), async put(k, r) { this.m.set(k, r); }, async match(k) { return this.m.get(k); }, async delete(k) { this.m.delete(k); } };
@@ -274,7 +274,7 @@ globalThis.SOURCE = LOCK.first(only => {
         s.up = true; s.sha = hex(await crypto.subtle.digest("SHA-256", await wav.arrayBuffer()));
       }
       if (!says.includes(s)) continue;
-      add({ do: "say", tap: s.uid, words: s.words, audio: s.audio, sha: s.sha, secs: s.secs, file: s.file, use: s.use, about: s.about, chat: s.chat, said: s.of, new: s.new, talk: s.talk, to: s.to, call: s.call, at: s.at }, s.said); says = says.filter(x => x !== s); keepSays(); if (s.audio) { loose.delete(s.audio); (await box("talk")).delete(s.audio); }
+      add({ do: "say", tap: s.uid, words: s.words, audio: s.audio, sha: s.sha, secs: s.secs, file: s.file, use: s.use, about: s.about, chat: s.chat, said: s.of, new: s.new, talk: s.talk, to: s.to, call: s.call, mail: s.mail, email: s.email, newfile: s.newfile, at: s.at }, s.said); says = says.filter(x => x !== s); keepSays(); if (s.audio) { loose.delete(s.audio); (await box("talk")).delete(s.audio); }
     }
   })().finally(() => { saying = null; });
   let said__ = null;
@@ -290,7 +290,8 @@ globalThis.SOURCE = LOCK.first(only => {
   async function sayGot() {
     const got = async name => { const r = await graph(`:/go/${name}.json`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? d.json() : null; };
     if (now?.list.photos) for (const p of photos_().filter(p => p.state === "waits" && p.up == null).slice(0, 3)) { const a = await got(`${p.id}-a`); if (a) small[p.id] = { state: a.state, a: a.a || "", done: a.done || "" }; }
-    for (const s of said_().filter(s => ["sent", "hears", "reading"].includes(s.state)).slice(0, 4)) {
+    const its_ = new Map((now?.list.says || []).map(s => [s.id, s.state]));
+    for (const s of said_().filter(s => ["sent", "hears", "reading"].includes(its_.get(s.id) ?? s.state)).slice(0, 4)) {
       const a = await got(`${s.id}-a`), g = a || s.state === "reading" && s.q && !s.talk ? null : await got(s.id); const was = JSON.stringify(small[s.id]); if (a) small[s.id] = a; else if (g) small[s.id] = g.state ? g : g.got ? { state: "hears", q: g.q || "", next: g.next || "", ...(g.file ? { file: g.file } : {}), ...(g.filed ? { filed: g.filed } : {}) } : { state: "reading", q: g.q || "" }; new_ ||= JSON.stringify(small[s.id]) !== was;
     }
   }
@@ -364,7 +365,7 @@ globalThis.SOURCE = LOCK.first(only => {
   }
   let plans = null, moved = [];
   let nos = [];
-  function settle() { for (const { tap: t, sent, off } of taps) { const a = sent && now.taken?.[t.tap]; if (a?.ok && t.do === "step" && t.act !== "done") moved.push({ ...t, uid: t.tap }); if (a?.say && !off && (t.do === "step" || t.do === "light" && !(a.ok && /^From now on\b/.test(a.say)) || (["rule", "later", "request", "paid", "unpaid", "ok", "no", "key"].includes(t.do) ? !a.ok : t.do === "talk" || t.do === "start" && !a.ok || t.do === "go" && a.ok))) nos = [...nos.slice(-5), { uid: t.tap, files: [], ask: "", words: "", say: a.say, undo: true, phone: t.phone }]; } const left = taps.filter(t => !t.sent || !now.taken?.[t.tap.tap]); if (left.length !== taps.length) { taps = left; store(); } for (const s of now.list.says || []) if (["here", "you", "heard"].includes(s.state)) delete small[s.id]; for (const p of now.list.photos || []) if (p.state !== "waits") delete small[p.id]; }
+  function settle() { for (const { tap: t, sent, off } of taps) { const a = sent && now.taken?.[t.tap]; if (a?.ok && t.do === "step" && t.act !== "done") moved.push({ ...t, uid: t.tap }); if (a?.say && !off && (t.do === "step" || t.do === "light" && !(a.ok && /^(?:From now on|Noted\. It comes back)\b/.test(a.say)) || (["rule", "later", "first", "unline", "request", "down", "paid", "unpaid", "ok", "no", "key"].includes(t.do) ? !a.ok : t.do === "talk" || t.do === "start" && !a.ok || t.do === "go" && a.ok))) nos = [...nos.slice(-5), { uid: t.tap, files: [], ask: "", words: "", say: a.say, undo: true, phone: t.phone }]; } const left = taps.filter(t => !t.sent || !now.taken?.[t.tap.tap]); if (left.length !== taps.length) { taps = left; store(); } for (const s of now.list.says || []) if (["here", "you", "heard"].includes(s.state)) delete small[s.id]; for (const p of now.list.photos || []) if (p.state !== "waits") delete small[p.id]; }
   const singly = ({ tap: t, q }) => t.items ? t.items.map((i, k) => ({ tap: { ...t, ...i, do: t.do === "quick" ? "answer" : "undo" }, q: q?.[k] })) : [{ tap: t, q }];
   function laid() {
     const texts = now?.list.texts || { start: "", go: "", word: "Go", button: "Go", brand: "", old: "", lost: "No connection." };
@@ -381,11 +382,13 @@ globalThis.SOURCE = LOCK.first(only => {
       }
       if (t.do === "undo" && t.check) { for (const q of x.questions) if (q.check?.id === t.check) q.check = { ...q.check, state: "back", at: t.at, tap: "" }; x.checked = { ...x.checked, [t.check]: "way" }; }
       if (t.do === "undo") {
+        for (const [n, r] of Object.entries(x.requests || {})) if (r.uids?.includes(t.uid)) x.requests[n] = { state: "" };
+        for (const n of t.files || []) { const d = now.files?.[n]?.down, its = x.down?.[n] || []; if (its.some(y => y.tap === t.uid) || [d?.client, d?.lender].some(y => y?.uids?.includes(t.uid))) x.down = { ...x.down, [n]: [...its.filter(y => y.tap !== t.uid), { act: "back", tap: t.uid }] }; }
         const e = x.answers.find(e => e.uid === t.uid && t.uid || e.id === t.id && t.id); if (!e) continue;
         x.answers = x.answers.filter(o => o !== e); if (q?.later_ && x.later) sleeps(x, q); else if (q) (q.files.length ? x.questions : x.company).unshift(structuredClone(q));
       }
       if (t.do === "request") { const had = x.requests?.[t.file]?.uids ? x.requests[t.file] : null; x.requests = { ...x.requests, [t.file]: { uid: t.tap, uids: [...(had?.uids || []), t.tap], at: t.at, items: [...(had?.items || []), ...t.items], state: "way" } }; }
-      if (t.do === "undo") for (const [n, r] of Object.entries(x.requests || {})) if (r.uids?.includes(t.uid)) x.requests[n] = { state: "" };
+      if (t.do === "down") x.down = { ...x.down, [t.file]: [...(x.down?.[t.file] || []), t] };
       if (t.do === "paid" || t.do === "unpaid") { const on = t.do === "paid"; if (t.what) x.ticks = { ...x.ticks, [`${t.file}|${t.what}`]: on }; else { x.closing = { ...x.closing, [t.file]: { state: on ? "way" : "", at: t.at } }; if (!on && x.gone) x.gone = x.gone.filter(g => g.file !== t.file); } }
       if (t.do === "go") x.go = { state: "sent", at: t.at, tap: t.tap };
       if (t.do === "ok" || t.do === "no") for (const q of x.questions) if (q.check?.id === t.check) q.check = { ...q.check, state: t.do === "ok" ? "ok" : t.what, at: t.at, tap: t.tap, pick: t.pick || "" };
@@ -474,7 +477,9 @@ globalThis.SOURCE = LOCK.first(only => {
     async piece(tap, k) { await ready; if (shut()) return null; const r = await graph(`:/look/${tap}-${k}.bin`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? new Uint8Array(await d.arrayBuffer()) : null; },
     async got() { await ready; if (shut()) return false; new_ = false; await sayGot(); return new_; },
     async talk(id) { await ready; if (shut() || !/^[\w-]{1,64}$/.test(id)) return null; const r = await graph(`:/talks/${id}.json`); if (!r.ok) throw r.status; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); if (!d.ok) throw d.status; return d.json(); },
+    async letter(tap) { await ready; if (shut()) return null; const r = await graph(`:/mail/${tap}.bin`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? new Uint8Array(await d.arrayBuffer()) : null; },
     async call(tap) { await ready; if (shut()) return null; const r = await graph(`:/call/${tap}.bin`); if (!r.ok) return null; const d = await fetch((await r.json())["@microsoft.graph.downloadUrl"], { cache: "no-store" }); return d.ok ? new Uint8Array(await d.arrayBuffer()) : null; },
+    took(tap) { return now?.taken?.[tap]?.ok === true; },
     no(tap) { const a = now?.taken?.[tap]; return a && !a.ok ? a.say || "That didn\u2019t work. Try again." : ""; },
     async file(n) { await ready; if (!now) await fetchNow(); return now?.files?.[n] || null; },
     async send(call, w) {
@@ -498,11 +503,12 @@ globalThis.SOURCE = LOCK.first(only => {
       }
       if (call === "say") {
         const audio = w.wav ? `${nameOf(w.at, uid)}.wav` : ""; if (w.wav) await (await box("talk")).put(audio, new Response(w.wav, { headers: { "Content-Type": "audio/wav" } })).catch(() => loose.set(audio, w.wav));
-        says.push({ uid, at: w.at, words: w.words || "", file: w.file || "", audio, secs: w.secs || 0, ...(w.use ? { use: w.use, said: w.said } : {}), ...(w.about ? { about: w.about } : {}), ...(w.chat ? { chat: true, of: w.of } : {}), ...(w.new && now?.list?.knows >= 26 ? { new: true } : {}), ...(w.talk ? { talk: w.talk } : {}), ...(w.to ? { to: w.to } : {}), ...(w.call ? { call: w.call } : {}) }); keepSays(); w.kept?.(); await saysOut();
+        says.push({ uid, at: w.at, words: w.words || "", file: w.file || "", audio, secs: w.secs || 0, ...(w.use ? { use: w.use, said: w.said } : {}), ...(w.about ? { about: w.about } : {}), ...(w.chat ? { chat: true, of: w.of } : {}), ...(w.new && now?.list?.knows >= 26 ? { new: true } : {}), ...(w.talk ? { talk: w.talk } : {}), ...(w.to ? { to: w.to } : {}), ...(w.call ? { call: w.call } : {}), ...(w.mail ? { mail: w.mail } : {}), ...(w.email ? { email: w.email } : {}), ...(w.newfile ? { newfile: w.newfile } : {}) }); keepSays(); w.kept?.(); await saysOut();
       }
       if (call === "cal") add({ do: "cal", tap: globalThis.crypto.randomUUID(), uid, ...Object.fromEntries(["act", "id", "words", "day", "last", "from", "to", "file", "remind", "over", "back"].filter(k => w[k] !== undefined).map(k => [k, w[k]])), at: w.at });
       if (call === "folder") add({ do: "folder", tap: uid, ...(w.row ? { row: w.row } : { file: w.file }), ...(w.what === "bank" ? { what: "bank" } : {}), at: w.at });
       if (call === "request") add({ do: "request", tap: uid, file: w.file, items: w.items, at: w.at });
+      if (call === "down") add({ do: "down", tap: uid, file: w.file, act: w.act, ...Object.fromEntries(["ids", "to", "what", "mark", "words"].filter(k => w[k] !== undefined).map(k => [k, w[k]])), at: w.at });
       if (call === "paid" || call === "unpaid") add({ do: call, tap: uid, file: w.file, what: w.what || "", at: w.at });
       if (call === "key") add({ do: "key", tap: uid, cred: w.cred, spki: w.spki, at: w.at });
       if (call === "open") add({ do: "key", tap: uid, cred: w.cred, spki: w.spki, file: w.file, check: w.check, mark: w.mark, seal: w.seal, signed: w.signed, at: w.at });
@@ -517,6 +523,10 @@ globalThis.SOURCE = LOCK.first(only => {
       if (call === "step") add({ do: "step", tap: uid, id: w.id, act: w.act, day: w.day || "", at: w.at }, w.q ? structuredClone(w.q) : undefined);
       if (call === "talk") { if (w.of) delete small[w.of]; add({ do: "talk", tap: uid, talk: w.talk, act: w.act, at: w.at, ...(w.act === "file" ? { file: w.file, of: w.of || "" } : w.act === "fix" ? { of: w.of, words: w.words } : {}) }); }
       if (call === "dial") add({ do: "dial", tap: uid, id: w.id, seal: w.seal, at: w.at });
+      if (call === "new") { delete small[w.new]; add({ do: "new", tap: uid, new: w.new, act: w.act, at: w.at, ...Object.fromEntries(["file", "box", "seal", "signed"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) }); }
+      if (call === "mail") add({ do: "mail", tap: uid, mail: w.mail, act: w.act, at: w.at, ...Object.fromEntries(["file", "who", "how", "words", "mark", "seal", "letter", "signed"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) });
+      if (call === "email") add({ do: "email", tap: uid, act: w.act, at: w.at, ...Object.fromEntries(["id", "papers", "yes", "day", "file", "seal"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) });
+      if (call === "first" || call === "unline") add({ do: call, tap: uid, file: w.file, ...(w.id ? { id: w.id } : {}), at: w.at });
       if (call === "start") add({ do: "start", tap: uid, day: w.day, at: w.at });
       if (call === "set") add({ do: "set", tap: uid, what: w.what, to: w.to, at: w.at });
       if (call === "rule") add({ do: "rule", tap: uid, id: w.id, to: w.to, at: w.at });
