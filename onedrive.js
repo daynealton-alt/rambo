@@ -192,7 +192,7 @@ globalThis.SOURCE = LOCK.first(only => {
   }
   function keep(x, born) {
     const id = x.id_token ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))) : null, was = read("ms");
-    write("ms", { access: x.access_token, until: Date.now() + x.expires_in * 1000, refresh: x.refresh_token || was?.refresh, born, who: id?.preferred_username || was?.who || "" }); if (id?.sub) account_ = id.sub; const p = read("phone"); if (p?.out) { delete p.out; write("phone", p); }
+    write("ms", { access: x.access_token, until: Date.now() + x.expires_in * 1000, refresh: x.refresh_token || was?.refresh, born, who: id?.preferred_username || was?.who || "", own: id ? id.tid === "9188040d-6c67-4c5b-b112-36a304b66dad" : !!was?.own }); if (id?.sub) account_ = id.sub; const p = read("phone"); if (p?.out) { delete p.out; write("phone", p); }
     return id;
   }
   async function home() {
@@ -256,7 +256,7 @@ globalThis.SOURCE = LOCK.first(only => {
   const kept_ = w => { const q = taps.flatMap(t => [t.q].flat()).filter(q => q && (q.id === w.id || q.ask === w.ask)).at(-1); return q && (q.saw_ || q); };
   function add(what, q) {
     const p = me(); p.n += 1; write("phone", p);
-    taps.push({ tap: { v: 1, knows: 31, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
+    taps.push({ tap: { v: 1, on: globalThis.View?.computer() ? "computer" : "phone", knows: 31, uid: "", id: "", words: "", files: null, ask: "", at: new Date().toISOString(), ...what, phone: p.id, n: p.n }, q }); store();
   }
   const empty = tap => ({ ...tap, do: "hello", id: "", words: "", files: null, ask: "", items: undefined, saw: undefined, use: undefined, mark: undefined, what: undefined, to: undefined, rows: undefined, day: undefined, act: undefined, who: undefined, pages: undefined, about: undefined, chat: undefined, said: undefined, new: undefined, check: undefined, pick: undefined, signed: undefined, cred: undefined, spki: undefined, seal: undefined, did: undefined, answers: undefined });
   const box = async name => globalThis.caches ? caches.open(name) : { m: new Map(), async put(k, r) { this.m.set(k, r); }, async match(k) { return this.m.get(k); }, async delete(k) { this.m.delete(k); } };
@@ -371,7 +371,7 @@ globalThis.SOURCE = LOCK.first(only => {
     const texts = now?.list.texts || { start: "", go: "", word: "Go", button: "Go", brand: "", old: "", lost: "No connection." };
     const x = now ? structuredClone(now.list) : { stamp: "none", texts, problem: "You\u2019re in. Your list comes as soon as your computer is on." };
     if (x.problem) return x;
-    for (const q of [...(now.list.questions || []), ...(now.list.company || []), ...asleep(now.list).map(a => a[0])]) onScreen[q.id] = q;
+    for (const q of [...(now.list.questions || []), ...(now.list.company || []), ...asleep(now.list).map(a => a[0]), ...(Array.isArray(now.list.waiting) ? now.list.waiting : []).filter(w => w?.id)]) onScreen[q.id] = q;
     if (x.plans && plans) { for (const p of x.plans) p.steps ??= structuredClone(plans.plans.find(q => q.id === p.id)?.steps); x.plans_here = plans.id; for (const t of moved) globalThis.stepIn?.({ line: [], answers: [], plans: x.plans }, t); }
     if (x.day) for (const { tap: t } of taps) if (t.do === "start" && new Date(t.at).toDateString() === new Date().toDateString() && !now.taken?.[t.tap]) x.day = { ...x.day, started: x.day.started || t.at };
     for (const { tap: t, q } of taps.filter(t => !t.off).flatMap(singly)) {
@@ -458,7 +458,7 @@ globalThis.SOURCE = LOCK.first(only => {
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
     ask: (tell, calm) => askPc(tell, calm).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get number() { return seal ? shows.replaceAll("-", "\u2011") : ""; }, get device() { const s = now?.list?.seal; return s ? s.devices[me().id] || "" : null; },
-    signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { if (!said__) { said__ = said_(); queueMicrotask(() => { said__ = null; }); } return said__; },
+    signIn, get who() { return read("ms")?.who || ""; }, get own() { return !!read("ms")?.own; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { if (!said__) { said__ = said_(); queueMicrotask(() => { said__ = null; }); } return said__; },
      cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), rules: lying("rules", false), money: lying("money", false), calendar: lying("calendar", false),
     async plans(tag) { const r = await lying("plans")(tag); if (r) { plans = r.plans; if (plans.id === now?.list.plans_id) moved = []; } return r; },
     async last() {
@@ -528,6 +528,7 @@ globalThis.SOURCE = LOCK.first(only => {
       if (call === "email") add({ do: "email", tap: uid, act: w.act, at: w.at, ...Object.fromEntries(["id", "papers", "yes", "day", "file", "seal"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) });
       if (call === "first" || call === "unline") add({ do: call, tap: uid, file: w.file, ...(w.id ? { id: w.id } : {}), at: w.at });
       if (call === "start") add({ do: "start", tap: uid, day: w.day, at: w.at });
+      if (call === "device") add({ do: "device", tap: uid, what: w.what, of: w.of, at: w.at, ...(w.signed ? { signed: w.signed } : {}) });
       if (call === "set") add({ do: "set", tap: uid, what: w.what, to: w.to, at: w.at });
       if (call === "rule") add({ do: "rule", tap: uid, id: w.id, to: w.to, at: w.at });
       if (call === "clear") { const went = says.filter(s => s.goes); for (const s of says) if (s.audio) (await box("talk")).delete(s.audio); says = []; keepSays(); for (const s of went) add({ do: "drop", tap: `drop-${hex(crypto.getRandomValues(new Uint8Array(8)))}`, uid: s.uid, at: w.at }); add({ do: "clear", tap: uid, at: w.at }); }
