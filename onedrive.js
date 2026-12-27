@@ -274,7 +274,7 @@ globalThis.SOURCE = LOCK.first(only => {
         s.up = true; s.sha = hex(await crypto.subtle.digest("SHA-256", await wav.arrayBuffer()));
       }
       if (!says.includes(s)) continue;
-      add({ do: "say", tap: s.uid, words: s.words, audio: s.audio, sha: s.sha, secs: s.secs, file: s.file, use: s.use, about: s.about, chat: s.chat, said: s.of, new: s.new, talk: s.talk, to: s.to, call: s.call, mail: s.mail, email: s.email, newfile: s.newfile, at: s.at }, s.said); says = says.filter(x => x !== s); keepSays(); if (s.audio) { loose.delete(s.audio); (await box("talk")).delete(s.audio); }
+      add({ do: "say", tap: s.uid, words: s.words, audio: s.audio, sha: s.sha, secs: s.secs, file: s.file, use: s.use, about: s.about, chat: s.chat, back: s.back, said: s.of, new: s.new, talk: s.talk, to: s.to, call: s.call, mail: s.mail, email: s.email, newfile: s.newfile, at: s.at }, s.said); says = says.filter(x => x !== s); keepSays(); if (s.audio) { loose.delete(s.audio); (await box("talk")).delete(s.audio); }
     }
   })().finally(() => { saying = null; });
   let said__ = null;
@@ -504,7 +504,7 @@ globalThis.SOURCE = LOCK.first(only => {
       }
       if (call === "say") {
         const audio = w.wav ? `${nameOf(w.at, uid)}.wav` : ""; if (w.wav) await (await box("talk")).put(audio, new Response(w.wav, { headers: { "Content-Type": "audio/wav" } })).catch(() => loose.set(audio, w.wav));
-        says.push({ uid, at: w.at, words: w.words || "", file: w.file || "", audio, secs: w.secs || 0, ...(w.use ? { use: w.use, said: w.said } : {}), ...(w.about ? { about: w.about } : {}), ...(w.chat ? { chat: true, of: w.of } : {}), ...(w.new && now?.list?.knows >= 26 ? { new: true } : {}), ...(w.talk ? { talk: w.talk } : {}), ...(w.to ? { to: w.to } : {}), ...(w.call ? { call: w.call } : {}), ...(w.mail ? { mail: w.mail } : {}), ...(w.email ? { email: w.email } : {}), ...(w.newfile ? { newfile: w.newfile } : {}) }); keepSays(); w.kept?.(); await saysOut();
+        says.push({ uid, at: w.at, words: w.words || "", file: w.file || "", audio, secs: w.secs || 0, ...(w.use ? { use: w.use, said: w.said } : {}), ...(w.about ? { about: w.about } : {}), ...(w.chat ? { chat: true, of: w.of } : {}), ...(w.back ? { back: true } : {}), ...(w.new && now?.list?.knows >= 26 ? { new: true } : {}), ...(w.talk ? { talk: w.talk } : {}), ...(w.to ? { to: w.to } : {}), ...(w.call ? { call: w.call } : {}), ...(w.mail ? { mail: w.mail } : {}), ...(w.email ? { email: w.email } : {}), ...(w.newfile ? { newfile: w.newfile } : {}) }); keepSays(); w.kept?.(); await saysOut();
       }
       if (call === "cal") add({ do: "cal", tap: globalThis.crypto.randomUUID(), uid, ...Object.fromEntries(["act", "id", "words", "day", "last", "from", "to", "file", "remind", "over", "back"].filter(k => w[k] !== undefined).map(k => [k, w[k]])), at: w.at });
       if (call === "folder") add({ do: "folder", tap: uid, ...(w.row ? { row: w.row } : { file: w.file }), ...(w.what === "bank" ? { what: "bank" } : w.what === "paper" ? { what: "paper", paper: w.paper } : {}), at: w.at });
