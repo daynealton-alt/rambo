@@ -1,4 +1,146 @@
-globalThis.SOURCE = (() => {
+globalThis.LOCK = (() => {
+  const APP = "Rambo", READABLE = new Set(["lock", "phone", "pkce", "look", "letters", "checkkey", "app"]), SHELL = /^(?:broker )?page /;
+  const phone = matchMedia("(pointer: coarse)").matches, AWAY = phone ? 6e5 : 18e5, SLEPT = 15e4;
+  const disk = (() => { try { return localStorage; } catch { return null; } })(), shelves = globalThis.caches, bytes = t => new TextEncoder().encode(t), text = b => new TextDecoder().decode(b), some = n => crypto.getRandomValues(new Uint8Array(n));
+  const b64 = b => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s); }, un64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  function stream(key, nonce, from, n) {
+    const out = new Uint32Array(Math.ceil(n / 64) * 16), s = new Uint32Array(16), x = new Uint32Array(16); s.set([0x61707865, 0x3320646e, 0x79622d32, 0x6b206574]); s.set(new Uint32Array(key.slice().buffer), 4); s[12] = from; s.set(new Uint32Array(nonce.slice().buffer), 13);
+    const q = (a, b, c, d) => { let y; x[a] += x[b]; y = x[d] ^ x[a]; x[d] = y << 16 | y >>> 16; x[c] += x[d]; y = x[b] ^ x[c]; x[b] = y << 12 | y >>> 20; x[a] += x[b]; y = x[d] ^ x[a]; x[d] = y << 8 | y >>> 24; x[c] += x[d]; y = x[b] ^ x[c]; x[b] = y << 7 | y >>> 25; };
+    for (let b = 0; b < out.length; b += 16, s[12]++) { x.set(s); for (let r = 0; r < 10; r++) { q(0, 4, 8, 12); q(1, 5, 9, 13); q(2, 6, 10, 14); q(3, 7, 11, 15); q(0, 5, 10, 15); q(1, 6, 11, 12); q(2, 7, 8, 13); q(3, 4, 9, 14); } for (let i = 0; i < 16; i++) out[b + i] = x[i] + s[i]; }
+    return new Uint8Array(out.buffer);
+  }
+  const mask = (key, nonce, b) => { const s = stream(key, nonce, 1, b.length); return b.map((x, i) => x ^ s[i]); };
+  function mark(key, nonce, name, b) {
+    const k = new DataView(stream(key, nonce, 0, 32).buffer), P = (1n << 130n) - 5n, up = n => n + 15 & ~15, m = new Uint8Array(up(name.length) + up(b.length) + 16), v = new DataView(m.buffer), two = (d, i) => d.getBigUint64(i, true) | d.getBigUint64(i + 8, true) << 64n;
+    m.set(name); m.set(b, up(name.length)); v.setUint32(m.length - 16, name.length, true); v.setUint32(m.length - 8, b.length, true);
+    const r = two(k, 0) & 0x0ffffffc0ffffffc0ffffffc0fffffffn; let h = 0n; for (let i = 0; i < m.length; i += 16) h = (h + two(v, i) + (1n << 128n)) * r % P; return h + two(k, 16) & (1n << 128n) - 1n;
+  }
+  function seal(key, name, words) { const n = some(12), b = mask(key, n, bytes(words)), t = mark(key, n, bytes(name), b), out = new Uint8Array(28 + b.length), v = new DataView(out.buffer); out.set(n); v.setBigUint64(12, BigInt.asUintN(64, t), true); v.setBigUint64(20, t >> 64n, true); out.set(b, 28); return b64(out); }
+  function unseal(key, name, sealed) {
+    try { const all = un64(sealed), n = all.slice(0, 12), b = all.slice(28), v = new DataView(all.buffer); return mark(key, n, bytes(name), b) === (v.getBigUint64(12, true) | v.getBigUint64(20, true) << 64n) ? text(mask(key, n, b)) : null; } catch { return null; }
+  }
+  const made = async (from, salt, what) => new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info: bytes(`lock 1 ${what}`) }, from instanceof CryptoKey ? from : await crypto.subtle.importKey("raw", from, "HKDF", false, ["deriveBits"]), 256));
+  const large = (way, name, iv, b) => crypto.subtle[way]({ name: "AES-GCM", iv, additionalData: bytes(name) }, key.files, b);
+  let key = null, rec = null; const opened = new Map(); const HERE_ = new URL("./", location).href; try { const t = disk?.getItem("lock"); if (t) { rec = {}; rec = JSON.parse(t); if (rec.here !== HERE_) rec = null; } } catch { }
+  const words = {
+    getItem(n) { const s = READABLE.has(n) ? null : disk.getItem(`lock:${n}`); if (s === null) return disk.getItem(n); if (opened.get(n)?.[0] !== s) opened.set(n, [s, unseal(key.words, n, s)]); return opened.get(n)[1]; },
+    setItem(n, x) { if (READABLE.has(n)) return disk.setItem(n, x); const s = seal(key.words, n, String(x)); disk.setItem(`lock:${n}`, s); opened.set(n, [s, String(x)]); disk.removeItem(n); },
+    removeItem(n) { disk.removeItem(n); if (!READABLE.has(n)) { disk.removeItem(`lock:${n}`); opened.delete(n); } },
+  };
+  const whole = k => new Request(k).url, shelf = name => ({
+    async put(k, r) { const iv = some(12), b = await large("encrypt", `${name} ${whole(k)}`, iv, await r.arrayBuffer()); await (await shelves.open(`lock ${name}`)).put(k, new Response(new Blob([iv, b]), { headers: r.headers })); },
+    async match(k) { const r = await shelves.has(`lock ${name}`) && await (await shelves.open(`lock ${name}`)).match(k); if (!r) return await shelves.has(name) ? (await shelves.open(name)).match(k) : undefined; const b = await r.arrayBuffer(); try { return new Response(await large("decrypt", `${name} ${whole(k)}`, new Uint8Array(b, 0, 12), new Uint8Array(b, 12)), { headers: r.headers }); } catch { return undefined; } },
+    async delete(k) { let was = false; for (const n of [name, `lock ${name}`]) if (await shelves.has(n)) was = await (await shelves.open(n)).delete(k) || was; return was; },
+  });
+  const stores = { open: async name => shelf(name), has: async name => await shelves.has(`lock ${name}`) || shelves.has(name), delete: async name => (await Promise.all([name, `lock ${name}`].map(n => shelves.delete(n)))).some(Boolean) };
+  const lay = on => { for (const [n, x] of [["localStorage", on ? words : disk], ["caches", on && shelves ? stores : shelves]]) Object.defineProperty(globalThis, n, { configurable: true, enumerable: true, value: x }); };
+  const which = o => o?.tap?.tap || o?.uid || o?.id || JSON.stringify(o), join = (a, b) => { try { const x = JSON.parse(a), y = JSON.parse(b); if (Array.isArray(x) && Array.isArray(y)) return JSON.stringify([...x.filter(p => !y.some(o => which(o) === which(p))), ...y]); if (x && y && typeof x === "object" && typeof y === "object") return JSON.stringify({ ...x, ...y }); } catch { } return b; };
+  function wordsIn() { for (const n of Object.keys(disk)) if (!READABLE.has(n) && !n.startsWith("lock:")) { const x = disk.getItem(n), was = words.getItem(n); words.setItem(n, was === null || disk.getItem(`lock:${n}`) === null ? x : n === "ms" ? was : join(was, x)); } }
+  function wordsOut() { for (const s of Object.keys(disk)) if (s.startsWith("lock:")) { const n = s.slice(5), x = unseal(key.words, n, disk.getItem(s)), y = disk.getItem(n); if (x !== null) disk.setItem(n, y === null ? x : join(x, y)); disk.removeItem(s); } opened.clear(); }
+  async function shelvesTo(sealed) {
+    for (const n of await shelves?.keys() ?? []) { const was = n.startsWith("lock "), name = was ? n.slice(5) : n; if (was === sealed || SHELL.test(n)) continue; const a = await shelves.open(n), to = sealed ? shelf(name) : await shelves.open(name); for (const q of await a.keys()) { const r = await (was ? shelf(name) : a).match(q); if (r) await to.put(q, r); await a.delete(q); } if (!(await a.keys()).length) await shelves.delete(n); }
+  }
+  const asked = salt => ({ prf: { eval: { first: un64(salt) } } }), given = k => { const x = k.getClientExtensionResults().prf?.results?.first; return x ? new Uint8Array(x) : null; }, unknown = cred => { try { PublicKeyCredential.signalUnknownCredential({ rpId: location.hostname, credentialId: cred }).catch(() => { }); } catch { } };
+  let stop = null, since = 0; const touch = r => { stop = new AbortController(); since = Date.now(); return navigator.credentials.get({ signal: stop.signal, publicKey: { challenge: some(32), rpId: location.hostname, allowCredentials: [{ type: "public-key", id: un64(r.cred), transports: ["internal"] }], userVerification: "required", timeout: 3e5, extensions: asked(r.salt) } }); };
+  const own = put => new Promise((yes, no) => { const o = indexedDB.open("lock", 1); o.onupgradeneeded = () => o.result.createObjectStore("key"); o.onerror = () => no(o.error); o.onsuccess = () => { const t = o.result.transaction("key", put ? "readwrite" : "readonly"), s = t.objectStore("key"), r = put ? s.put(put, "door") : s.get("door"); t.oncomplete = () => { o.result.close(); yes(r.result); }; t.onerror = t.onabort = () => { o.result.close(); no(t.error); }; }; });
+  const number = async g => !rec.own ? given(g) : new Uint8Array(g.response.authenticatorData)[32] & 4 ? own() : null;
+  const print = async raw => b64(new Uint8Array(await crypto.subtle.digest("SHA-256", raw))), opens = async (from, what) => { const x = from && unseal(await made(from, un64(rec.salt), what), what, rec[what] || ""); return x && un64(x); };
+  async function take(raw) { if (!raw || await print(raw) !== rec.is) throw new Error("not this key"); key ??= { raw, words: await made(raw, new Uint8Array(32), "words"), files: await crypto.subtle.importKey("raw", await made(raw, new Uint8Array(32), "files"), "AES-GCM", false, ["encrypt", "decrypt"]) }; }
+  const ends = r => { if (r.own) indexedDB.deleteDatabase("lock"); if (r.cred) unknown(r.cred); };
+  const spare_ = async (raw, me, salt) => seal(await made(bytes(me), un64(salt), "spare"), "spare", b64(raw));
+  let account = async () => "", busy = "", told = "", able = null, n_ = 0; const redraw = () => { n_++; try { TOOLS.settings.show(); } catch { } }; globalThis.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.().then(x => { able = x; redraw(); }).catch(() => { });
+  async function on() {
+    if (busy || rec) return; busy = phone ? "One moment\u2026" : "If Chrome asks, press Allow. If it names Google, press \u201cSave another way\u201d, then Windows Hello."; told = ""; redraw(); let cred = "";
+    try {
+      if (!phone && globalThis.IdleDetector) await Promise.race([IdleDetector.requestPermission().catch(() => { }), new Promise(r => setTimeout(r, 2e4))]);
+      const me = await account().catch(() => ""); if (!me) throw new Error("It needs a connection once. Please try again.");
+      const salt = b64(some(32)), raw = some(32), k = await navigator.credentials.create({ publicKey: { rp: { id: location.hostname, name: APP }, user: { id: some(16), name: `Opens ${APP}`, displayName: `Opens ${APP}` }, challenge: some(32), pubKeyCredParams: [-7, -257].map(alg => ({ type: "public-key", alg })), authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "required", userVerification: "required" }, attestation: "none", timeout: 3e5, extensions: asked(salt) } });
+      cred = k.id; const r = { cred, salt, is: await print(raw), here: HERE_ }; let from = given(k) || given(await touch(r)); if (!from) { r.own = 1; await own(from = await crypto.subtle.importKey("raw", some(32), "HKDF", false, ["deriveBits"])); }
+      r.finger = seal(await made(from, un64(salt), "finger"), "finger", b64(raw)); r.spare = await spare_(raw, me, salt); rec = r; await take(raw); disk.setItem("lock", JSON.stringify(r)); lay(true); wordsIn(); watch(); await shelvesTo(true);
+    } catch (ev) { if (!disk.getItem("lock")) { rec = key = null; if (cred) unknown(cred); } told = ev?.name === "Error" ? ev.message : ["NotAllowedError", "AbortError"].includes(ev?.name) ? "" : `This ${phone ? "phone" : "computer"} can\u2019t do that.`; } finally { busy = ""; redraw(); }
+  }
+  async function free() { const r = rec; await shelvesTo(false); wordsOut(); lay(false); rec = null; await shelvesTo(false); disk.removeItem("lock"); key = null; ends(r); }
+  async function off() { if (busy || !rec || !key) return; busy = "One moment\u2026"; told = ""; redraw(); try { if (await opens(await number(await touch(rec)), "finger")) await free(); } catch { } finally { busy = ""; redraw(); } }
+  const ARCS = ["M20 33a28 28 0 0 1 48 0", "M16 52a28 28 0 0 1 3-13M69 39a28 28 0 0 1 3 13c0 7-1 12-3 17", "M27 63c1-4 1-7 1-11a16 16 0 0 1 32 0c0 9-1 16-4 23", "M36 73c3-7 4-13 4-21a4 4 0 0 1 8 0c0 9-1 17-4 24"], OPENS = `Your finger${phone ? " or your face" : ", your face or your PIN"} opens it.`, AGAIN = "That didn\u2019t open it. Try once more.", MOMENT = "One moment\u2026", TOUCH = ["Touch to open", () => knock(true)], INSTEAD = ["Sign in with Microsoft instead", () => microsoft()];
+  let box = null; const root_ = document.documentElement, node = (tag, cls, ...its) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...its); return e; };
+  function cover() {
+    if (box) return; const svg = t => document.createElementNS("http://www.w3.org/2000/svg", t), s = svg("svg"); s.setAttribute("viewBox", "0 0 88 88"); s.setAttribute("aria-hidden", "true"); for (const d of ARCS) { const p = svg("path"); p.setAttribute("d", d); s.append(p); }
+    box = node("dialog", "", node("i", "lk-ring", s), node("div", "lk-say")); box.id = "lock"; box.autofocus = true; box.tabIndex = -1; box.setAttribute("aria-label", "Locked"); if (waits) box.setAttribute("closedby", "none"); box.addEventListener("cancel", ev => ev.preventDefault()); box.addEventListener("close", () => { if (box?.isConnected) box.showModal(); }); box.addEventListener("keydown", ev => { ev.stopPropagation(); if (ev.key === "Enter" && ev.target === box) box.querySelector("button")?.click(); }); root_.append(box); root_.classList.add("lk-shut"); box.showModal();
+  }
+  function uncover() { if (!box) return; const b = box; box = null; b.close(); b.remove(); root_.classList.remove("lk-shut"); }
+  const says = (t, ...ways) => { if (box) { box.lastChild.replaceChildren(node("h1", "", ...t.split(/(?<=\.) /).flatMap((s, i) => i ? [" ", node("span", "", s)] : [node("span", "", s)])), ...ways.map(([w, does], i) => { const b = node("button", i ? "lk-way" : "lk-open", w); b.type = "button"; b.onclick = does; return b; })); box.focus(); } };
+  const sight = Object.getOwnPropertyDescriptor(Document.prototype, "visibilityState").get, seen = () => sight.call(document) === "visible", TITLE = "Where we stand";
+  let shut = false, left = Date.now(), beat = 0, late = 0, soon = 0, touched = 0, watched = false, title = "", place = "", pin = null;
+  const strip = () => { if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); }, bare = () => { place = location.hash; strip(); }, back = () => { if (place) history.replaceState(history.state, "", place); place = ""; };
+  function lockUp() {
+    if (shut || !key) return; shut = true; tired = 0; cover(); says(OPENS, TOUCH, INSTEAD); for (const [n, x] of [["hidden", true], ["visibilityState", "hidden"]]) Object.defineProperty(document, n, { configurable: true, value: x });
+    bare(); title = document.title; const still = () => { strip(); if (document.title !== TITLE) { title = document.title; document.title = TITLE; } }; still(); pin = new MutationObserver(still); pin.observe(document.querySelector("title"), { childList: true, characterData: true, subtree: true });
+  }
+  function unlock() { if (shut) { shut = false; pin.disconnect(); document.title = title; back(); delete document.hidden; delete document.visibilityState; } uncover(); dispatchEvent(new Event("visibilitychange")); }
+  function watch() {
+    if (watched) return; watched = true; beat = Date.now(); talk();
+    if (phone) {
+      addEventListener("pointerup", () => { touched = Date.now(); }, true); addEventListener("blur", () => { if (!key || shut || Date.now() - touched < 1500) return; cover(); clearTimeout(soon); soon = setTimeout(() => { if (key && !shut && seen()) uncover(); }, 1500); }); addEventListener("focus", () => { if (key && !shut && seen()) uncover(); }); return;
+    }
+    setInterval(() => { const t = Date.now(), slept = t - beat > SLEPT; beat = t; if (slept) { lockUp(); knock(); } }, 15e3); document.addEventListener("freeze", () => { beat = Infinity; }); document.addEventListener("resume", () => { beat = Date.now(); });
+    const quiet = e => { for (const f of e.querySelectorAll?.("form,input,textarea") ?? []) f.autocomplete = "off"; if ("autocomplete" in e) e.autocomplete = "off"; }; quiet(document); new MutationObserver(all => { if (key) for (const m of all) m.addedNodes.forEach(quiet); }).observe(document.body, { childList: true, subtree: true });
+    if (globalThis.IdleDetector) navigator.permissions.query({ name: "idle-detection" }).then(async p => { if (p.state !== "granted") return; const d = new IdleDetector(); d.onchange = () => { d.screenState === "locked" ? lockUp() : knock(); }; await d.start({ threshold: 6e4 }); }).catch(() => { });
+  }
+  addEventListener("visibilitychange", ev => {
+    if (!ev.isTrusted || !rec) return; if (!seen()) { left = Date.now(); if (key && !shut) { if (phone) cover(); late = setTimeout(lockUp, AWAY); } return; }
+    clearTimeout(late); if (key && !shut && (Math.abs(Date.now() - left) >= AWAY || !phone && Date.now() - beat > SLEPT)) lockUp(); if (key && !shut) return uncover(); ev.stopImmediatePropagation(); if (Date.now() - tired > 1e4) tired = 0; knock();
+  }, true);
+  for (const n of ["popstate", "hashchange"]) addEventListener(n, ev => { if (shut || waits) { ev.stopImmediatePropagation(); strip(); } }, true);
+  addEventListener("focus", () => knock()); addEventListener("pageshow", ev => { if (ev.persisted && box && (shut || waits)) { tired = 0; says(OPENS, TOUCH, INSTEAD); knock(); } });
+  const ME = b64(some(9)); let line = null, heard = null;
+  function talk() { if (line || !globalThis.BroadcastChannel) return; line = new BroadcastChannel("lock"); line.onmessage = ({ data: d }) => { if (d.asks && d.asks === rec?.cred && key && !shut) line.postMessage({ to: d.me, raw: key.raw }); else if (d.to === ME) heard?.(d.raw); }; }
+  const beside = ms => new Promise(yes => { talk(); if (!line) return yes(null); const t = setTimeout(() => { heard = null; yes(null); }, ms); heard = raw => { clearTimeout(t); heard = null; yes(raw); }; line.postMessage({ asks: rec.cred, me: ME }); });
+  const helper = () => navigator.serviceWorker?.controller;
+  function carry() { if (!key || !rec || !helper()) return; helper().postMessage({ lock: key.raw }); try { sessionStorage.setItem("lock", Date.now()); } catch { } }
+  async function carried() { let t = 0; try { t = +sessionStorage.getItem("lock"); sessionStorage.removeItem("lock"); } catch { } if (!t || Date.now() - t > 12e4 || !helper()) return null; return new Promise(yes => { const c = new MessageChannel(); c.port1.onmessage = ev => yes(ev.data); setTimeout(() => yes(null), 1500); helper().postMessage({ lock: "?" }, [c.port2]); }); }
+  let make_ = null, waits = false, asking = false, tired = 0, newer = false, at = 0, note = ""; const parsed = new Promise(yes => { document.readyState === "loading" ? addEventListener("DOMContentLoaded", yes, { once: true }) : yes(); });
+  async function knock(his = false) {
+    if (asking && his && Date.now() - since > 1500) { stop?.abort(); await new Promise(r => setTimeout(r, 60)); }
+    if (asking || !box?.querySelector(".lk-open") || !shut && !waits || !his && (tired || !seen() || !document.hasFocus())) return; asking = true;
+    try { await take(await beside(120) || await opens(await number(await touch(rec)), "finger")); says(MOMENT); await enter(); }
+    catch (ev) { tired = Date.now(); if (ev?.name !== "AbortError") says(!his && Date.now() - since < 400 ? OPENS : AGAIN, TOUCH, INSTEAD); } finally { asking = false; }
+  }
+  async function enter() { if (!waits) return unlock(); if (newer) { back(); carry(); return location.reload(); } lay(true); wordsIn(); await begin(); watch(); await shelvesTo(true); }
+  async function begin() { await parsed; waits = false; at = performance.now(); const held = document.getElementById("lock-held"); back(); globalThis.SOURCE = make_(); held.remove(); document.body.append(held.content); uncover(); }
+  async function microsoft() {
+    if (navigator.onLine === false) return says("There\u2019s no connection. Your finger works without one.", TOUCH, INSTEAD); says(MOMENT); try { await (waits ? make_(true) : SOURCE).signIn(false, true); } catch { says(AGAIN, TOUCH, INSTEAD); }
+  }
+  async function home() {
+    let p = null; try { p = JSON.parse(disk.getItem("pkce"))?.[new URLSearchParams(location.search).get("state")]; } catch { } if (!p?.lock) return false;
+    const door = make_(true); if (!await door.home().catch(() => false)) { says(door.why() || AGAIN, TOUCH, INSTEAD); return true; }
+    const raw = await opens(bytes(door.sub()), "spare").catch(() => null), in_ = disk.getItem("ms"); if (raw) { await take(raw); await free(); note = "Microsoft let you in. The finger is off now."; await begin(); return true; }
+    disk.removeItem("ms"); const other = () => says("This sign-in doesn\u2019t open what was still on this device.", ["Take another account", microsoft], ["Start without it", () => says("Answers that hadn\u2019t gone out yet are lost then. Sure?", ["No, go back", other], ["Yes, start without it", async () => { says(MOMENT); for (const n of Object.keys(disk)) if (n.startsWith("lock:")) disk.removeItem(n); for (const n of await shelves?.keys() ?? []) if (n.startsWith("lock ")) await shelves.delete(n); disk.removeItem("lock"); disk.setItem("ms", in_); ends(rec); rec = null; await begin(); }])]); other(); return true;
+  }
+  async function start() { bare(); cover(); if (await home()) return; asking = true; const by = await carried() || await beside(120), done = by && await take(by).then(enter).then(() => true, () => false); asking = false; if (!done) { says(OPENS, TOUCH, INSTEAD); knock(); } }
+  addEventListener("storage", async ev => {
+    if (!ev.isTrusted || ev.storageArea !== disk || !ev.key) return; if (ev.key.startsWith("lock:")) { ev.stopImmediatePropagation(); if (key) dispatchEvent(new StorageEvent("storage", { key: ev.key.slice(5) })); return; }
+    if (ev.key !== "lock") return void (rec && !key && ev.stopImmediatePropagation()); ev.stopImmediatePropagation(); let now = null; try { now = JSON.parse(ev.newValue); } catch { }
+    if (now && now.cred === rec?.cred) rec = now;
+    else if (waits) { back(); location.reload(); }
+    else if (now && !rec) { try { rec = now; await take(await beside(1500)); lay(true); wordsIn(); watch(); redraw(); } catch { location.reload(); } }
+    else if (!now && key) { wordsOut(); lay(false); unlock(); rec = key = null; redraw(); }
+  }, true);
+  const had = !!helper(); navigator.serviceWorker?.addEventListener("controllerchange", () => { if (!had || !waits) return; if (asking) newer = true; else { back(); location.reload(); } });
+  return {
+    first(make) { if (!rec || globalThis.top !== globalThis.self) return make(); make_ = make; waits = true; },
+    hold() { if (waits) { document.write('<template id="lock-held">'); start(); } },
+    who(f) { account = f; }, carry, on, off, get at() { return at; }, get shut() { return shut; }, get note() { const t = note; note = ""; return t; },
+    async spare(me) { if (rec && key && me) { rec.spare = await spare_(key.raw, me, rec.salt); disk.setItem("lock", JSON.stringify(rec)); } },
+    get state() { return [rec ? rec.own ? "door" : "on" : "off", !!busy, told, able, n_].join("|"); },
+    setting(flip, row) {
+      const when = `Asked when it opens, and after ${AWAY / 6e4} minutes away${phone ? "" : " or sleep"}.`, small = busy || told || (able === false && !rec ? phone ? "Set a screen lock on your phone first." : "Set up Windows Hello first." : rec?.own ? "On this device it only covers the screen." : rec ? when : `Nobody else gets in on this ${phone ? "phone" : "computer"}. ${when}`);
+      if (able === false && !rec) return row("Finger or face when it opens", small); const it = flip("Finger or face when it opens", small, !!(rec || busy), x => x ? on() : off()); if (rec || busy) return it;
+      const no = row("The finger doesn\u2019t stop", "-"), both = new DocumentFragment(); no.querySelector("small").replaceChildren(...["A thief at your open laptop.", "A program on your computer.", "Somebody with your Microsoft sign-in."].map(t => node("span", "lk-no", t))); both.append(no, it); return both;
+    },
+    async forget() { if (!rec || !key) return; for (const n of await shelves?.keys() ?? []) if (n.startsWith("lock ")) await shelves.delete(n); await free(); },
+  };
+})();
+globalThis.SOURCE = LOCK.first(only => {
   const SEAL = (() => {
     const KIND = { name: "ECDSA", namedCurve: "P-256" }, WAY = { name: "ECDSA", hash: "SHA-256" }, WHAT = "desk tap 1\n", SIGNS = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
     const bytes = text => new TextEncoder().encode(text), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""), b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -33,13 +175,14 @@ globalThis.SOURCE = (() => {
   const write = (n, x, box = localStorage) => { try { x == null ? box.removeItem(n) : box.setItem(n, JSON.stringify(x)); } catch { } };
   const code64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), sha = text => crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   const random = () => code64(crypto.getRandomValues(new Uint8Array(32))), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-  let trouble = "", asking = null, life = 0;
+  let trouble = "", asking = null, life = 0, account_ = "";
   const out = () => ({ signIn: true, trouble });
   const begun = () => Object.fromEntries(Object.entries(read("pkce") || {}).filter(([, p]) => Date.now() - p.t < 36e5));
-  async function signIn(quiet = false) {
-    const state = random(), p = { verifier: random(), nonce: random(), hash: location.hash, quiet, t: Date.now() }, was = read("ms");
+  async function signIn(quiet = false, lock = false) {
+    const state = random(), p = { verifier: random(), nonce: random(), hash: location.hash, quiet, lock, t: Date.now() }, was = read("ms");
     write("pkce", { ...begun(), [state]: p }); if (quiet) write("asleep", Date.now(), sessionStorage);
-    location.assign(`${OAUTH}/authorize?` + new URLSearchParams({ client_id: CLIENT, response_type: "code", response_mode: "query", redirect_uri: HERE, scope: SCOPE, state, nonce: p.nonce, code_challenge: code64(await sha(p.verifier)), code_challenge_method: "S256", ...(was?.who ? { login_hint: was.who } : {}), ...(quiet ? { prompt: "none" } : read("phone")?.out ? { prompt: "login" } : {}) }));
+    if (!lock) LOCK.carry();
+    location.assign(`${OAUTH}/authorize?` + new URLSearchParams({ client_id: CLIENT, response_type: "code", response_mode: "query", redirect_uri: HERE, scope: SCOPE, state, nonce: p.nonce, code_challenge: code64(await sha(p.verifier)), code_challenge_method: "S256", ...(was?.who ? { login_hint: was.who } : {}), ...(quiet ? { prompt: "none" } : lock || read("phone")?.out ? { prompt: "login" } : {}) }));
     return new Promise(() => { });
   }
   async function tokens(form) {
@@ -49,10 +192,10 @@ globalThis.SOURCE = (() => {
   }
   function keep(x, born) {
     const id = x.id_token ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)))) : null, was = read("ms");
-    write("ms", { access: x.access_token, until: Date.now() + x.expires_in * 1000, refresh: x.refresh_token || was?.refresh, born, who: id?.preferred_username || was?.who || "" }); const p = read("phone"); if (p?.out) { delete p.out; write("phone", p); }
+    write("ms", { access: x.access_token, until: Date.now() + x.expires_in * 1000, refresh: x.refresh_token || was?.refresh, born, who: id?.preferred_username || was?.who || "" }); if (id?.sub) account_ = id.sub; const p = read("phone"); if (p?.out) { delete p.out; write("phone", p); }
     return id;
   }
-  async function back() {
+  async function home() {
     const q = new URLSearchParams(location.search), state = q.get("state") || "", all = begun(), p = Object.hasOwn(all, state) ? all[state] : null;
     if (!q.get("code") && !q.get("error")) return;
     history.replaceState(null, "", location.pathname + (p?.hash || ""));
@@ -61,7 +204,12 @@ globalThis.SOURCE = (() => {
     if (q.get("error")) { if (p.quiet) write("asleep", Date.now(), sessionStorage); else trouble = said(q.get("error"), q.get("error_description")); return; }
     const x = await tokens({ grant_type: "authorization_code", code: q.get("code"), redirect_uri: HERE, code_verifier: p.verifier });
     if (!x.access_token) { trouble = said(x.error, x.error_description); return; }
-    if (keep(x, Date.now())?.nonce !== p.nonce) { write("ms", null); trouble = "That sign-in doesn't belong to this page. Please try again."; return; }
+    const id = keep(x, Date.now()), late = p.lock && id?.iat - id?.auth_time > 600;
+    if (id?.nonce !== p.nonce || late) { write("ms", null); trouble = late ? "Microsoft didn\u2019t ask for your password. Try once more." : "That sign-in doesn't belong to this page. Please try again."; return; }
+    return true;
+  }
+  async function back() {
+    if (!await home()) return; await LOCK.spare(account_);
     dropLast(); navigator.storage?.persist?.(); if (!me().said) { write("phone", { ...me(), said: true }); add({ do: "hello", tap: `hello-${me().id}` }); }
   }
   const said = (code, text) => `Microsoft said no: ${(/AADSTS\d+/.exec(text || "") || [code])[0]}.${code === "access_denied" ? " Tap Sign in, then Accept." : " Tell the CEO chat this number."}`;
@@ -76,6 +224,8 @@ globalThis.SOURCE = (() => {
     if (document.visibilityState === "visible" && Date.now() - (read("asleep", sessionStorage) || 0) > 6e5) return signIn(true);
     dropLast(); globalThis.caches?.has("cards").then(there => there && caches.open("cards").then(c => { c.delete("day.json"); c.delete("plans.json"); })).catch(() => { }); throw out();
   }
+  LOCK.who(async () => { if (!account_) await token(true); return account_; });
+  if (only) return { signIn, home, why: () => trouble, sub: () => account_ };
   if (read("ms") && read("near")) { const l = document.createElement("link"); l.rel = "preconnect"; l.crossOrigin = "anonymous"; l.href = read("near"); document.head.append(l); }
   async function graph(path, how = {}, again = false) {
     const r = await fetch(FOLDER + path, { ...how, cache: "no-store", headers: { ...how.headers, Authorization: `Bearer ${await token(again)}` } });
@@ -211,7 +361,7 @@ globalThis.SOURCE = (() => {
   }
   let plans = null, moved = [];
   let nos = [];
-  function settle() { for (const { tap: t, sent, off } of taps) { const a = sent && now.taken?.[t.tap]; if (a?.ok && t.do === "step" && t.act !== "done") moved.push({ ...t, uid: t.tap }); if (a?.say && !off && (t.do === "step" || (["later", "request", "paid", "unpaid", "ok", "no", "key"].includes(t.do) ? !a.ok : t.do === "go" && a.ok))) nos = [...nos.slice(-5), { uid: t.tap, files: [], ask: "", words: "", say: a.say, undo: true, phone: t.phone }]; } const left = taps.filter(t => !t.sent || !now.taken?.[t.tap.tap]); if (left.length !== taps.length) { taps = left; store(); } for (const s of now.list.says || []) if (["here", "you", "heard"].includes(s.state)) delete small[s.id]; for (const p of now.list.photos || []) if (p.state !== "waits") delete small[p.id]; }
+  function settle() { for (const { tap: t, sent, off } of taps) { const a = sent && now.taken?.[t.tap]; if (a?.ok && t.do === "step" && t.act !== "done") moved.push({ ...t, uid: t.tap }); if (a?.say && !off && (t.do === "step" || (["rule", "later", "request", "paid", "unpaid", "ok", "no", "key"].includes(t.do) ? !a.ok : t.do === "go" && a.ok))) nos = [...nos.slice(-5), { uid: t.tap, files: [], ask: "", words: "", say: a.say, undo: true, phone: t.phone }]; } const left = taps.filter(t => !t.sent || !now.taken?.[t.tap.tap]); if (left.length !== taps.length) { taps = left; store(); } for (const s of now.list.says || []) if (["here", "you", "heard"].includes(s.state)) delete small[s.id]; for (const p of now.list.photos || []) if (p.state !== "waits") delete small[p.id]; }
   const singly = ({ tap: t, q }) => t.items ? t.items.map((i, k) => ({ tap: { ...t, ...i, do: t.do === "quick" ? "answer" : "undo" }, q: q?.[k] })) : [{ tap: t, q }];
   function laid() {
     const texts = now?.list.texts || { start: "", go: "", word: "Go", button: "Go", brand: "", old: "", lost: "No connection." };
@@ -298,9 +448,9 @@ globalThis.SOURCE = (() => {
       if (mine !== life) { for (let k = 0; k < s.pages.length; k++) { loose.delete(ofPage(s, k)); b.delete(ofPage(s, k)); } return { ok: true, list: null }; }
       shots.push(s); keepShots(); shotsOut().then(flush).catch(() => { }); return { ok: true, list: laid() };
     },
-    ask: (tell, calm) => askPc(tell, calm).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get number() { return seal ? shows.replaceAll("-", "\u2011") : ""; },
+    ask: (tell, calm) => askPc(tell, calm).catch(() => { asked_ = null; tell?.(); }), get pc() { return pc_(); }, get number() { return seal ? shows.replaceAll("-", "\u2011") : ""; }, get device() { const s = now?.list?.seal; return s ? s.devices[me().id] || "" : null; },
     signIn, get who() { return read("ms")?.who || ""; }, get open() { return taps.filter(t => !t.sent).length; }, get says() { if (!said__) { said__ = said_(); queueMicrotask(() => { said__ = null; }); } return said__; },
-     cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), money: lying("money", false), calendar: lying("calendar", false),
+     cards: lying("cards"), rates: lying("rates"), day: lying("day"), desk: lying("desk", false), rules: lying("rules", false), money: lying("money", false), calendar: lying("calendar", false),
     async plans(tag) { const r = await lying("plans")(tag); if (r) { plans = r.plans; if (plans.id === now?.list.plans_id) moved = []; } return r; },
     async last() {
       await ready; const at = read("last"), mine = life; if (now || !at || !read("ms") || !globalThis.caches) return null; if (Date.now() - at > WEEK) { dropLast(); return null; }
@@ -354,10 +504,11 @@ globalThis.SOURCE = (() => {
       if (call === "later") { const l = now?.list, q = l && !l.problem && [...l.questions, ...l.company].find(r => String(r.rows) === String(w.rows)); add({ do: "later", tap: uid, rows: w.rows, day: w.day, at: w.at }, q ? structuredClone(q) : taps.findLast(t => t.tap.do === "later" && String(t.tap.rows) === String(w.rows))?.q); }
       if (call === "step") add({ do: "step", tap: uid, id: w.id, act: w.act, day: w.day || "", at: w.at }, w.q ? structuredClone(w.q) : undefined);
       if (call === "set") add({ do: "set", tap: uid, what: w.what, to: w.to, at: w.at });
+      if (call === "rule") add({ do: "rule", tap: uid, id: w.id, to: w.to, at: w.at });
       if (call === "clear") { for (const s of says) if (s.audio) (await box("talk")).delete(s.audio); says = []; keepSays(); add({ do: "clear", tap: uid, at: w.at }); }
       if (call === "go") { const last = taps.filter(t => t.tap.do !== "hello").at(-1); if (last?.tap.do !== "go" || last.tap.tap === has?.tap) add({ do: "go", tap: uid, at: w.at }); }
       try { await flush(); } catch (e) { if (e?.no) return { ok: false, retry: false, say: e.no, list: laid() }; throw e; }
       return { ok: true, list: laid(), ...(call === "go" ? { say: "On its way." } : {}) };
     },
   };
-})();
+});
